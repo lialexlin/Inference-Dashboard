@@ -1,5 +1,54 @@
 [
   {
+    "id": "rss-00dd355e17ebc289",
+    "date": "2026-11-30",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "SK Hynix targets TSMC 3nm talent for customized HBM expansion - digitimes",
+    "quote": "SK Hynix targets TSMC 3nm talent for customized HBM expansion digitimes",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQV21wVHRXMVp1SVlJUHU5d0xNOEdxX202bG1RdExuOXNTY0RsWEdWeTBvRHRuNzF2dmZETDAwLTAzN0V1alFzMkJwYzlLdkRiVGRKdG1xSWpYeEd0WlFLRXFIRlNRN2wtX1FWeG05Z1oxYy12Rk9Eb2JCb242ZUd4djdOZDR6UQ?oc=5",
+    "layer_ids": [
+      "foundry",
+      "hbm"
+    ],
+    "tickers": [
+      "000660.KS"
+    ],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-f7f7dc15fb9d0c5c",
+    "date": "2026-11-30",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "Nvidia Southeast Asia exports face uncertainty as ASIC rivals eye TSMC capacity - digitimes",
+    "quote": "Nvidia Southeast Asia exports face uncertainty as ASIC rivals eye TSMC capacity digitimes",
+    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQajJQbjJDTE1GSTFHM2VTZUlyazNxRWljc2pJLWRBampGY1ZVaG4xR1hscmlST2lrcUJrU2dHN1piUDdzdTNXLWdGZE9mcVh3NFd5ZkV1S2FQUkE2Y3RzTHl1NkRTd0YxaDhIWTQwMDRSUGVWZkdGNFlZeE9yVWdoTkhyRzJMNmVT?oc=5",
+    "layer_ids": [
+      "foundry",
+      "gpu"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-a83985f1253b6494",
+    "date": "2026-11-29",
+    "source": "SemiWiki",
+    "source_type": "analyst",
+    "headline": "TSMC’s Active Local Silicon Interconnect Patent Could Reshape Advanced Packaging and HBM Integration",
+    "quote": "Taiwan Semiconductor Manufacturing Company (TSMC) is exploring innovative semiconductor packaging architectures that could significantly improve the integration of high-bandwidth memory (HBM) with next-generation processors and artificial intelligence accelerators. U.S. patent application US 2026/0334261 A1 … Read More The post TSMC’s Active Local Silicon Interconnect Patent Could Reshape Advanced Packaging and HBM Integration appeared first on SemiWiki .",
+    "url": "https://semiwiki.com/semiconductor-manufacturers/tsmc/376959-tsmcs-active-local-silicon-interconnect-patent-could-reshape-advanced-packaging-and-hbm-integration/",
+    "layer_ids": [
+      "hbm",
+      "foundry"
+    ],
+    "tickers": [
+      "TSM"
+    ],
+    "arch_risk": false
+  },
+  {
     "id": "rss-9fff5c9822aa9904",
     "date": "2026-11-28",
     "source": "ServeTheHome",
@@ -9,20 +58,6 @@
     "url": "https://www.servethehome.com/nextsilicon-arbel-risc-v-cpu-shown-at-sc26/",
     "layer_ids": [
       "gpu"
-    ],
-    "tickers": [],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-c730b6deceef48af",
-    "date": "2026-11-27",
-    "source": "Nikkei Asia",
-    "source_type": "news",
-    "headline": "Japan's data center subsidies to weigh local impact as backlash grows - Nikkei Asia",
-    "quote": "Japan's data center subsidies to weigh local impact as backlash grows Nikkei Asia",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOTjJVeFJUeW5JOTY4Q2FkLS1JcUxId29peFNvaDdQbkVIUGRNMVQwZ3JPLVYzT3RhZnRkV3cxdVo1WGdxb1MxUjV4ejZzNF91V3FuZlZCZTlHLXNFVGN4QlZnRjg3SG12bDlpOGRMSFNDc0lQa05LNTNickF2Y0ZadEloVzBQelVJbFc3SzVGMGtFYkdpZUpMWjRIanRSNmkzYUR4X3ByM2NzTUpGcVhOM2Z5Yw?oc=5",
-    "layer_ids": [
-      "wfe"
     ],
     "tickers": [],
     "arch_risk": false
@@ -70,21 +105,6 @@
     "arch_risk": false
   },
   {
-    "id": "rss-0c2904e567470d19",
-    "date": "2026-11-27",
-    "source": "SemiWiki",
-    "source_type": "analyst",
-    "headline": "Intel Foundry: How Better Power Delivery Could Unlock More AI Performance",
-    "quote": "An AI accelerator can have more transistors, more memory bandwidth, and a faster interconnect, yet still leave performance on the table if its power delivery network cannot keep up. Intel Foundry’s white paper Driving Power Delivery Innovations for the AI Data Center Era makes an optimistic case for what comes next. Engineers… Read More The post Intel Foundry: How Better Power Delivery Could Unlock More AI Performance appeared first on SemiWiki .",
-    "url": "https://semiwiki.com/semiconductor-manufacturers/intel/376763-intel-foundry-how-better-power-delivery-could-unlock-more-ai-performance/",
-    "layer_ids": [
-      "foundry",
-      "gpu"
-    ],
-    "tickers": [],
-    "arch_risk": false
-  },
-  {
     "id": "rss-0bf803aace0e4cca",
     "date": "2026-11-26",
     "source": "DigiTimes",
@@ -112,6 +132,23 @@
       "hbm"
     ],
     "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-e9b0c055d5844afe",
+    "date": "2026-11-26",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "SK Hynix seeks TSMC 3nm expertise as Micron steps up hiring - digitimes",
+    "quote": "SK Hynix seeks TSMC 3nm expertise as Micron steps up hiring digitimes",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOTmxnUU9sYk5zbXN2T0xVOWJmaXBpV0dJbmZlX0x5R181OUw0QWlFeE1OUTdUQ2lpS05WZjNxYk43X1gyWmtzT01CamF2dFdmQU1LekpNNE54ekltc2Q0ZkdoTFFhMmVra0gzMzhYMW15bzM1UmItQy1GcExSVTFUX0dHeUpBUQ?oc=5",
+    "layer_ids": [
+      "foundry",
+      "hbm"
+    ],
+    "tickers": [
+      "000660.KS"
+    ],
     "arch_risk": false
   },
   {
@@ -386,34 +423,6 @@
     "tickers": [
       "CRWV"
     ],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-3ec595f7c4271a7e",
-    "date": "2026-11-11",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "TSMC plans investments in Anthropic, OpenAI; sets up investment firm to expand semiconductor strategy - digitimes",
-    "quote": "TSMC plans investments in Anthropic, OpenAI; sets up investment firm to expand semiconductor strategy digitimes",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPTnhKZVRwNmpEbklRcG03cEdQUi1yZmFEYURJRW02UFFRZThhUVpZVVp2c0hxYnFQZmdmVHVjV01Ob3l3MlEySkpZcUJhdWhfVUdBVnRXbUlueDR2NENyNTBUZ24zOXdyQkdTVzhOSmFkSXVUU291U19GalBNTGhGQ0lYLUVta1hWNWNZZmltekctSlVn?oc=5",
-    "layer_ids": [
-      "foundry"
-    ],
-    "tickers": [],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-6712d2601f9a5db2",
-    "date": "2026-11-10",
-    "source": "Nikkei Asia",
-    "source_type": "news",
-    "headline": "TSMC earmarks up to $1bn to buy Anthropic and OpenAI shares - Nikkei Asia",
-    "quote": "TSMC earmarks up to $1bn to buy Anthropic and OpenAI shares Nikkei Asia",
-    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOX3lnNU1VVFk4T18zOEhrOVBOalRYV3BNSV9qZDhkQzZoZTdKSk4tU2lNMEd5eXc4NXlTckpIYmZvaHlfeXZ5MVI3amtRdDQyckdnTHNCWmQ5anB4YW1ZT3l6NDVNUGhnOFpQQ254SS1VUjhXckNPMzJfMFhyalh3VE8wMmZfeW4tSnZHdWN2UUVUN2J4RHEyNjBmc3pkT1BfUzlsY1lVN2ZWZ3FCdE9SZHlzU244SVBoQkpXcXBVbnNrckRt?oc=5",
-    "layer_ids": [
-      "foundry"
-    ],
-    "tickers": [],
     "arch_risk": false
   },
   {
@@ -818,20 +827,6 @@
     "tickers": [
       "PLTR"
     ],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-55be05f3151fd6da",
-    "date": "2026-11-02",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "Rebuilding the American edge: How TSMC is driving US manufacturing and economic opportunity - digitimes",
-    "quote": "Rebuilding the American edge: How TSMC is driving US manufacturing and economic opportunity digitimes",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPbllyZFBJUG1iem81UlUzenBjdmd4NVpwMlRXT0UzUENaTHhWdTg4RHd1OFduZGhnRTJCd1VNby1lWTJUSGMydXFRYS1qYUpIZDBkck1PZW1mUUpEYVY1cXZsQlhUYzBVQzhrY1FhNGN3M0FzZ1lNNUNDMnhHWVMwMFlzd0J3U1NTOHNVRjZNQWpyOEVZWC1iaThwQmlWcmM?oc=5",
-    "layer_ids": [
-      "foundry"
-    ],
-    "tickers": [],
     "arch_risk": false
   },
   {

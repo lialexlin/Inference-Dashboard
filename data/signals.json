@@ -1,5 +1,47 @@
 [
   {
+    "id": "rss-44a7193f1ed42fdb",
+    "date": "2026-11-30",
+    "source": "Nikkei Asia",
+    "source_type": "news",
+    "headline": "Nvidia supplier Ibiden bets $12.5bn on AI chip substrate capacity - Nikkei Asia",
+    "quote": "Nvidia supplier Ibiden bets $12.5bn on AI chip substrate capacity Nikkei Asia",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUEdGejI1dHZiS0U2MWtUM2NNdEI0ejdpcUR5SHAtbWt1QnpWZmJmUk5SdDdYY1pCTklRbWJ4LUZ5Z1p0cUVMakhoM0lucDFOMTVHQ2lIUjFVSG5XQ1huUGVhbXVFMDJMQWx2cjJ1NF8tUWtYblQ4eWQ2MG5fd0hudy04cHltVFRhUEV5Z0Rnc2ZrLVhWMlp0UElGSUpfZ1lMYjdvWm1xZlQ2MnlDQmh1SjdEV3UxNDJR?oc=5",
+    "layer_ids": [
+      "substrates"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-942708f8a3d3ed7a",
+    "date": "2026-11-30",
+    "source": "Nikkei Asia",
+    "source_type": "news",
+    "headline": "Nuclear power plants in Japan face risk of data breaches - Nikkei Asia",
+    "quote": "Nuclear power plants in Japan face risk of data breaches Nikkei Asia",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbXJPOWpKRnV4cUJkS0cwZXFHU00wUUxvRk1kWWJseHRZQXJBTHdzalVRdDFEUzZqRkxyZ1NjbjJJaVlYZ2ctdmFLaHhkMUdmbEI4V05uZGZrM0p2eVZab1N4bnFEemZyUVFZUm9OTFo0UVFpSHNUcmlaeVNsS0t1bG13aEZzY0hmbEduWjVoTGZwUlYtRGJXdF80NVVwZFRMWXJUeGQ3QQ?oc=5",
+    "layer_ids": [
+      "power"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-cb0f67b2d6aa1301",
+    "date": "2026-11-30",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "Micron warns of tighter DRAM supply in 2027 and 2028 - digitimes",
+    "quote": "Micron warns of tighter DRAM supply in 2027 and 2028 digitimes",
+    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOYTVFU0Vyd1lDRlEteWV4NWkyOE5iVTlpSnNNVjItaVh2RGFFXzdVTXJSUG40eDkyWG4wYjYyenVXN2s1aGFnd2lsSkE3QzNVdkhjTWlIeTR0bGJubUM0YURibk1NZVFyYmpNSEdaNHI4ZDM0dHBjNjJ5QW12WERDVkZR?oc=5",
+    "layer_ids": [
+      "hbm"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
     "id": "rss-00dd355e17ebc289",
     "date": "2026-11-30",
     "source": "DigiTimes",
@@ -27,6 +69,48 @@
     "layer_ids": [
       "foundry",
       "gpu"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-2857f8c38c438367",
+    "date": "2026-11-30",
+    "source": "SemiWiki",
+    "source_type": "analyst",
+    "headline": "JESD264 and Silicon Photonics: When Does Reliability Evidence Become Product Qualification?",
+    "quote": "Silicon photonics is entering a more demanding phase of industrialization. Optical devices that were once evaluated primarily as individual components are becoming elements of heterogeneous optical engines, advanced semiconductor packages, and high-bandwidth AI infrastructure. The publication of JEDEC JESD264, Silicon … Read More The post JESD264 and Silicon Photonics: When Does Reliability Evidence Become Product Qualification? appeared first on SemiWiki .",
+    "url": "https://semiwiki.com/photonics/376767-jesd264-and-silicon-photonics-when-does-reliability-evidence-become-product-qualification/",
+    "layer_ids": [
+      "optics"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-8cbe2e4312dd3ee8",
+    "date": "2026-11-30",
+    "source": "SemiWiki",
+    "source_type": "analyst",
+    "headline": "Agile Analog Powers ASPEED’s PQC-Ready Security Platform with IP",
+    "quote": "ASPEED Technology has integrated six Agile Analog circuit blocks into its AST1080, a second-generation Platform Root of Trust (PRoT) system-on-chip for servers and data center accelerators. The chip brings post-quantum cryptography (PQC), firmware resiliency, and physical tamper monitoring into a 9 × 9 mm package. ASPEED… Read More The post Agile Analog Powers ASPEED’s PQC-Ready Security Platform with IP appeared first on SemiWiki .",
+    "url": "https://semiwiki.com/ip/agile-analog/376814-agile-analog-powers-aspeeds-pqc-ready-security-platform-with-ip/",
+    "layer_ids": [
+      "gpu"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-8222201325d65980",
+    "date": "2026-11-30",
+    "source": "SemiWiki",
+    "source_type": "analyst",
+    "headline": "Inference-Aware Fine Tuning for LLMs. Innovation in Verification",
+    "quote": "Inference accuracy can be improved by sampling for a best response over multiple attempts, potentially expensive unless mitigated by fine-tuning LLM weights in direct support of this strategy. Paul Cunningham (GM, Verification at Cadence), Raúl Camposano (Silicon Catalyst, entrepreneur, former Synopsys CTO and lecturer… Read More The post Inference-Aware Fine Tuning for LLMs. Innovation in Verification appeared first on SemiWiki .",
+    "url": "https://semiwiki.com/eda/cadence/376940-inference-aware-fine-tuning-for-llms-innovation-in-verification/",
+    "layer_ids": [
+      "eda"
     ],
     "tickers": [],
     "arch_risk": false
@@ -63,6 +147,22 @@
     "arch_risk": false
   },
   {
+    "id": "rss-972b2e2837a92304",
+    "date": "2026-11-27",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "84 million GDDR7 chips at stake: Nvidia's RTX Pro 5500 China cancellations test Samsung, SK Hynix - digitimes",
+    "quote": "84 million GDDR7 chips at stake: Nvidia's RTX Pro 5500 China cancellations test Samsung, SK Hynix digitimes",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPRkR6Y1cwYUlIcF9BeC1SRWxQLTJnN05XcmVUV2ZsRzVPRG9haVV0aWkyM2xqd3VLSHp0T1BtdElLTHNjdmMwRkJ3bjZCY0Y3V1U5V1V2cmdvR1R1dlpNb0FzclpELUthUi1hMWF2N0xXaVF0ZjEzQXpCNlN2cUk5dF9IOVdCYk83UWc4dw?oc=5",
+    "layer_ids": [
+      "hbm"
+    ],
+    "tickers": [
+      "000660.KS"
+    ],
+    "arch_risk": false
+  },
+  {
     "id": "rss-d83c60eeba9a2ee5",
     "date": "2026-11-27",
     "source": "DigiTimes",
@@ -88,36 +188,6 @@
       "hbm"
     ],
     "tickers": [],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-f6da4d1ceb616e38",
-    "date": "2026-11-27",
-    "source": "SemiWiki",
-    "source_type": "analyst",
-    "headline": "TSMC Reveals Details of A14 Manufacturing Compared to N2P",
-    "quote": "TSMC has revealed additional technical details about its upcoming A14 (1.4nm-class) manufacturing technology at the 2026 Europe OIP Ecosystem Workshop, providing semiconductor designers with a clearer picture of the performance, power efficiency and density improvements expected from its next-generation process. The… Read More The post TSMC Reveals Details of A14 Manufacturing Compared to N2P appeared first on SemiWiki .",
-    "url": "https://semiwiki.com/semiconductor-manufacturers/tsmc/376876-tsmc-reveals-details-of-a14-manufacturing-compared-to-n2p/",
-    "layer_ids": [
-      "foundry"
-    ],
-    "tickers": [],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-0bf803aace0e4cca",
-    "date": "2026-11-26",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "Micron, Samsung, SK Hynix strike multiyear memory deals - digitimes",
-    "quote": "Micron, Samsung, SK Hynix strike multiyear memory deals digitimes",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMjNlRFFJMEYtdVdqb1dhYURfN1BUYXNtQWU1U0pfWmZGdVRqLUJuejRLOHZyOFNWNnc3VEJfdmphQUxwdUprd3lETTlpajRiTzBoM0NORnhxREhIdjFDT0dCY0FaTjlpV1d6RGhWLWlEOW52REMyMkplTmpXcHJVeVg0V3BjTEg0TWVLa1BSSnQ5Q1VD?oc=5",
-    "layer_ids": [
-      "hbm"
-    ],
-    "tickers": [
-      "000660.KS"
-    ],
     "arch_risk": false
   },
   {
@@ -221,20 +291,6 @@
     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPYmhXT3pPbzQyejlPMjRpWGhWSU5JaGJsRW92bnNTWGpIYXpnVmhzOWF1b1I4a2k0U0dzRTN6QUduNFNhRHdhSlZTMjFvbUhhdEFDVm1ON3IxSF9sNmdTaThPdVBQTUliaEU3NlF3Q0hOSWU0ZVRFcDI2RTU5bG15SHVXczZtQ3RNVWVB?oc=5",
     "layer_ids": [
       "foundry"
-    ],
-    "tickers": [],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-e9e4459c3b4b4121",
-    "date": "2026-11-24",
-    "source": "Nikkei Asia",
-    "source_type": "news",
-    "headline": "China's Huawei says it has homegrown answer to US chip design tool curbs - Nikkei Asia",
-    "quote": "China's Huawei says it has homegrown answer to US chip design tool curbs Nikkei Asia",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQeWlBY2QyNWlreFpVQlVxajJMTFRLQkRkSXBSQjlfOVpIdmloa19BMWRvU2lucGVWanJ6ZHo1ZENSOXI2NGVIeU93UVVmSDNRUlpjdnVCNktiVFFrMEx5dWNJWlppR3pDYW45Y2NsakQ0ajJuY29TcGhhMmhsdTJKZ0xlZzNsbmpUcS1NSGhmWG1ydnNEYUVqRmdFU0ZfdDU5WmdOVUxIcm1ETVhDekJEMm5tYU9uZ2RjeG1ieHUtMmQ?oc=5",
-    "layer_ids": [
-      "eda"
     ],
     "tickers": [],
     "arch_risk": false

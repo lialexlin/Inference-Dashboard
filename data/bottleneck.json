@@ -1,22 +1,23 @@
 {
   "hbm": {
-    "tightness_score": 44,
-    "signal_count_90d": 10,
-    "tightness_language_hits_per_signal": 0.0,
+    "tightness_score": 81,
+    "signal_count_90d": 11,
+    "tightness_language_hits_per_signal": 0.091,
     "cross_quarter_supply_tight": true,
     "evidence": [
+      "Micron warns of tighter DRAM supply in 2027 and 2028 digitimes",
       "[MU] 'Supply allocation decisions may impact certain customers' (Q1) → 'Industry supply allocation decisions continue' (Q2) — no easing language added"
     ],
     "components": {
-      "density_pct": 0.6,
-      "language_pct": 0.0,
+      "density_pct": 0.667,
+      "language_pct": 0.867,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-11-30T03:16:09.263989+00:00"
+    "updated_at": "2026-11-30T21:56:14.036214+00:00"
   },
   "foundry": {
     "tightness_score": 55,
-    "signal_count_90d": 15,
+    "signal_count_90d": 14,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": true,
     "evidence": [
@@ -27,7 +28,7 @@
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-11-30T03:16:09.263989+00:00"
+    "updated_at": "2026-11-30T21:56:14.036214+00:00"
   },
   "packaging": {
     "tightness_score": 11,
@@ -40,7 +41,7 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-11-30T03:16:09.263989+00:00"
+    "updated_at": "2026-11-30T21:56:14.036214+00:00"
   },
   "wfe": {
     "tightness_score": 8,
@@ -53,11 +54,11 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-11-30T03:16:09.263989+00:00"
+    "updated_at": "2026-11-30T21:56:14.036214+00:00"
   },
   "gpu": {
     "tightness_score": 41,
-    "signal_count_90d": 9,
+    "signal_count_90d": 10,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": true,
     "evidence": [
@@ -68,7 +69,7 @@
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-11-30T03:16:09.263989+00:00"
+    "updated_at": "2026-11-30T21:56:14.036214+00:00"
   },
   "networking": {
     "tightness_score": 19,
@@ -81,25 +82,25 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-11-30T03:16:09.263989+00:00"
+    "updated_at": "2026-11-30T21:56:14.036214+00:00"
   },
   "optics": {
-    "tightness_score": 44,
-    "signal_count_90d": 10,
+    "tightness_score": 47,
+    "signal_count_90d": 11,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": true,
     "evidence": [
       "[LITE] Supply-tightness language present in both latest filings"
     ],
     "components": {
-      "density_pct": 0.6,
+      "density_pct": 0.667,
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-11-30T03:16:09.263989+00:00"
+    "updated_at": "2026-11-30T21:56:14.036214+00:00"
   },
   "switches": {
-    "tightness_score": 44,
+    "tightness_score": 41,
     "signal_count_90d": 10,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": true,
@@ -107,15 +108,15 @@
       "[HPE] Latest filing introduces tightness language absent from prior"
     ],
     "components": {
-      "density_pct": 0.6,
+      "density_pct": 0.533,
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-11-30T03:16:09.263989+00:00"
+    "updated_at": "2026-11-30T21:56:14.036214+00:00"
   },
   "power": {
     "tightness_score": 37,
-    "signal_count_90d": 20,
+    "signal_count_90d": 21,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": false,
     "evidence": [],
@@ -124,7 +125,7 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-11-30T03:16:09.263989+00:00"
+    "updated_at": "2026-11-30T21:56:14.036214+00:00"
   },
   "cooling": {
     "tightness_score": 11,
@@ -137,20 +138,20 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-11-30T03:16:09.263989+00:00"
+    "updated_at": "2026-11-30T21:56:14.036214+00:00"
   },
   "hyperscalers": {
-    "tightness_score": 32,
+    "tightness_score": 27,
     "signal_count_90d": 11,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": false,
     "evidence": [],
     "components": {
-      "density_pct": 0.8,
+      "density_pct": 0.667,
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-11-30T03:16:09.263989+00:00"
+    "updated_at": "2026-11-30T21:56:14.036214+00:00"
   },
   "neoclouds": {
     "tightness_score": 40,
@@ -165,7 +166,7 @@
       "language_pct": 0.933,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-11-30T03:16:09.263989+00:00"
+    "updated_at": "2026-11-30T21:56:14.036214+00:00"
   },
   "software": {
     "tightness_score": 11,
@@ -178,7 +179,7 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-11-30T03:16:09.263989+00:00"
+    "updated_at": "2026-11-30T21:56:14.036214+00:00"
   },
   "eda": {
     "tightness_score": 3,
@@ -191,11 +192,11 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-11-30T03:16:09.263989+00:00"
+    "updated_at": "2026-11-30T21:56:14.036214+00:00"
   },
   "substrates": {
     "tightness_score": 0,
-    "signal_count_90d": 0,
+    "signal_count_90d": 1,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": false,
     "evidence": [],
@@ -204,6 +205,6 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-11-30T03:16:09.263989+00:00"
+    "updated_at": "2026-11-30T21:56:14.036214+00:00"
   }
 }

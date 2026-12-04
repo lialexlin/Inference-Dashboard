@@ -1,9 +1,6 @@
 # Claude.ai routine: SEC filing summaries
 
-Prompt of routine `trig_01UzHb3jYBCp3BhkcHwprqnZ`, paused. As read on 2026-12-04, this file is
-**ahead of** the live prompt, which lacks the 8-K pairing, backfill and synthesis fixes below.
-Before re-enabling, push this text to the routine (`RemoteTrigger` update); do not dump the live
-prompt over it. Its other settings: `RemoteTrigger` get.
+Prompt of the paused routine `trig_01UzHb3jYBCp3BhkcHwprqnZ`. This file is newer than the live prompt and the routines API keeps no history, so before re-enabling, compare the two (`RemoteTrigger` get) and push this text to the routine, never the live one over it.
 
 ---
 

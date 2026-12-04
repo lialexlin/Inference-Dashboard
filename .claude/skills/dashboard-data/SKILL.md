@@ -5,7 +5,7 @@ description: Change the Inference Dashboard's data layer — add a stack layer, 
 
 # Dashboard data layer
 
-Each source's reasons and quirks are in its module's docstring and comments; `tests/test_seed.py` catches a half-added layer or player.
+`jobs/refresh.py` runs the pipeline into `data/*.json`, which the pages read directly, so its shape is the contract. Sources are in `jobs/sources/` (`capital_iq.py` trailing multiples and fundamentals, `prices.py` yfinance prices and forward data, `us_universe.py` and `tw_universe.py` movers and industry labels); `jobs/scoring.py`, `jobs/bottleneck.py` and `jobs/exit_triggers.py` derive from them. Each module's docstring and comments give its reasons and quirks.
 
 ## Adding things
 

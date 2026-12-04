@@ -4,14 +4,12 @@
 # GitHub Pages then serves the static site at:
 #   https://lialexlin.github.io/Inference-Dashboard
 #
-# Stage order (see jobs/refresh.py):
-#   CIQ → prices → RSS → EDGAR → transcripts → narrative → transform/tag
-#   → bottleneck → openrouter → scoring → exit_triggers → tw_universe → us_universe
-#
-# CIQ stage needs SF_ACCOUNT/SF_USER/SF_PASS as repo secrets, synced from
-# Doppler inference-dashboard/prd. Without them, or with stale ones, the
-# stage keeps the prior ciq.* blocks, the other stages still run, and the
-# final step turns the run red.
+# CIQ stage needs SF_ACCOUNT/SF_USER/SF_PASS as repo secrets. Doppler
+# inference-dashboard/prd is their source of truth: when CI's login fails,
+# re-sync each of the three, e.g.
+#   doppler secrets get SF_PASS --plain | gh secret set SF_PASS
+# Without them, or with stale ones, the stage keeps the prior ciq.* blocks, the
+# other stages still run, and the final step turns the run red.
 #
 # Runs twice every day (incl. weekends), both times the full chain:
 #   • 09:00 UTC (17:00 Taipei) — after TWSE+TPEx close & post, so the
@@ -70,6 +68,7 @@ jobs:
       # four months of green runs. jobs.refresh records the stages that failed
       # this run in meta.json (see broken_stages); data is committed above
       # either way, and this turns the run red so GitHub's failure email
-      # reaches Alex.
+      # reaches Alex. On a red run read this step's annotations; do not just
+      # re-run it.
       - name: Fail on a broken stage
         run: uv run python -m jobs.refresh --check

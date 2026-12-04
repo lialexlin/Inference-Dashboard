@@ -14,6 +14,8 @@ log = logging.getLogger(__name__)
 
 
 # (name, url, source_type) — keep this list editable; broken feeds are tolerated.
+# The Google News proxies intermittently return empty or rate-limited feeds;
+# about.html shows the warning row.
 FEEDS: list[tuple[str, str, str]] = [
     ("TrendForce", "https://www.trendforce.com/news/feed/", "industry"),
     ("Nikkei Asia", "https://news.google.com/rss/search?q=site:asia.nikkei.com+(semiconductor+OR+HBM+OR+CoWoS+OR+TSMC+OR+Samsung+OR+%22SK+Hynix%22+OR+Micron+OR+%22data+center%22)&hl=en-US&gl=US&ceid=US:en", "news"),

@@ -43,6 +43,10 @@ Components / Cooling / Optical Comms / ...) via SUBINDUSTRY below, so the
 wave-map can separate e.g. "Memory ripped but PCB is flat". `mktcap` is NT$
 issued-shares x latest close (issued shares from the company-info open data).
 
+Closes are raw, not adjusted for dividends or splits, on purpose: that is how
+traders read the TWSE/TPEx tape. High-yield names understate 1Y, and the TW and
+US pages do not compare on long windows.
+
 Graceful degradation: any HTTP or parse failure preserves the existing
 tw_movers.json. The refresh stage records an error in meta.json.sources.tw_universe.
 """
@@ -115,6 +119,9 @@ INDUSTRY_MAP: dict[str, tuple[str, str]] = {
 # *specific* feeder sector has / hasn't re-rated. Codes here override the coarse
 # bucket; every other stock keeps its official sector. All codes validated
 # against the live universe (names in trailing comments). Maintain by hand.
+# Keep every name above roughly NT$28B curated, so no coarse electronics bucket
+# shows at the page's default NT$30B floor. Prices drift names across it, so top
+# the list up now and then.
 SUBINDUSTRY: dict[str, tuple[str, str]] = {
     # --- Foundry 晶圓代工 ---
     "2330": ("晶圓代工", "Foundry"),      # 台積電

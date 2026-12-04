@@ -12,8 +12,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from jobs import bottleneck, refresh, scoring
-from jobs.sources import capital_iq, prices
+from jobs import bottleneck, refresh, scoring, seed
+from jobs.sources import capital_iq, prices, transcripts
 
 REPO_DATA = Path(__file__).resolve().parent.parent / "data"
 SKIP_ALL_BUT_CIQ_AND_PRICES = [
@@ -136,6 +136,59 @@ class BottleneckSkipsUndatedSignals(unittest.TestCase):
         for date in (None, "", "not-a-date"):
             bottleneck.compute(layers, [{"date": date, "layer_ids": ["gpu"]}], {}, [])
         bottleneck.compute(layers, [{"layer_ids": ["gpu"]}], {}, [])
+
+
+class CuratedSignalsSurvive(unittest.TestCase):
+    def test_no_curated_id_looks_discovered(self):
+        clashes = [s["id"] for s in seed.SIGNALS if s["id"].startswith(refresh.DISCOVERED_PREFIXES)]
+        self.assertEqual(clashes, [], "a refresh would treat these as discovered and drop them")
+
+
+class AlexFilesSurvive(unittest.TestCase):
+    """The two files in data/ that Alex writes by hand: no reseed or recompute
+    may rewrite them."""
+
+    def test_seed_and_refresh_leave_them_byte_identical(self):
+        with tempfile.TemporaryDirectory(prefix="refresh-test-") as d:
+            data = Path(d) / "data"
+            shutil.copytree(REPO_DATA, data, ignore=shutil.ignore_patterns("transcripts"))
+            mine = {
+                "manual_estimates.json": b'{"NVDA": {"fwd_eps_curr": 1}}',
+                "exit_triggers_manual.json": b'{"taiwan_state": "amber", "taiwan_note": "mine"}',
+            }
+            for name, body in mine.items():
+                (data / name).write_bytes(body)
+            skip = [f"--skip-{s}" for s in ("ciq", "prices", "rss", "edgar", "transcripts",
+                                            "narrative", "openrouter", "tw-universe", "us-universe")]
+            with mock.patch.object(seed, "DATA", data), \
+                 mock.patch.object(seed, "CONTENT", Path(d) / "content"), \
+                 mock.patch.object(refresh, "DATA", data), \
+                 mock.patch("builtins.print"):
+                with mock.patch.object(sys, "argv", ["seed"]):
+                    seed.main()
+                with mock.patch.object(sys, "argv", ["refresh", *skip]):
+                    self.assertEqual(refresh.main(), 0)
+            for name, body in mine.items():
+                self.assertEqual((data / name).read_bytes(), body, name)
+            meta = json.loads((data / "meta.json").read_text(encoding="utf-8"))
+            self.assertEqual(meta["sources"]["exit_triggers"]["states"]["taiwan"], "amber",
+                             "the stages that read these files must have run")
+
+
+class TranscriptsAreWrittenOnce(unittest.TestCase):
+    def test_a_call_already_on_disk_is_never_rewritten(self):
+        probe = mock.Mock(status_code=302, headers={"Location": "/transcript/5"})
+        page = mock.Mock(status_code=200, text='<table><div class="info-item"><span class="label">Date</span>'
+                         '<span class="value">2999-01-02</span></div></table>')
+        session = mock.Mock(headers={})
+        session.get.side_effect = lambda url, **kw: probe if url.endswith("/MU") else page
+        with tempfile.TemporaryDirectory(prefix="refresh-test-") as d:
+            kept = Path(d) / "MU-5.json"
+            kept.write_bytes(b"as first written")
+            with mock.patch("requests.Session", return_value=session):
+                result = transcripts.fetch(["MU"], data_dir=Path(d), sleep_between=0)
+            self.assertEqual(kept.read_bytes(), b"as first written")
+            self.assertEqual(result.cached, ["MU"])
 
 
 if __name__ == "__main__":

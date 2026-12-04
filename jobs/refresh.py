@@ -56,6 +56,10 @@ def prior_ciq_blocks(prev_fund: dict, keep: set[str]) -> dict[str, dict]:
             if t in keep and isinstance(v, dict) and v.get("ciq")}
 
 
+# Signal ids with these prefixes were discovered by a fetch. Every other id is
+# curated in seed.py, and this prefix check is all that carries it across refreshes.
+DISCOVERED_PREFIXES = ("rss-", "edgar-", "transcript-")
+
 # Stages whose upstream blips often and recovers by the next run: one failure
 # is noise, two in a row is an outage.
 FLAKY_STAGES = {"tw_universe", "us_universe"}
@@ -369,7 +373,6 @@ def main() -> int:
         transcript_signals = []
 
     # Tag + merge signals -------------------------------------------------
-    DISCOVERED_PREFIXES = ("rss-", "edgar-", "transcript-")
     existing = _load_json(DATA / "signals.json", [])
     curated_only = [s for s in existing if not s["id"].startswith(DISCOVERED_PREFIXES)]
     if not curated_only:

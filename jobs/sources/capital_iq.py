@@ -7,6 +7,11 @@ Three batched queries (one round-trip each, scaled by `WHERE companyId IN (...)`
        deriving historical EV/EBITDA (Period Last EV/EBITDA isn't a CIQ field;
        we compute TEV(100018) / EBITDA(4051) per fiscal year).
 
+CIQ owns the trailing multiples, their history, margins, growth, returns and
+USD fundamentals: they are audit-grade, currency-aware and consistent across
+markets, where yfinance has only a current snapshot. Forward estimates are not
+in Axiom's Xpressfeed subscription, so those come from prices.py.
+
 Output JSON keys are dashboard ticker symbols (e.g., "000660.KS"). Tickers
 without a `companyId` in the mapping are silently skipped.
 
@@ -35,7 +40,7 @@ class CIQResult:
 # from where they trade, so the suffix-of-ticker shortcut is unreliable. CIQ
 # also doesn't expose a reporting-currency column directly (per SKILL.md), so
 # refresh.py builds this map from the PLAYERS roster's `country` field and
-# passes it in.
+# passes it in. A country missing here reports as USD.
 COUNTRY_TO_CURRENCY = {
     "US": "USD",
     "TW": "TWD",
@@ -56,7 +61,9 @@ COUNTRY_TO_CURRENCY = {
 
 
 def get_connection():
-    """Open a Snowflake connection using the SF_* env vars (Doppler locally, repo secrets in CI)."""
+    """Open a Snowflake connection using the SF_* env vars: Doppler locally
+    (doppler.yaml; a Claude session in this repo already has them), repo secrets
+    in CI."""
     import snowflake.connector
 
     return snowflake.connector.connect(

@@ -63,6 +63,7 @@ SCREENER_URL = (
     "https://api.nasdaq.com/api/screener/stocks"
     "?tableonly=true&limit=10000&offset=0&download=true"
 )
+# The screener answers 403 without a browser User-Agent.
 SCREENER_HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -658,6 +659,8 @@ def fetch(existing: dict | None = None) -> dict:
     # otherwise silently ship a truncated universe with skewed medians and a green
     # "ok". If the assembled count collapses to <50% of the prior file, raise so
     # the caller's except-branch preserves the prior us_movers.json instead.
+    # In CI this is almost always Yahoo throttling GitHub's IPs; a local run
+    # from a residential IP is reliable.
     prior_count = (existing or {}).get("count") or len((existing or {}).get("stocks") or [])
     if prior_count and len(stocks) < 0.5 * prior_count:
         raise RuntimeError(

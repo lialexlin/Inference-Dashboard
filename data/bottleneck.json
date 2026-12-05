@@ -1,19 +1,19 @@
 {
   "hbm": {
-    "tightness_score": 73,
-    "signal_count_90d": 7,
-    "tightness_language_hits_per_signal": 0.143,
+    "tightness_score": 76,
+    "signal_count_90d": 8,
+    "tightness_language_hits_per_signal": 0.125,
     "cross_quarter_supply_tight": true,
     "evidence": [
       "Micron warns of tighter DRAM supply in 2027 and 2028 digitimes",
       "[MU] 'Supply allocation decisions may impact certain customers' (Q1) → 'Industry supply allocation decisions continue' (Q2) — no easing language added"
     ],
     "components": {
-      "density_pct": 0.467,
+      "density_pct": 0.533,
       "language_pct": 0.867,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-12-04T17:42:10.789212+00:00"
+    "updated_at": "2026-12-05T03:29:48.058687+00:00"
   },
   "foundry": {
     "tightness_score": 49,
@@ -28,7 +28,7 @@
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-12-04T17:42:10.789212+00:00"
+    "updated_at": "2026-12-05T03:29:48.058687+00:00"
   },
   "packaging": {
     "tightness_score": 8,
@@ -41,7 +41,7 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-04T17:42:10.789212+00:00"
+    "updated_at": "2026-12-05T03:29:48.058687+00:00"
   },
   "wfe": {
     "tightness_score": 8,
@@ -54,11 +54,11 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-04T17:42:10.789212+00:00"
+    "updated_at": "2026-12-05T03:29:48.058687+00:00"
   },
   "gpu": {
     "tightness_score": 52,
-    "signal_count_90d": 12,
+    "signal_count_90d": 11,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": true,
     "evidence": [
@@ -69,20 +69,20 @@
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-12-04T17:42:10.789212+00:00"
+    "updated_at": "2026-12-05T03:29:48.058687+00:00"
   },
   "networking": {
-    "tightness_score": 19,
+    "tightness_score": 16,
     "signal_count_90d": 7,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": false,
     "evidence": [],
     "components": {
-      "density_pct": 0.467,
+      "density_pct": 0.4,
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-04T17:42:10.789212+00:00"
+    "updated_at": "2026-12-05T03:29:48.058687+00:00"
   },
   "optics": {
     "tightness_score": 47,
@@ -97,7 +97,7 @@
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-12-04T17:42:10.789212+00:00"
+    "updated_at": "2026-12-05T03:29:48.058687+00:00"
   },
   "switches": {
     "tightness_score": 28,
@@ -112,11 +112,11 @@
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-12-04T17:42:10.789212+00:00"
+    "updated_at": "2026-12-05T03:29:48.058687+00:00"
   },
   "power": {
     "tightness_score": 37,
-    "signal_count_90d": 21,
+    "signal_count_90d": 20,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": false,
     "evidence": [],
@@ -125,24 +125,24 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-04T17:42:10.789212+00:00"
+    "updated_at": "2026-12-05T03:29:48.058687+00:00"
   },
   "cooling": {
-    "tightness_score": 19,
+    "tightness_score": 16,
     "signal_count_90d": 7,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": false,
     "evidence": [],
     "components": {
-      "density_pct": 0.467,
+      "density_pct": 0.4,
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-04T17:42:10.789212+00:00"
+    "updated_at": "2026-12-05T03:29:48.058687+00:00"
   },
   "hyperscalers": {
     "tightness_score": 35,
-    "signal_count_90d": 13,
+    "signal_count_90d": 14,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": false,
     "evidence": [],
@@ -151,7 +151,7 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-04T17:42:10.789212+00:00"
+    "updated_at": "2026-12-05T03:29:48.058687+00:00"
   },
   "neoclouds": {
     "tightness_score": 43,
@@ -166,20 +166,20 @@
       "language_pct": 0.933,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-04T17:42:10.789212+00:00"
+    "updated_at": "2026-12-05T03:29:48.058687+00:00"
   },
   "software": {
-    "tightness_score": 8,
-    "signal_count_90d": 6,
+    "tightness_score": 21,
+    "signal_count_90d": 8,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": false,
     "evidence": [],
     "components": {
-      "density_pct": 0.2,
+      "density_pct": 0.533,
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-04T17:42:10.789212+00:00"
+    "updated_at": "2026-12-05T03:29:48.058687+00:00"
   },
   "eda": {
     "tightness_score": 3,
@@ -192,11 +192,11 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-04T17:42:10.789212+00:00"
+    "updated_at": "2026-12-05T03:29:48.058687+00:00"
   },
   "substrates": {
     "tightness_score": 0,
-    "signal_count_90d": 0,
+    "signal_count_90d": 1,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": false,
     "evidence": [],
@@ -205,6 +205,6 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-04T17:42:10.789212+00:00"
+    "updated_at": "2026-12-05T03:29:48.058687+00:00"
   }
 }

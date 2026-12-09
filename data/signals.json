@@ -1,5 +1,97 @@
 [
   {
+    "id": "rss-bbce5a0991c7d2b4",
+    "date": "2026-12-09",
+    "source": "Utility Dive",
+    "source_type": "industry",
+    "headline": "NextEra, Dominion reach agreement with South Carolina stakeholders on $66.8B merger",
+    "quote": "The settlement agreement centers on ending a $494 million nuclear surcharge on customer bills. South Carolina regulators are slated to vote on the merger by the end of January.",
+    "url": "https://www.utilitydive.com/news/nextera-dominion-merger-agreement-south-carolina/876809/",
+    "layer_ids": [
+      "power"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-b06863556f879fb6",
+    "date": "2026-12-09",
+    "source": "SemiWiki",
+    "source_type": "analyst",
+    "headline": "Nanometer Precision at Production Speed",
+    "quote": "By Dev Gulati. Editorial note: This article is technology-focused and brand-agnostic. Numerical examples are illustrative calculations, not commercial product specifications. Semiconductor devices keep getting more complicated to build. Chiplets, high-bandwidth memory (HBM), through-silicon vias (TSVs), redistribution… Read More The post Nanometer Precision at Production Speed appeared first on SemiWiki .",
+    "url": "https://semiwiki.com/semiconductor-manufacturers/377171-nanometer-precision-at-production-speed/",
+    "layer_ids": [
+      "hbm",
+      "packaging"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "edgar-NVDA-0001045810-26-000101",
+    "accession": "0001045810-26-000101",
+    "form": "10-Q",
+    "date": "2026-12-09",
+    "source": "SEC EDGAR (NVDA)",
+    "source_type": "filing",
+    "headline": "NVDA files 10-Q: periodic report",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+    "layer_ids": [
+      "gpu",
+      "networking"
+    ],
+    "tickers": [
+      "NVDA"
+    ],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-deca275b019614ab",
+    "date": "2026-12-08",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "Samsung, SK Hynix face fresh pressure as US proposes new tariffs - digitimes",
+    "quote": "Samsung, SK Hynix face fresh pressure as US proposes new tariffs digitimes",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPdzZOZmdpNXJjbkVYYjlmYjV5cFBHb3h6djNaWkdhazhIWno4ZUJIQzF4LVJ1cUVfQ0tmSjBRQXJPUjBuem92YVNWMVQzUnZKdEJGdTduRTZyRGhoMGRkQlJGMnlKdkdiUE5pdmJiMlh6a3g3QUV2ZjliaWduOVZ2WE01T0gzMnh5Z1ZDZzRjVk1tMXN5MGlrV25JekRsUQ?oc=5",
+    "layer_ids": [
+      "hbm"
+    ],
+    "tickers": [
+      "000660.KS"
+    ],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-81f2cdb996a74e0d",
+    "date": "2026-12-08",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "Samsung raises fourth-quarter DRAM contract prices by about 20% - digitimes",
+    "quote": "Samsung raises fourth-quarter DRAM contract prices by about 20% digitimes",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPVnQ1RVlNd2NJZnRIVG9EMThHUEVaYjJsdlJIeTBoZlpkcnpIdFFHZDFEcUVSQWxSUk9uZktUYTNFRUx5OWlXZkRSdmpXaVY5SzROTGt2MUh6dzFoLV9xRnBEVFhhbmtnN1QyTG54UEZJRDlueS1NeGd0RVlSaW1jRThzeXBpZw?oc=5",
+    "layer_ids": [
+      "hbm"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-d3c026e129b02cdc",
+    "date": "2026-12-08",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "Intel EMIB-T to ramp production in 2027 as EMIB targets 14 reticles - digitimes",
+    "quote": "Intel EMIB-T to ramp production in 2027 as EMIB targets 14 reticles digitimes",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQaXZaVmFYYUw4eks2LWxkTVZVd1YzU0N5Q2NHUjdnNTZHSjdIbHk3SG5uY3dnemdMc2l6S2VvcmpHYXRwMk1RYUJ0WjlrVlFnTFF3MUVJalM1dDd1RkFuNUZ4eG5ZcGZwLXZLcDhLdnlkN0FzOVdWM1QtZjFjX2V5S3dQa2lvY2x1WWhtcDZ0MndXMFhWczN1YXRZSlg?oc=5",
+    "layer_ids": [
+      "packaging"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
     "id": "rss-6ad57088f820daa0",
     "date": "2026-12-08",
     "source": "DigiTimes",
@@ -42,22 +134,6 @@
     "arch_risk": false
   },
   {
-    "id": "rss-8462af1fed44d2ed",
-    "date": "2026-12-07",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "CXMT launches HBM3E at 40% yield, ahead of where Samsung, SK Hynix started - digitimes",
-    "quote": "CXMT launches HBM3E at 40% yield, ahead of where Samsung, SK Hynix started digitimes",
-    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPN2tMUzBKUEF0aVA1eFZ4S3hiNnJlYVZMRmIzWHctbGl4RWx2VE45ejgzWnZadnhWQTZPelhjOHRQTXpCV0JsaDR5Y1lIenFKeFdwLXY5UW9FbGVhXy02ZXVvcmxHX3FqMkFwX3c2M3NhZVQxNTVhRUxmNlMwa0ZEWHotYVUwM25OcFE?oc=5",
-    "layer_ids": [
-      "hbm"
-    ],
-    "tickers": [
-      "000660.KS"
-    ],
-    "arch_risk": false
-  },
-  {
     "id": "rss-7869768b6c35fa82",
     "date": "2026-12-07",
     "source": "DigiTimes",
@@ -75,17 +151,66 @@
     "arch_risk": false
   },
   {
-    "id": "rss-c6c966c71dcc5bf2",
+    "id": "rss-e6b628655580753b",
     "date": "2026-12-07",
     "source": "DigiTimes",
     "source_type": "industry",
-    "headline": "MediaTek patent filing pairs TSMC and Intel packaging for AI chips - digitimes",
-    "quote": "MediaTek patent filing pairs TSMC and Intel packaging for AI chips digitimes",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNb04yX2U5aWpUMUpsbTdIUVhkd21VbFJldHl1cjB6RUNWRjdJNmJjaDlMc2ttU3lmdU5uTllVYWEyTXdOZXYzdXVUb0ZFTFcxWFJJYmhVUVp6cG04bFhVUnZlMldHSEhocGZwdnZCc3Q3OE5Yc2tBcFU0bWtZTWRPN19ITS1RVDdrME41eWJnenA?oc=5",
+    "headline": "AWS still bets on TSMC, Taiwan suppliers amid CoWoS crunch, urges faster capacity expansion - digitimes",
+    "quote": "AWS still bets on TSMC, Taiwan suppliers amid CoWoS crunch, urges faster capacity expansion digitimes",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNRkdQeHJueEVyQ1RQSWlQSllPOTJHQzB5T1ZMUVQwVEdkYy1xSENMN21Yb0ZjMW1neVEzcC1oOEVkS1g5NVpYc0ttZzlSc2o3aGJ0bmFuSGNGSDVBLXdXemxFQ0N1UXMtd2lwTFlpcVM3cXJvVV9GY3V3UGRYWDROdjJtRlZtUQ?oc=5",
     "layer_ids": [
+      "packaging",
       "foundry"
     ],
     "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-f28b59065b92db52",
+    "date": "2026-12-07",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "SK Hynix to pause 24GB mobile DRAM production in 2027 - digitimes",
+    "quote": "SK Hynix to pause 24GB mobile DRAM production in 2027 digitimes",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQYTh3SkJSQ05aNnhOSG05Y253M3RUVS15U283Um04UHpRS3lKUldwT0I2bEVDQ2dEOTAwLXhQWlk3RWVhVU5yYy1aeXl2WWFoeVZCXzFLUTZWd0QzLXRBaVM1MTBPbFR2RFkwbkpYVWFDR3NsSk5vbnRXbmtMWkJ3eURETGNMTFBmUmVIdE1yZ1EyV0Zxdlk1eGxjbmoydw?oc=5",
+    "layer_ids": [
+      "hbm"
+    ],
+    "tickers": [
+      "000660.KS"
+    ],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-8462af1fed44d2ed",
+    "date": "2026-12-07",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "CXMT launches HBM3E at 40% yield, ahead of where Samsung, SK Hynix started - digitimes",
+    "quote": "CXMT launches HBM3E at 40% yield, ahead of where Samsung, SK Hynix started digitimes",
+    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPN2tMUzBKUEF0aVA1eFZ4S3hiNnJlYVZMRmIzWHctbGl4RWx2VE45ejgzWnZadnhWQTZPelhjOHRQTXpCV0JsaDR5Y1lIenFKeFdwLXY5UW9FbGVhXy02ZXVvcmxHX3FqMkFwX3c2M3NhZVQxNTVhRUxmNlMwa0ZEWHotYVUwM25OcFE?oc=5",
+    "layer_ids": [
+      "hbm"
+    ],
+    "tickers": [
+      "000660.KS"
+    ],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-c6ff7c8972794df2",
+    "date": "2026-12-07",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "SK Hynix scraps plan for Solidigm's US$45 billion chip plant in New York - digitimes",
+    "quote": "SK Hynix scraps plan for Solidigm's US$45 billion chip plant in New York digitimes",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOWkU5UHVTcXlfSEh3cjkxb2NqTWNlbE9KN0hhQ2ZXazRWMGpvQ1pBLUhpMFpLZTE3ODNFdG1jc0g2VThDUjdGSG9XWFhoX0loelBTTV9NdWxkVGYxaV8wZzV6bVlLcWRhQXQ5WUh6NWFYbURPMVp2dG9wcnZTdFBmYjlnaEZTTTFjUkNWYVczbGdwWFlN?oc=5",
+    "layer_ids": [
+      "hbm"
+    ],
+    "tickers": [
+      "000660.KS"
+    ],
     "arch_risk": false
   },
   {
@@ -131,21 +256,6 @@
     "arch_risk": false
   },
   {
-    "id": "rss-cebc8b8861a8258c",
-    "date": "2026-12-06",
-    "source": "SemiWiki",
-    "source_type": "analyst",
-    "headline": "Intel Claims a Foundry First With Its Nine-Reticle AI Chip Package",
-    "quote": "Intel Foundry says it has begun initial production of a 120 × 120 mm chip package in the nine-reticle class, a format designed to fit multiple processors and stacks of high-bandwidth memory into a single assembly. Intel was kind enough to to provide a packaging update. The company said it was the only foundry capable of mass-producing… Read More The post Intel Claims a Foundry First With Its Nine-Reticle AI Chip Package appeared first on SemiWiki .",
-    "url": "https://semiwiki.com/semiconductor-manufacturers/intel/377167-intel-claims-a-foundry-first-with-its-nine-reticle-ai-chip-package/",
-    "layer_ids": [
-      "hbm",
-      "foundry"
-    ],
-    "tickers": [],
-    "arch_risk": false
-  },
-  {
     "id": "rss-6012fdd599845a96",
     "date": "2026-12-05",
     "source": "DigiTimes",
@@ -153,37 +263,6 @@
     "headline": "Trump praises TSMC's C.C. Wei at Arizona groundbreaking, blames past US leaders, not Taiwan, for chip decline - digitimes",
     "quote": "Trump praises TSMC's C.C. Wei at Arizona groundbreaking, blames past US leaders, not Taiwan, for chip decline digitimes",
     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBiN1dzdW9TT05KbGJ0RVpTUU5hOFBxYzFsUlF3Q2UwVnpRRXJ5ak5xZllibTVuYWxaaDlpRUxsald6V3dwME1CZ0ktVHFvNzgxVFBJZlRIM0NaMUs2WW1V?oc=5",
-    "layer_ids": [
-      "foundry"
-    ],
-    "tickers": [],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-b0ab8581392dca29",
-    "date": "2026-12-05",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "Nvidia's China sales undercut push for ASML, TSMC to match US controls, lawmaker says - digitimes",
-    "quote": "Nvidia's China sales undercut push for ASML, TSMC to match US controls, lawmaker says digitimes",
-    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPZjBXekFnSEZBX2dhcHd2UDhFZS1VcXNqRnN2dUlvc3lYRDhQcXlmbVJKaFRqZmJHOTI0QU9VUXBpdGkyQVBHR2tfUzAxakNYcFJzazc3bmpNWFUybTFmei0zbWNxLTBoY0p2ZlBwclRqVFJnUU4xcW10NTBIMW9ya1NORQ?oc=5",
-    "layer_ids": [
-      "wfe",
-      "foundry"
-    ],
-    "tickers": [
-      "ASML"
-    ],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-7a91978e5de338bc",
-    "date": "2026-12-05",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "TSMC's Arizona release keeps Jensen Huang close, even as he stays away - digitimes",
-    "quote": "TSMC's Arizona release keeps Jensen Huang close, even as he stays away digitimes",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMjhFVTVCOFVXY3RLeDlNNEVzYWlPSHRJUWJhMWdnX3pFOWN5cjJPRFp3M2h3TUlFQmZHanJ0WEFmZHRjY2VyTEJ1OFAzQ0JwNTNlUlN0c05XYUg0QUZUVnNjUTNZYk1EUWc3cUpVT2Z3Z0piN1FRdEE1aHFEaC1pRkxNaDdQREZxX1FxeTR1ZlpGUmVK?oc=5",
     "layer_ids": [
       "foundry"
     ],
@@ -214,39 +293,6 @@
     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQczhvbkpIQ05abGJRYmxtVHdicnAzWHQzaEpsVVhmeHl0UXpqNUhVTzRTbkZ6R0FrbllYTklTdGZiZHhJS0NMMFZfOVZsRmZvSHhIVkNaMm52NXYxNjh4bDZLYkEwZGRVN2c2NjdLd3JVd09Melppbi1PQ3FBN3k3a0lSY1FPYmtGdF9DUTBvSnJmdGZKYjlSeGhsbGd6OU1WOU5ISldIQ1lFZkE?oc=5",
     "layer_ids": [
       "hbm"
-    ],
-    "tickers": [
-      "000660.KS"
-    ],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-bb6a6a4652196972",
-    "date": "2026-12-04",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "Samsung, SK Hynix face new risks from US curbs on Nvidia chips - digitimes",
-    "quote": "Samsung, SK Hynix face new risks from US curbs on Nvidia chips digitimes",
-    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOazIwSmlYVndtWVVPYzJJT01OQnE1alhBN3JVVkJ6QlpEZFhXUXZRcURHc3d1WU5BM1Voc3Z1ZGJkS2FhSGhkdGd3a194dDBkakR5TW9IQWFuRnVwdmRXdW5seTdGRW5wRWJfVkdyMzl1NzRRNHg3ZXg3MzA1Vkg0VDd4RHlyVEFXR2xiSkpn?oc=5",
-    "layer_ids": [
-      "hbm"
-    ],
-    "tickers": [
-      "000660.KS"
-    ],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-4f1c1392181ca0be",
-    "date": "2026-12-04",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "AWS in talks with Samsung, SK Hynix for next-gen HBM - digitimes",
-    "quote": "AWS in talks with Samsung, SK Hynix for next-gen HBM digitimes",
-    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQWGRtWjRlejJHUEFFcGZfSk1CMzlMS01ITUhjdFh4OXRYY0hRTnlvdnMyaDdyNW83V2lPaTdPSS11bDJzNGZuYjBUWkRDTXYza2VIZUdnMV9uaVJ4WDlSU0tlNG9kVTdKVFBMdDhub2JOQ0FlbTBPVEtwOWJiNDNyMkFFaF9iV2dlUlE?oc=5",
-    "layer_ids": [
-      "hbm",
-      "hyperscalers"
     ],
     "tickers": [
       "000660.KS"
@@ -465,15 +511,14 @@
     "arch_risk": false
   },
   {
-    "id": "rss-b2ac8b0a798274d3",
-    "date": "2026-11-23",
+    "id": "rss-e95a774d88b90e5d",
+    "date": "2026-11-25",
     "source": "DigiTimes",
     "source_type": "industry",
-    "headline": "Microsoft, Google turn to Intel EMIB as CSPs seek alternatives to TSMC CoWoS - digitimes",
-    "quote": "Microsoft, Google turn to Intel EMIB as CSPs seek alternatives to TSMC CoWoS digitimes",
-    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxONElwbFRYeVpObXcxUHg2cTdHWEpSWWxIV2JlR0l3c1NTVXJScnh4OWZFSzZBWUl6aDlvYjQyXzg3TTZ3Q0RSbXNlVnloNENwTUdiX29pV2xMLU5WZl9kMmh3d0U4NGNkQm12TmFPSHd6MmNQNHBfSGFwOVoydlBLRzJDdDA3RTk2RHlZeg?oc=5",
+    "headline": "TSMC sets Dec. 4 Arizona celebration with Trump, C.C. Wei expected - digitimes",
+    "quote": "TSMC sets Dec. 4 Arizona celebration with Trump, C.C. Wei expected digitimes",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPYmhXT3pPbzQyejlPMjRpWGhWSU5JaGJsRW92bnNTWGpIYXpnVmhzOWF1b1I4a2k0U0dzRTN6QUduNFNhRHdhSlZTMjFvbUhhdEFDVm1ON3IxSF9sNmdTaThPdVBQTUliaEU3NlF3Q0hOSWU0ZVRFcDI2RTU5bG15SHVXczZtQ3RNVWVB?oc=5",
     "layer_ids": [
-      "packaging",
       "foundry"
     ],
     "tickers": [],
@@ -4537,44 +4582,6 @@
       "speaker": "Kevin Engel",
       "role": "Executives"
     },
-    "arch_risk": false
-  },
-  {
-    "id": "edgar-NVDA-0001045810-26-000052",
-    "accession": "0001045810-26-000052",
-    "form": "10-Q",
-    "date": "2026-05-20",
-    "source": "SEC EDGAR (NVDA)",
-    "source_type": "filing",
-    "headline": "NVDA files 10-Q: periodic report",
-    "quote": "",
-    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm",
-    "layer_ids": [
-      "gpu",
-      "networking"
-    ],
-    "tickers": [
-      "NVDA"
-    ],
-    "arch_risk": false
-  },
-  {
-    "id": "edgar-NVDA-0001045810-26-000051",
-    "accession": "0001045810-26-000051",
-    "form": "8-K",
-    "date": "2026-05-20",
-    "source": "SEC EDGAR (NVDA)",
-    "source_type": "filing",
-    "headline": "NVDA files 8-K: Earnings release",
-    "quote": "",
-    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/nvda-20260520.htm",
-    "layer_ids": [
-      "gpu",
-      "networking"
-    ],
-    "tickers": [
-      "NVDA"
-    ],
     "arch_risk": false
   },
   {

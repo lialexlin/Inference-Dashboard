@@ -1,7 +1,7 @@
 {
   "hbm": {
     "tightness_score": 49,
-    "signal_count_90d": 11,
+    "signal_count_90d": 10,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": true,
     "evidence": [
@@ -12,22 +12,22 @@
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-12-09T23:53:25.728574+00:00"
+    "updated_at": "2026-12-10T10:16:03.065617+00:00"
   },
   "foundry": {
-    "tightness_score": 49,
-    "signal_count_90d": 11,
+    "tightness_score": 52,
+    "signal_count_90d": 13,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": true,
     "evidence": [
       "[INTC] Latest filing introduces tightness language absent from prior"
     ],
     "components": {
-      "density_pct": 0.733,
+      "density_pct": 0.8,
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-12-09T23:53:25.728574+00:00"
+    "updated_at": "2026-12-10T10:16:03.065617+00:00"
   },
   "packaging": {
     "tightness_score": 19,
@@ -40,11 +40,11 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-09T23:53:25.728574+00:00"
+    "updated_at": "2026-12-10T10:16:03.065617+00:00"
   },
   "wfe": {
     "tightness_score": 8,
-    "signal_count_90d": 4,
+    "signal_count_90d": 5,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": false,
     "evidence": [],
@@ -53,7 +53,7 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-09T23:53:25.728574+00:00"
+    "updated_at": "2026-12-10T10:16:03.065617+00:00"
   },
   "gpu": {
     "tightness_score": 39,
@@ -68,7 +68,7 @@
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-12-09T23:53:25.728574+00:00"
+    "updated_at": "2026-12-10T10:16:03.065617+00:00"
   },
   "networking": {
     "tightness_score": 13,
@@ -81,7 +81,7 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-09T23:53:25.728574+00:00"
+    "updated_at": "2026-12-10T10:16:03.065617+00:00"
   },
   "optics": {
     "tightness_score": 47,
@@ -96,7 +96,7 @@
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-12-09T23:53:25.728574+00:00"
+    "updated_at": "2026-12-10T10:16:03.065617+00:00"
   },
   "switches": {
     "tightness_score": 31,
@@ -111,7 +111,7 @@
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-12-09T23:53:25.728574+00:00"
+    "updated_at": "2026-12-10T10:16:03.065617+00:00"
   },
   "power": {
     "tightness_score": 37,
@@ -124,7 +124,7 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-09T23:53:25.728574+00:00"
+    "updated_at": "2026-12-10T10:16:03.065617+00:00"
   },
   "cooling": {
     "tightness_score": 13,
@@ -137,7 +137,7 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-09T23:53:25.728574+00:00"
+    "updated_at": "2026-12-10T10:16:03.065617+00:00"
   },
   "hyperscalers": {
     "tightness_score": 35,
@@ -150,7 +150,7 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-09T23:53:25.728574+00:00"
+    "updated_at": "2026-12-10T10:16:03.065617+00:00"
   },
   "neoclouds": {
     "tightness_score": 43,
@@ -165,7 +165,7 @@
       "language_pct": 0.933,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-09T23:53:25.728574+00:00"
+    "updated_at": "2026-12-10T10:16:03.065617+00:00"
   },
   "software": {
     "tightness_score": 19,
@@ -178,7 +178,7 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-09T23:53:25.728574+00:00"
+    "updated_at": "2026-12-10T10:16:03.065617+00:00"
   },
   "eda": {
     "tightness_score": 3,
@@ -191,7 +191,7 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-09T23:53:25.728574+00:00"
+    "updated_at": "2026-12-10T10:16:03.065617+00:00"
   },
   "substrates": {
     "tightness_score": 0,
@@ -204,6 +204,6 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-09T23:53:25.728574+00:00"
+    "updated_at": "2026-12-10T10:16:03.065617+00:00"
   }
 }

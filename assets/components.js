@@ -229,7 +229,7 @@ window.renderSignalCard = function (sig, opts) {
 
 // Cross-quarter shifts — a single synthesized "what's changed over the last
 // 2-4 filings" card per stock. Data lives in data/cross_quarter.json,
-// populated by the Claude.ai daily routine (see docs/claude-routine-prompt.md).
+// populated by a claude.ai routine (paused since May 2026).
 // Schema: { headline, covers, as_of, based_on_accessions, shifts: [{area,
 // direction, trend, note}], verdict }.
 const CQ_DIR_UP = new Set(["accelerating", "improving", "raised", "easing", "expanding"]);

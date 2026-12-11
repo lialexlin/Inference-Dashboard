@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-12-10T10:16:03.160272+00:00",
+  "as_of": "2026-12-11T02:18:20.319288+00:00",
   "triggers": {
     "token_growth": {
       "state": "red",
       "evidence": [
-        "WoW token-throughput change: -19.0% (snapshot 2026-12-09)",
-        "Top WoW share gainers: glm-5.3-flash-20260826 +3.1pp, claude-opus-5.5-20260921 +2.8pp"
+        "WoW token-throughput change: -18.4% (snapshot 2026-12-10)",
+        "Top WoW share gainers: claude-opus-5.5-20260921 +2.7pp, muse-ember-1.1-20261208 +2.4pp"
       ],
       "rule": "Frontier inference WoW token growth: GREEN ≥+5% / AMBER 0–5% / RED negative or history insufficient."
     },

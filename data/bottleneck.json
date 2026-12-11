@@ -1,46 +1,46 @@
 {
   "hbm": {
-    "tightness_score": 49,
-    "signal_count_90d": 10,
+    "tightness_score": 31,
+    "signal_count_90d": 6,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": true,
     "evidence": [
       "[MU] 'Supply allocation decisions may impact certain customers' (Q1) → 'Industry supply allocation decisions continue' (Q2) — no easing language added"
     ],
     "components": {
-      "density_pct": 0.733,
+      "density_pct": 0.267,
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-12-10T10:16:03.065617+00:00"
+    "updated_at": "2026-12-11T02:18:20.280270+00:00"
   },
   "foundry": {
-    "tightness_score": 52,
-    "signal_count_90d": 13,
+    "tightness_score": 36,
+    "signal_count_90d": 7,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": true,
     "evidence": [
       "[INTC] Latest filing introduces tightness language absent from prior"
     ],
     "components": {
-      "density_pct": 0.8,
+      "density_pct": 0.4,
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-12-10T10:16:03.065617+00:00"
+    "updated_at": "2026-12-11T02:18:20.280270+00:00"
   },
   "packaging": {
-    "tightness_score": 19,
+    "tightness_score": 21,
     "signal_count_90d": 8,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": false,
     "evidence": [],
     "components": {
-      "density_pct": 0.467,
+      "density_pct": 0.533,
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-10T10:16:03.065617+00:00"
+    "updated_at": "2026-12-11T02:18:20.280270+00:00"
   },
   "wfe": {
     "tightness_score": 8,
@@ -53,10 +53,10 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-10T10:16:03.065617+00:00"
+    "updated_at": "2026-12-11T02:18:20.280270+00:00"
   },
   "gpu": {
-    "tightness_score": 39,
+    "tightness_score": 41,
     "signal_count_90d": 8,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": true,
@@ -64,27 +64,27 @@
       "[NVDA] Both filings cite data-center / energy / capital availability as the gating constraint on customer deployments — no easing language added"
     ],
     "components": {
-      "density_pct": 0.467,
+      "density_pct": 0.533,
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-12-10T10:16:03.065617+00:00"
+    "updated_at": "2026-12-11T02:18:20.280270+00:00"
   },
   "networking": {
-    "tightness_score": 13,
+    "tightness_score": 16,
     "signal_count_90d": 7,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": false,
     "evidence": [],
     "components": {
-      "density_pct": 0.333,
+      "density_pct": 0.4,
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-10T10:16:03.065617+00:00"
+    "updated_at": "2026-12-11T02:18:20.280270+00:00"
   },
   "optics": {
-    "tightness_score": 47,
+    "tightness_score": 52,
     "signal_count_90d": 9,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": true,
@@ -92,11 +92,11 @@
       "[LITE] Supply-tightness language present in both latest filings"
     ],
     "components": {
-      "density_pct": 0.667,
+      "density_pct": 0.8,
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-12-10T10:16:03.065617+00:00"
+    "updated_at": "2026-12-11T02:18:20.280270+00:00"
   },
   "switches": {
     "tightness_score": 31,
@@ -111,11 +111,11 @@
       "language_pct": 0.0,
       "supply_signal": 1.0
     },
-    "updated_at": "2026-12-10T10:16:03.065617+00:00"
+    "updated_at": "2026-12-11T02:18:20.280270+00:00"
   },
   "power": {
     "tightness_score": 37,
-    "signal_count_90d": 21,
+    "signal_count_90d": 22,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": false,
     "evidence": [],
@@ -124,24 +124,24 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-10T10:16:03.065617+00:00"
+    "updated_at": "2026-12-11T02:18:20.280270+00:00"
   },
   "cooling": {
-    "tightness_score": 13,
-    "signal_count_90d": 7,
+    "tightness_score": 21,
+    "signal_count_90d": 8,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": false,
     "evidence": [],
     "components": {
-      "density_pct": 0.333,
+      "density_pct": 0.533,
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-10T10:16:03.065617+00:00"
+    "updated_at": "2026-12-11T02:18:20.280270+00:00"
   },
   "hyperscalers": {
     "tightness_score": 35,
-    "signal_count_90d": 14,
+    "signal_count_90d": 13,
     "tightness_language_hits_per_signal": 0.0,
     "cross_quarter_supply_tight": false,
     "evidence": [],
@@ -150,37 +150,9 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-10T10:16:03.065617+00:00"
+    "updated_at": "2026-12-11T02:18:20.280270+00:00"
   },
   "neoclouds": {
-    "tightness_score": 43,
-    "signal_count_90d": 3,
-    "tightness_language_hits_per_signal": 0.333,
-    "cross_quarter_supply_tight": false,
-    "evidence": [
-      "CoreWeave Is Accelerating To Escape Velocity Thanks To GPU Shortages"
-    ],
-    "components": {
-      "density_pct": 0.133,
-      "language_pct": 0.933,
-      "supply_signal": 0.0
-    },
-    "updated_at": "2026-12-10T10:16:03.065617+00:00"
-  },
-  "software": {
-    "tightness_score": 19,
-    "signal_count_90d": 8,
-    "tightness_language_hits_per_signal": 0.0,
-    "cross_quarter_supply_tight": false,
-    "evidence": [],
-    "components": {
-      "density_pct": 0.467,
-      "language_pct": 0.0,
-      "supply_signal": 0.0
-    },
-    "updated_at": "2026-12-10T10:16:03.065617+00:00"
-  },
-  "eda": {
     "tightness_score": 3,
     "signal_count_90d": 2,
     "tightness_language_hits_per_signal": 0.0,
@@ -191,7 +163,35 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-10T10:16:03.065617+00:00"
+    "updated_at": "2026-12-11T02:18:20.280270+00:00"
+  },
+  "software": {
+    "tightness_score": 21,
+    "signal_count_90d": 8,
+    "tightness_language_hits_per_signal": 0.0,
+    "cross_quarter_supply_tight": false,
+    "evidence": [],
+    "components": {
+      "density_pct": 0.533,
+      "language_pct": 0.0,
+      "supply_signal": 0.0
+    },
+    "updated_at": "2026-12-11T02:18:20.280270+00:00"
+  },
+  "eda": {
+    "tightness_score": 43,
+    "signal_count_90d": 3,
+    "tightness_language_hits_per_signal": 0.333,
+    "cross_quarter_supply_tight": false,
+    "evidence": [
+      "Synopsys enters fiscal 2027 with record backlog as chip IP margins recover digitimes"
+    ],
+    "components": {
+      "density_pct": 0.133,
+      "language_pct": 0.933,
+      "supply_signal": 0.0
+    },
+    "updated_at": "2026-12-11T02:18:20.280270+00:00"
   },
   "substrates": {
     "tightness_score": 0,
@@ -204,6 +204,6 @@
       "language_pct": 0.0,
       "supply_signal": 0.0
     },
-    "updated_at": "2026-12-10T10:16:03.065617+00:00"
+    "updated_at": "2026-12-11T02:18:20.280270+00:00"
   }
 }

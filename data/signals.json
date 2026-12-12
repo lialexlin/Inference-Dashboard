@@ -14,15 +14,78 @@
     "arch_risk": false
   },
   {
-    "id": "rss-cbbd59fe2d0bf198",
-    "date": "2026-12-10",
-    "source": "Utility Dive",
-    "source_type": "industry",
-    "headline": "The AP1000 Is ready. No one wants to go first after Vogtle.",
-    "quote": "The AP1000 is ready. No one wants to go first after Vogtle because the financial risk is lopsided, writes Joy Jiang, a nuclear energy innovation analyst at the Breakthrough Institute.",
-    "url": "https://www.utilitydive.com/news/ap1000-ready-no-one-wants-to-go-first-after-vogtle/875502/",
+    "id": "rss-1ba1f340ceb93834",
+    "date": "2026-12-11",
+    "source": "Nikkei Asia",
+    "source_type": "news",
+    "headline": "South Korea's SK Hynix to build chip-packaging plant in Malaysia - Nikkei Asia",
+    "quote": "South Korea's SK Hynix to build chip-packaging plant in Malaysia Nikkei Asia",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNmpzZnN5dzZ0eDFqWThBTUVKWjlwVzMzVFdIbUlOLTlTSllWVk04REhhY1l4TzVCYkZhQ0d1c2lSSXNOVElTMTlrbERDRlNGVkdWeThuYnJxSjRLVTZUVzg4ZWRZYmNVU2JIdVU4S1NTR1NOSHljOHZBb0VTT2Z4bHFUWHVTbXV3VzZ2VlFZaEF1WjlqOGNuZ2dTRmYyTnEyWGFsSGFfcTBkRjFIY1BoRjhWZTh2cDhO?oc=5",
     "layer_ids": [
-      "power"
+      "hbm"
+    ],
+    "tickers": [
+      "000660.KS"
+    ],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-1754f2f64aaf2f5e",
+    "date": "2026-12-11",
+    "source": "SemiWiki",
+    "source_type": "analyst",
+    "headline": "Semiconductor Packaging Is Becoming a Bigger Part of the Chip Innovation Race",
+    "quote": "An AI accelerator can perform enormous numbers of calculations, but it can only work as fast as its memory supplies the data. Making the transistors smaller can improve the compute engine. Moving memory closer and giving it a wider connection can improve how much of that engine gets used. That second set of decisions happens inside… Read More The post Semiconductor Packaging Is Becoming a Bigger Part of the Chip Innovation Race appeared first on SemiWiki .",
+    "url": "https://semiwiki.com/semiconductor-manufacturers/tsmc/377061-semiconductor-packaging-is-becoming-a-bigger-part-of-the-chip-innovation-race/",
+    "layer_ids": [
+      "gpu"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "edgar-AMAT-0001628280-26-078645",
+    "accession": "0001628280-26-078645",
+    "form": "10-K",
+    "date": "2026-12-11",
+    "source": "SEC EDGAR (AMAT)",
+    "source_type": "filing",
+    "headline": "AMAT files 10-K: periodic report",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm",
+    "layer_ids": [
+      "wfe"
+    ],
+    "tickers": [
+      "AMAT"
+    ],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-8e6596344df77f96",
+    "date": "2026-12-10",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "Micron seeks HBM designers in Seoul - digitimes",
+    "quote": "Micron seeks HBM designers in Seoul digitimes",
+    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQWFFhY0w0eGVhN3lSeEFJMjVNME80ZTVWN2JESGRtM2w2VGJYNFpDQ0UwYkU5cVV2T21KLXlVeU54S3E3NDRTbTdfdE0xZ1RwTWZJVDVDYm1MbTNQc2ZxMWREOXQwenh1UnVBSVRrd0lTVmpSVHd0NEI3UFhDUUFjUEpQZ29zME0zdWc?oc=5",
+    "layer_ids": [
+      "hbm"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-a73e9e3a0f15e6ca",
+    "date": "2026-12-10",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "Cadence CEO says AI chip design demand is unaffected by capex jitters, with growth running at about 21% - digitimes",
+    "quote": "Cadence CEO says AI chip design demand is unaffected by capex jitters, with growth running at about 21% digitimes",
+    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQSDVxUzg5dmdVRlROSWFmM2pUaHNCdFp6YW5QWmV5WnFFdlUxRkV4WXl4REJSRHgyRVVYdTFfT3V4RDZBZEFLU0xHT1RwUmRQUW5sTkdHUEpleHFZczZ1WVloSkMzUDZpTjRtUnpDVWxYVTJ0Y3RCUXB1eG9taFhIREMyT004cjRIX3c?oc=5",
+    "layer_ids": [
+      "eda",
+      "hyperscalers"
     ],
     "tickers": [],
     "arch_risk": false
@@ -70,18 +133,18 @@
     "arch_risk": false
   },
   {
-    "id": "rss-dbe5bd7592d5f7c2",
+    "id": "rss-d3975e8a1dcd32eb",
     "date": "2026-12-09",
     "source": "DigiTimes",
     "source_type": "industry",
-    "headline": "Applied Materials hires 1,000 service staff a quarter as fab build-out stretches support teams - digitimes",
-    "quote": "Applied Materials hires 1,000 service staff a quarter as fab build-out stretches support teams digitimes",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNOE1QbUFmZzUxaTB1LU5tMm1iZnh4Zzk5bnhlZlZFRm9TeU1xZG9RWU1kM2tVck95Nm01TThoSFBXWmdDa3dWbFNwZmh2RGFtc1lIbVRQMDlOaUJjcWlHYnpIV0FsZTZQcWM5aEV2ZGlBU0t4dWFRUjJwNzVxbmJlRU5zUlZrNE9MLVNrb0NzaHREaDd1cm4tQlhBbVVuams?oc=5",
+    "headline": "SK Hynix shelves sale of stake in China packaging plant - digitimes",
+    "quote": "SK Hynix shelves sale of stake in China packaging plant digitimes",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOVloyOU1aT2tWcFNNZzRvbjRrd3hMSWtOUENZbWdiOU9EcW4yS1FmTnlfdlV1aGJoN2x3WVVnRmVjeno0TDY4aHB3S1J2eVU1OFl5Wm1qR19QWmlyUFZUVjN4MzRxUTAyTUdWX1hsUTRfZFVXbXdhc0R2ZHlsVVgzV0UtYW55cUcwZEpkb2EySmxJZw?oc=5",
     "layer_ids": [
-      "wfe"
+      "hbm"
     ],
     "tickers": [
-      "AMAT"
+      "000660.KS"
     ],
     "arch_risk": false
   },
@@ -119,20 +182,6 @@
     "arch_risk": false
   },
   {
-    "id": "rss-bd86439a9df28e70",
-    "date": "2026-12-08",
-    "source": "Nikkei Asia",
-    "source_type": "news",
-    "headline": "Japan's Q3 GDP contraction widens on weak exports, inventories - Nikkei Asia",
-    "quote": "Japan's Q3 GDP contraction widens on weak exports, inventories Nikkei Asia",
-    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOLVRaVDMtNmFKUnNNTnlQbm1Ec1ZtaVpFTnhKLVI5b0lkRFo3Y19jeHo5R3U0bks2azVwODBGV0hqTEJpV3Q2U25GNm9LX3c2Z2s4SW1oakJUdUU2NlNrNXY5ejd5U0Q5anpIWFVFNHp0STBmM3dtTnFVaG9QUnBTWE1HTVdhdG4zR0ZSQmV0MjhKa1ZHWEY5Yg?oc=5",
-    "layer_ids": [
-      "cooling"
-    ],
-    "tickers": [],
-    "arch_risk": false
-  },
-  {
     "id": "rss-6ad57088f820daa0",
     "date": "2026-12-08",
     "source": "DigiTimes",
@@ -144,22 +193,6 @@
       "foundry"
     ],
     "tickers": [],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-34fd7dd9a651fbfb",
-    "date": "2026-12-08",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "Samsung, SK Hynix step up chipmaking tool orders - digitimes",
-    "quote": "Samsung, SK Hynix step up chipmaking tool orders digitimes",
-    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNa0h1RmxtcVBEdUpYR0ZlNTNoQzNRUlJFZFhaYTdhN1FhbzlkNnQ4Wm8td3pOc3ppU0tmdFhsWm1xU2dLT2VMWTUyY1N4NlIwYnJjWFd2VDQ2NjFxS3ZxTm1jLUNpTUZ1Y1F6aUpCVTlBblRmQmM0MXc0cXRaVEJ4WEpQdl9wY2k5aHoxRWtaWQ?oc=5",
-    "layer_ids": [
-      "hbm"
-    ],
-    "tickers": [
-      "000660.KS"
-    ],
     "arch_risk": false
   },
   {
@@ -220,21 +253,6 @@
     "arch_risk": false
   },
   {
-    "id": "rss-e6b628655580753b",
-    "date": "2026-12-07",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "AWS still bets on TSMC, Taiwan suppliers amid CoWoS crunch, urges faster capacity expansion - digitimes",
-    "quote": "AWS still bets on TSMC, Taiwan suppliers amid CoWoS crunch, urges faster capacity expansion digitimes",
-    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNRkdQeHJueEVyQ1RQSWlQSllPOTJHQzB5T1ZMUVQwVEdkYy1xSENMN21Yb0ZjMW1neVEzcC1oOEVkS1g5NVpYc0ttZzlSc2o3aGJ0bmFuSGNGSDVBLXdXemxFQ0N1UXMtd2lwTFlpcVM3cXJvVV9GY3V3UGRYWDROdjJtRlZtUQ?oc=5",
-    "layer_ids": [
-      "packaging",
-      "foundry"
-    ],
-    "tickers": [],
-    "arch_risk": false
-  },
-  {
     "id": "rss-23ef0d6c80cbe31f",
     "date": "2026-12-07",
     "source": "DigiTimes",
@@ -248,6 +266,21 @@
     "tickers": [
       "000660.KS"
     ],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-e6b628655580753b",
+    "date": "2026-12-07",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "AWS still bets on TSMC, Taiwan suppliers amid CoWoS crunch, urges faster capacity expansion - digitimes",
+    "quote": "AWS still bets on TSMC, Taiwan suppliers amid CoWoS crunch, urges faster capacity expansion digitimes",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNRkdQeHJueEVyQ1RQSWlQSllPOTJHQzB5T1ZMUVQwVEdkYy1xSENMN21Yb0ZjMW1neVEzcC1oOEVkS1g5NVpYc0ttZzlSc2o3aGJ0bmFuSGNGSDVBLXdXemxFQ0N1UXMtd2lwTFlpcVM3cXJvVV9GY3V3UGRYWDROdjJtRlZtUQ?oc=5",
+    "layer_ids": [
+      "packaging",
+      "foundry"
+    ],
+    "tickers": [],
     "arch_risk": false
   },
   {
@@ -279,13 +312,13 @@
     "arch_risk": false
   },
   {
-    "id": "rss-719e08246f9f3950",
-    "date": "2026-12-04",
-    "source": "Nikkei Asia",
-    "source_type": "news",
-    "headline": "TSMC to accelerate US expansion at $265bn site with Trump's backing - Nikkei Asia",
-    "quote": "TSMC to accelerate US expansion at $265bn site with Trump's backing Nikkei Asia",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPeDhsVDZNeFpNSjNsNG04OW9tZ2k5b2QzcHFxSF9fRFBJYU80bGN1OW5SdUJnbWxkOHFXR293UjJwaEpQcjk5Y3VzVU5BMkpleVhPMFZPZFRUaHg3cnFiM0hZdkpETDBnb2ZoOEJ1UUlHcjRUOFByNmJhSi1EU2RMMHdKTi12YlMyQjBUcE95Rmo3eXI2SjdBQTE3ZnNvbUF0Z2ktd1hTZzlaYk5DVmpIUEdzR1lDSHlBbWU4?oc=5",
+    "id": "rss-6012fdd599845a96",
+    "date": "2026-12-05",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "Trump praises TSMC's C.C. Wei at Arizona groundbreaking, blames past US leaders, not Taiwan, for chip decline - digitimes",
+    "quote": "Trump praises TSMC's C.C. Wei at Arizona groundbreaking, blames past US leaders, not Taiwan, for chip decline digitimes",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBiN1dzdW9TT05KbGJ0RVpTUU5hOFBxYzFsUlF3Q2UwVnpRRXJ5ak5xZllibTVuYWxaaDlpRUxsald6V3dwME1CZ0ktVHFvNzgxVFBJZlRIM0NaMUs2WW1V?oc=5",
     "layer_ids": [
       "foundry"
     ],
@@ -4461,24 +4494,6 @@
     "arch_risk": false
   },
   {
-    "id": "edgar-AMAT-0001628280-26-037227",
-    "accession": "0001628280-26-037227",
-    "form": "10-Q",
-    "date": "2026-05-21",
-    "source": "SEC EDGAR (AMAT)",
-    "source_type": "filing",
-    "headline": "AMAT files 10-Q: periodic report",
-    "quote": "",
-    "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026037227/amat-20260426.htm",
-    "layer_ids": [
-      "wfe"
-    ],
-    "tickers": [
-      "AMAT"
-    ],
-    "arch_risk": false
-  },
-  {
     "id": "transcript-AMKR-32006",
     "date": "2026-05-21",
     "headline": "AMKR Analyst/Investor Day",
@@ -4793,24 +4808,6 @@
       "speaker": "Michael E. Hurlston",
       "role": "Executives"
     },
-    "arch_risk": false
-  },
-  {
-    "id": "edgar-AMAT-0001628280-26-035071",
-    "accession": "0001628280-26-035071",
-    "form": "8-K",
-    "date": "2026-05-14",
-    "source": "SEC EDGAR (AMAT)",
-    "source_type": "filing",
-    "headline": "AMAT files 8-K: Earnings release",
-    "quote": "",
-    "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026035071/amat-20260514.htm",
-    "layer_ids": [
-      "wfe"
-    ],
-    "tickers": [
-      "AMAT"
-    ],
     "arch_risk": false
   },
   {

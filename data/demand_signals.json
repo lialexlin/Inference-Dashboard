@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-13T00:51:43.146874+00:00",
+  "as_of": "2026-12-13T09:31:58.363674+00:00",
   "source": "openrouter.ai/rankings",
   "daily": [
     {
@@ -8474,23 +8474,23 @@
     },
     {
       "date": "2026-12-12",
-      "total_tokens_b": 192720.446,
-      "total_prompt_tokens_b": 189033.025,
-      "total_completion_tokens_b": 3687.421,
+      "total_tokens_b": 192720.452,
+      "total_prompt_tokens_b": 189033.028,
+      "total_completion_tokens_b": 3687.425,
       "total_reasoning_tokens_b": 0.0,
-      "total_requests": 6026745010,
+      "total_requests": 6026745054,
       "top_models": [
         {
           "model": "deepseek/deepseek-v4.1-flash-20261017",
           "tokens_b": 79267.729,
           "share": 0.4113,
-          "requests": 1357999969
+          "requests": 1357999970
         },
         {
           "model": "z-ai/glm-5.3-flash-20260826",
-          "tokens_b": 14352.282,
+          "tokens_b": 14352.284,
           "share": 0.0745,
-          "requests": 498737426
+          "requests": 498737435
         },
         {
           "model": "deepseek/deepseek-v4.1-flash-20260910",
@@ -8502,7 +8502,7 @@
           "model": "anthropic/claude-opus-5.5-20260921",
           "tokens_b": 11849.735,
           "share": 0.0615,
-          "requests": 94841988
+          "requests": 94841989
         },
         {
           "model": "meta/muse-ember-1.1-20261208",
@@ -8512,15 +8512,15 @@
         },
         {
           "model": "moonshotai/kimi-k3.1-pro-20261023",
-          "tokens_b": 8430.727,
+          "tokens_b": 8430.728,
           "share": 0.0437,
-          "requests": 133880965
+          "requests": 133880981
         },
         {
           "model": "openai/gpt-6-luna-20260922",
           "tokens_b": 8128.729,
           "share": 0.0422,
-          "requests": 716481148
+          "requests": 716481150
         },
         {
           "model": "tencent/hy4-flash-20261116",
@@ -8545,8 +8545,8 @@
   ],
   "summary": {
     "latest_date": "2026-12-12",
-    "latest_total_tokens_b": 192720.446,
-    "latest_total_requests": 6026745010,
+    "latest_total_tokens_b": 192720.452,
+    "latest_total_requests": 6026745054,
     "dod_pct": 0.055,
     "wow_pct": -0.0344,
     "top_movers_wow": [

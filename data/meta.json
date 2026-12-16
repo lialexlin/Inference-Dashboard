@@ -1,5 +1,5 @@
 {
-  "last_refresh_at": "2026-12-16T09:43:19.073700+00:00",
+  "last_refresh_at": "2026-12-16T19:14:34.417753+00:00",
   "version": "0.1.0",
   "sources": {
     "prices": {
@@ -7,7 +7,7 @@
       "errors": {
         "6967.T": "no history returned"
       },
-      "ts": "2026-12-16T09:43:48.189090+00:00"
+      "ts": "2026-12-16T19:14:58.587058+00:00"
     },
     "rss": {
       "ok": 9,
@@ -24,33 +24,33 @@
         "Stratechery": 10
       },
       "errors": {},
-      "ts": "2026-12-16T09:43:52.479124+00:00"
+      "ts": "2026-12-16T19:15:03.271332+00:00"
     },
     "edgar": {
       "entries": 160,
       "summarized": 0,
       "errors": {},
-      "ts": "2026-12-16T09:44:01.072397+00:00"
+      "ts": "2026-12-16T19:15:21.874064+00:00"
     },
     "ciq": {
       "ok": 0,
       "history_tickers": 0,
       "errors": {
-        "__connection__": "390100 (28000): Failed to login: Login error: Incorrect username or password was specified. [2281eb11-5f7d-4cd6-b7f0-7a5dc8186c48], code: 390100"
+        "__connection__": "390102 (08001): Failed to login: Login error: Your user account has been temporarily locked. Try again later or contact your account administrator for assistance. For more information about this error, go to https://community.snowflake.com/s/error-your-user-login-has-been-locked. [15409048-b9ab-49d6-b6fe-09a1b478b7a2], code: 390102"
       },
       "unmapped": [
         "6967.T"
       ],
-      "ts": "2026-12-16T09:43:21.340631+00:00"
+      "ts": "2026-12-16T19:14:37.513566+00:00"
     },
     "scoring": {
       "ok": 63,
       "quadrant_counts": {
-        "fair": 34,
+        "fair": 35,
         "avoid": 9,
         "priced-in": 8,
         "value-trap": 8,
-        "underappreciated": 3,
+        "underappreciated": 2,
         "unscored": 1
       },
       "manual_estimates_coverage": 0,
@@ -66,32 +66,32 @@
         "val_price_run_z": 62
       },
       "tickers_scored": 63,
-      "ts": "2026-12-16T09:46:12.536483+00:00"
+      "ts": "2026-12-16T19:17:37.892425+00:00"
     },
     "bottleneck": {
       "ok": 15,
       "top_layers": [
         {
-          "layer_id": "foundry",
-          "tightness_score": 52
-        },
-        {
           "layer_id": "gpu",
-          "tightness_score": 49
+          "tightness_score": 84
         },
         {
-          "layer_id": "optics",
-          "tightness_score": 41
+          "layer_id": "foundry",
+          "tightness_score": 55
+        },
+        {
+          "layer_id": "switches",
+          "tightness_score": 47
         }
       ],
-      "ts": "2026-12-16T09:46:12.501499+00:00"
+      "ts": "2026-12-16T19:17:37.865503+00:00"
     },
     "openrouter": {
       "ok": 1,
       "daily_rows": 125,
       "latest_date": "2026-12-15",
       "latest_total_tokens_b": 215047.791,
-      "ts": "2026-12-16T09:46:12.493351+00:00"
+      "ts": "2026-12-16T19:17:37.859102+00:00"
     },
     "exit_triggers": {
       "ok": 1,
@@ -102,7 +102,7 @@
         "arch_risk": "green",
         "taiwan": "green"
       },
-      "ts": "2026-12-16T09:46:12.540158+00:00"
+      "ts": "2026-12-16T19:17:37.895263+00:00"
     },
     "transcripts": {
       "ok": 48,
@@ -177,7 +177,7 @@
         "SIEGY": "not found on earningscalls.dev"
       },
       "total_calls_on_disk": 110,
-      "ts": "2026-12-16T09:46:11.269469+00:00"
+      "ts": "2026-12-16T19:17:36.727073+00:00"
     },
     "narrative": {
       "ok": 48,
@@ -190,37 +190,37 @@
         "lead_times",
         "pricing"
       ],
-      "ts": "2026-12-16T09:46:11.852943+00:00"
+      "ts": "2026-12-16T19:17:37.235870+00:00"
     },
     "cross_quarter": {
       "ok": 5,
       "manual": 2,
       "auto_generated": 3,
-      "ts": "2026-12-16T09:46:12.499506+00:00"
+      "ts": "2026-12-16T19:17:37.863534+00:00"
     },
     "tw_universe": {
       "ok": 1963,
       "stock_count": 1963,
       "sector_count": 71,
       "latest_date": "2026-12-16",
-      "ts": "2026-12-16T09:48:19.464041+00:00"
+      "ts": "2026-12-16T19:18:41.300483+00:00"
     },
     "us_universe": {
       "ok": 937,
       "stock_count": 937,
       "sector_count": 76,
-      "latest_date": "2026-12-14",
-      "ts": "2026-12-16T09:49:11.791954+00:00"
+      "latest_date": "2026-12-16",
+      "ts": "2026-12-16T19:19:26.765462+00:00"
     }
   },
   "signals": {
     "curated": 26,
-    "discovered_kept": 300,
-    "total": 326
+    "discovered_kept": 304,
+    "total": 330
   },
   "broken_stages": {
     "ciq": {
-      "__connection__": "390100 (28000): Failed to login: Login error: Incorrect username or password was specified. [2281eb11-5f7d-4cd6-b7f0-7a5dc8186c48], code: 390100"
+      "__connection__": "390102 (08001): Failed to login: Login error: Your user account has been temporarily locked. Try again later or contact your account administrator for assistance. For more information about this error, go to https://community.snowflake.com/s/error-your-user-login-has-been-locked. [15409048-b9ab-49d6-b6fe-09a1b478b7a2], code: 390102"
     }
   }
 }

@@ -14,24 +14,6 @@
     "arch_risk": false
   },
   {
-    "id": "rss-66529267cfc7485c",
-    "date": "2026-12-17",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "SK Hynix joins TSMC, ASML push for 12-inch EUV masks - digitimes",
-    "quote": "SK Hynix joins TSMC, ASML push for 12-inch EUV masks digitimes",
-    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbUo4TDJpdmJFNE9TcE9mZnA1eTlyTHdWSUJIeGNCOEZRcXhOMWlfOHg3anZHdG1qcWR0emdGaTFLcGdJemVIR1k1cG5lMHBqSU5tUUxOdWVtVWlnLXBqdUhRblM5TnloMnVTb2x3YWhMNkN6Nk9aTVIxZnNRZmgyNXpGQ2FjZHVy?oc=5",
-    "layer_ids": [
-      "wfe",
-      "foundry"
-    ],
-    "tickers": [
-      "000660.KS",
-      "ASML"
-    ],
-    "arch_risk": false
-  },
-  {
     "id": "rss-b75c2f72d9714c66",
     "date": "2026-12-17",
     "source": "ServeTheHome",
@@ -41,6 +23,34 @@
     "url": "https://www.servethehome.com/kioxia-brings-pcie-5-0-and-qlc-to-value-client-ssds-with-eg8-series/",
     "layer_ids": [
       "hbm"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-b2b81ef7c2933b5a",
+    "date": "2026-12-17",
+    "source": "The Next Platform",
+    "source_type": "analyst",
+    "headline": "Oracle Cloud Revenues Finally On Track To Surpass Cloud Capex",
+    "quote": "",
+    "url": "https://www.nextplatform.com/cloud/2026/12/17/oracle-cloud-revenues-finally-on-track-to-surpass-cloud-capex/5317465",
+    "layer_ids": [
+      "hyperscalers"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-6a1a9779f962dc44",
+    "date": "2026-12-17",
+    "source": "SemiWiki",
+    "source_type": "analyst",
+    "headline": "Scaling Optical Interconnects: The Production Test Challenge",
+    "quote": "AI infrastructure depends on moving data between accelerators, memory and switches. As those connections demand more bandwidth, their power consumption becomes an increasingly important constraint. Optical technologies offer ways to improve communication efficiency, encouraging designers to bring optical interfaces… Read More The post Scaling Optical Interconnects: The Production Test Challenge appeared first on SemiWiki .",
+    "url": "https://semiwiki.com/semiconductor-manufacturers/teradyne/375899-optical-testing-becomes-critical-to-scaling-ai-infrastructure/",
+    "layer_ids": [
+      "gpu"
     ],
     "tickers": [],
     "arch_risk": false
@@ -57,6 +67,24 @@
       "hyperscalers"
     ],
     "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "edgar-SNPS-0000883241-26-000027",
+    "accession": "0000883241-26-000027",
+    "form": "10-K",
+    "date": "2026-12-17",
+    "source": "SEC EDGAR (SNPS)",
+    "source_type": "filing",
+    "headline": "SNPS files 10-K: periodic report",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000027/snps-20261031.htm",
+    "layer_ids": [
+      "eda"
+    ],
+    "tickers": [
+      "SNPS"
+    ],
     "arch_risk": false
   },
   {
@@ -117,52 +145,6 @@
     "arch_risk": false
   },
   {
-    "id": "rss-9d327be51f6ef42b",
-    "date": "2026-12-16",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "Apple, AMD, Broadcom and Qualcomm cheer TSMC's 2nm Texas fab. Nvidia is missing - digitimes",
-    "quote": "Apple, AMD, Broadcom and Qualcomm cheer TSMC's 2nm Texas fab. Nvidia is missing digitimes",
-    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNRC1DSVJBX1ZYYkJnNkg1d2twN1RoYWdSMHZkbnk4VU4tSmpaX0x6dzQwaWczZG81UTlHbWpGekg4aENKNlBJWXY3a0VaZlc5eTZ0OGhWR21BUTJXR1RfWEFlQ3VFUkVhQi1ObXAydVg0REJjNHdwR29DOTA4RlJuZG5JWnEwcU9N?oc=5",
-    "layer_ids": [
-      "foundry",
-      "gpu"
-    ],
-    "tickers": [
-      "AMD"
-    ],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-6b59c288d2d2f625",
-    "date": "2026-12-16",
-    "source": "SemiWiki",
-    "source_type": "analyst",
-    "headline": "What do the ‘typical’ or ‘maximum’ network switch power consumption figures actually mean in reality?",
-    "quote": "In a data center, network hardware accounts for around 10% of total power consumption. When hyperscalers source data center switches, one of the key things they look at is the power consumption-to-price ratio. You don’t want to buy a well-known brand DCS and end up with a massive power bill. It’s not just one DCS in a … Read More The post What do the ‘typical’ or ‘maximum’ network switch power consumption figures actually mean in reality? appeared first on SemiWiki .",
-    "url": "https://semiwiki.com/semiconductor-manufacturers/377291-what-do-the-typical-or-maximum-network-switch-power-consumption-figures-actually-mean-in-reality/",
-    "layer_ids": [
-      "switches",
-      "hyperscalers"
-    ],
-    "tickers": [],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-8d5175cbe499e043",
-    "date": "2026-12-16",
-    "source": "SemiWiki",
-    "source_type": "analyst",
-    "headline": "Synopsys Sentaurus II Links Transistor Physics With Package Simulation",
-    "quote": "Synopsys announced Sentaurus II on December 10, pairing its semiconductor process and device simulators with Ansys multiphysics analysis, GPU acceleration, and AI-assisted workflows. The technology computer-aided design (TCAD) platform gives foundries, integrated device manufacturers, and fabless R&D teams a … Read More The post Synopsys Sentaurus II Links Transistor Physics With Package Simulation appeared first on SemiWiki .",
-    "url": "https://semiwiki.com/eda/synopsys/377394-synopsys-sentaurus-ii-links-transistor-physics-with-package-simulation/",
-    "layer_ids": [
-      "eda"
-    ],
-    "tickers": [],
-    "arch_risk": false
-  },
-  {
     "id": "edgar-AVGO-0001730168-26-000094",
     "accession": "0001730168-26-000094",
     "form": "10-K",
@@ -206,6 +188,34 @@
     "layer_ids": [
       "packaging",
       "foundry"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-1d594f50b10e691a",
+    "date": "2026-12-15",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "AI chip giants pick the testers, but it's TSMC and Amkor that pay, says US test equipment maker Teradyne - digitimes",
+    "quote": "AI chip giants pick the testers, but it's TSMC and Amkor that pay, says US test equipment maker Teradyne digitimes",
+    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNQW5rV09rdE05OUxFU1VodnBITk9ENUI4eFh0TDB2eXBkeHY4eGZrOE8zMFJTaUJVdEV2ZzZjWUZMTGx2M19EYWFCcGtRcTdqbE5GREZMODhJZmlMWkh2SEYtbExlUlFOX244azdkeDdMY216WHpfLVNfMmstTmVjUXR0cw?oc=5",
+    "layer_ids": [
+      "foundry"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-1192a924fe84e398",
+    "date": "2026-12-15",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "Samsung reportedly moves up HBM4E production to March 2027 - digitimes",
+    "quote": "Samsung reportedly moves up HBM4E production to March 2027 digitimes",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMlNzOGROd0RGY2o0eHpya3g3WGNnZWZjOWNDMjhHVE9rNmFpN0xHcmJEcTNkY1kxWFdRWUEwWTR0blptV0w4Nzl1a01IRUs5TXhSVWxQTDNWX3ZhNHJHN2ZEVUdwM3lkbnhtZDVMTVBtbDRYeUh6aUZyRjZjT2pmclFYM1g2dGdlQmtB?oc=5",
+    "layer_ids": [
+      "hbm"
     ],
     "tickers": [],
     "arch_risk": false
@@ -320,6 +330,20 @@
     "arch_risk": false
   },
   {
+    "id": "rss-5a8cd6afed262562",
+    "date": "2026-12-14",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "MediaTek, Alchip, GUC face margin squeeze as turnkey ASIC sales surge - digitimes",
+    "quote": "MediaTek, Alchip, GUC face margin squeeze as turnkey ASIC sales surge digitimes",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNcm5Ud2hOMFJJUU81Mm8wcFJ0S3FUclRkcDcxSzJCT1lXbzhZLXg0Uk5EUkFTd0tNZ0JJa2ZxTlVPVHlid2hnMk1iUnIxa0xRWl96M3hjMUk0VU1DTTVWeVlrcDVLTE1VRFNRNXloZGFnTVVOaUJtNk1pdjFVbUlUcGsxRUVLelJVOVpB?oc=5",
+    "layer_ids": [
+      "gpu"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
     "id": "rss-e836d8224350b71f",
     "date": "2026-12-14",
     "source": "DigiTimes",
@@ -401,34 +425,6 @@
     "arch_risk": false
   },
   {
-    "id": "rss-0fef22f80b711351",
-    "date": "2026-12-11",
-    "source": "Nikkei Asia",
-    "source_type": "news",
-    "headline": "TSMC housewives turn entrepreneurs in Arizona makeover - Nikkei Asia",
-    "quote": "TSMC housewives turn entrepreneurs in Arizona makeover Nikkei Asia",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQmN1cy0wcHRxVl9CTk5QcXBEdTZRcjVOZFdvRF91M3kyTTgxaGVla3Fjdk9hcDR1TV9BcnByZFhZamJpc25HWGxlaEtiS1hWZ3RvTlRKb1JCZl9wdmRnYTdlLWZZNjBWVVl0Qk1XWnBDSnR5Nmx0WkNHY0QyMTlDRlQ3UHdOTks3Q2NhUW9oSUtNVmpSdzFhMnpZSDlXZms?oc=5",
-    "layer_ids": [
-      "foundry"
-    ],
-    "tickers": [],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-a82efecb23b5e71b",
-    "date": "2026-12-11",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "Agentic AI drives computing and power demand, testing TSMC and ODMs on carbon and grid constraints - digitimes",
-    "quote": "Agentic AI drives computing and power demand, testing TSMC and ODMs on carbon and grid constraints digitimes",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQRmlHOE1LSnE4UXZqalhCTHlNUHg5RUtlUEJIR292a2sweWd1eHR2cklzSEgwSlRZQ2NaQzFqb0hZOEI2Zk85eUM0QWRVVU5kM1g0eUZuR3dyTFN1RlhTQjNEOGJVdVptSVFBZUdsQmd5aVZLcWtwTmVLV0lWejhrTnU5dEFYbjkxcXdhcEpxd2E?oc=5",
-    "layer_ids": [
-      "foundry"
-    ],
-    "tickers": [],
-    "arch_risk": false
-  },
-  {
     "id": "edgar-AMAT-0001628280-26-078645",
     "accession": "0001628280-26-078645",
     "form": "10-K",
@@ -444,20 +440,6 @@
     "tickers": [
       "AMAT"
     ],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-2ab23f8b62264c1b",
-    "date": "2026-12-10",
-    "source": "Nikkei Asia",
-    "source_type": "news",
-    "headline": "Cactus and chips is TSMC's Arizona special dish - Nikkei Asia",
-    "quote": "Cactus and chips is TSMC's Arizona special dish Nikkei Asia",
-    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQN3B5Z19nNlJkdFRkaHNfR2x1dExMcXVJdTRxVEdLT25CVlBzbWdEeWs0YVljX1VkcURrY2o0MFJaeklkZDdmTFhxdURGR2hZUEVXTXp5Y0NjS0lkcHhMVTFkUFllSWtueHlUZTZWS3hoRXRuLUw2LVpwb1ZHUUtDYTM3cHlpVUE?oc=5",
-    "layer_ids": [
-      "foundry"
-    ],
-    "tickers": [],
     "arch_risk": false
   },
   {
@@ -513,17 +495,21 @@
     "arch_risk": false
   },
   {
-    "id": "rss-54ebfc444c424bdb",
-    "date": "2026-12-07",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "Taiwan approves TSMC-Sony joint venture; Qualcomm acquires eye-tracking firm for NT$2.6 billion - digitimes",
-    "quote": "Taiwan approves TSMC-Sony joint venture; Qualcomm acquires eye-tracking firm for NT$2.6 billion digitimes",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPR0R0S3JiVGVId0JlR3hFTXI5VVdDSnR0aE1GczZUa3Q4d1JBNkRfUlZrZkNZS0pPOFAzOHNnV1NjRGZZVEppaHhBOU9EMENxSmJJY2dLSmdfU2pabGpGdHNJc1FzV0RLV2NiUkxIZ2dXbUJVSk5jVGtpOHc1TEpGSHBORHNlM2NRQ25vQmhacUV2bGNmcEhSMEZtN21ZRXNhWTBzamNvTEtqTWdu?oc=5",
+    "id": "edgar-SNPS-0001193125-26-491035",
+    "accession": "0001193125-26-491035",
+    "form": "8-K",
+    "date": "2026-12-08",
+    "source": "SEC EDGAR (SNPS)",
+    "source_type": "filing",
+    "headline": "SNPS files 8-K: Earnings release",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526491035/d165275d8k.htm",
     "layer_ids": [
-      "foundry"
+      "eda"
     ],
-    "tickers": [],
+    "tickers": [
+      "SNPS"
+    ],
     "arch_risk": false
   },
   {
@@ -4306,42 +4292,6 @@
       "speaker": "Gary Dickerson",
       "role": "Executives"
     },
-    "arch_risk": false
-  },
-  {
-    "id": "edgar-SNPS-0000883241-26-000018",
-    "accession": "0000883241-26-000018",
-    "form": "10-Q",
-    "date": "2026-05-27",
-    "source": "SEC EDGAR (SNPS)",
-    "source_type": "filing",
-    "headline": "SNPS files 10-Q: periodic report",
-    "quote": "",
-    "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000018/snps-20260430.htm",
-    "layer_ids": [
-      "eda"
-    ],
-    "tickers": [
-      "SNPS"
-    ],
-    "arch_risk": false
-  },
-  {
-    "id": "edgar-SNPS-0001193125-26-241911",
-    "accession": "0001193125-26-241911",
-    "form": "8-K",
-    "date": "2026-05-27",
-    "source": "SEC EDGAR (SNPS)",
-    "source_type": "filing",
-    "headline": "SNPS files 8-K: Earnings release",
-    "quote": "",
-    "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526241911/d126227d8k.htm",
-    "layer_ids": [
-      "eda"
-    ],
-    "tickers": [
-      "SNPS"
-    ],
     "arch_risk": false
   },
   {

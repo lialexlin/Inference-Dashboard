@@ -1,5 +1,5 @@
 {
-  "last_refresh_at": "2026-12-19T01:03:10.945941+00:00",
+  "last_refresh_at": "2026-12-19T14:50:34.141241+00:00",
   "version": "0.1.0",
   "sources": {
     "prices": {
@@ -7,7 +7,7 @@
       "errors": {
         "6967.T": "no history returned"
       },
-      "ts": "2026-12-19T01:03:43.171390+00:00"
+      "ts": "2026-12-19T14:51:06.088129+00:00"
     },
     "rss": {
       "ok": 9,
@@ -24,24 +24,24 @@
         "Stratechery": 10
       },
       "errors": {},
-      "ts": "2026-12-19T01:03:47.611590+00:00"
+      "ts": "2026-12-19T14:51:10.609650+00:00"
     },
     "edgar": {
       "entries": 160,
       "summarized": 0,
       "errors": {},
-      "ts": "2026-12-19T01:03:59.312018+00:00"
+      "ts": "2026-12-19T14:51:18.695405+00:00"
     },
     "ciq": {
       "ok": 0,
       "history_tickers": 0,
       "errors": {
-        "__connection__": "390102 (08001): Failed to login: Login error: Your user account has been temporarily locked. Try again later or contact your account administrator for assistance. For more information about this error, go to https://community.snowflake.com/s/error-your-user-login-has-been-locked. [e154365b-1d04-4020-b6e1-dd07dc3a4298], code: 390102"
+        "__connection__": "390100 (28000): Failed to login: Login error: Incorrect username or password was specified. [31831f13-9ad1-4a9b-a9a6-f0d86a04832d], code: 390100"
       },
       "unmapped": [
         "6967.T"
       ],
-      "ts": "2026-12-19T01:03:13.093588+00:00"
+      "ts": "2026-12-19T14:50:37.176540+00:00"
     },
     "scoring": {
       "ok": 63,
@@ -66,13 +66,13 @@
         "val_price_run_z": 62
       },
       "tickers_scored": 63,
-      "ts": "2026-12-19T01:06:10.287338+00:00"
+      "ts": "2026-12-19T14:53:27.100519+00:00"
     },
     "bottleneck": {
       "ok": 15,
       "top_layers": [
         {
-          "layer_id": "foundry",
+          "layer_id": "gpu",
           "tightness_score": 52
         },
         {
@@ -80,18 +80,18 @@
           "tightness_score": 49
         },
         {
-          "layer_id": "gpu",
+          "layer_id": "foundry",
           "tightness_score": 47
         }
       ],
-      "ts": "2026-12-19T01:06:10.260817+00:00"
+      "ts": "2026-12-19T14:53:27.075187+00:00"
     },
     "openrouter": {
       "ok": 1,
       "daily_rows": 128,
       "latest_date": "2026-12-18",
-      "latest_total_tokens_b": 239568.833,
-      "ts": "2026-12-19T01:06:10.254522+00:00"
+      "latest_total_tokens_b": 239568.834,
+      "ts": "2026-12-19T14:53:27.068981+00:00"
     },
     "exit_triggers": {
       "ok": 1,
@@ -102,7 +102,7 @@
         "arch_risk": "green",
         "taiwan": "green"
       },
-      "ts": "2026-12-19T01:06:10.290125+00:00"
+      "ts": "2026-12-19T14:53:27.103107+00:00"
     },
     "transcripts": {
       "ok": 48,
@@ -177,7 +177,7 @@
         "SIEGY": "not found on earningscalls.dev"
       },
       "total_calls_on_disk": 110,
-      "ts": "2026-12-19T01:06:09.134715+00:00"
+      "ts": "2026-12-19T14:53:26.030492+00:00"
     },
     "narrative": {
       "ok": 48,
@@ -190,37 +190,37 @@
         "lead_times",
         "pricing"
       ],
-      "ts": "2026-12-19T01:06:09.603277+00:00"
+      "ts": "2026-12-19T14:53:26.499967+00:00"
     },
     "cross_quarter": {
       "ok": 5,
       "manual": 2,
       "auto_generated": 3,
-      "ts": "2026-12-19T01:06:10.258830+00:00"
+      "ts": "2026-12-19T14:53:27.073238+00:00"
     },
     "tw_universe": {
-      "ok": 0,
-      "errors": {
-        "__stage__": "The read operation timed out"
-      },
-      "ts": "2026-12-19T01:07:00.817636+00:00"
+      "ok": 1970,
+      "stock_count": 1970,
+      "sector_count": 71,
+      "latest_date": "2026-12-18",
+      "ts": "2026-12-19T14:55:22.232556+00:00"
     },
     "us_universe": {
       "ok": 0,
       "errors": {
         "__stage__": "The read operation timed out"
       },
-      "ts": "2026-12-19T01:08:00.930296+00:00"
+      "ts": "2026-12-19T14:56:22.326882+00:00"
     }
   },
   "signals": {
     "curated": 26,
-    "discovered_kept": 313,
-    "total": 339
+    "discovered_kept": 308,
+    "total": 334
   },
   "broken_stages": {
     "ciq": {
-      "__connection__": "390102 (08001): Failed to login: Login error: Your user account has been temporarily locked. Try again later or contact your account administrator for assistance. For more information about this error, go to https://community.snowflake.com/s/error-your-user-login-has-been-locked. [e154365b-1d04-4020-b6e1-dd07dc3a4298], code: 390102"
+      "__connection__": "390100 (28000): Failed to login: Login error: Incorrect username or password was specified. [31831f13-9ad1-4a9b-a9a6-f0d86a04832d], code: 390100"
     },
     "us_universe": {
       "__stage__": "The read operation timed out"

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-19T01:06:10.246741+00:00",
+  "as_of": "2026-12-19T14:53:27.061298+00:00",
   "source": "openrouter.ai/rankings",
   "daily": [
     {
@@ -8894,11 +8894,11 @@
     },
     {
       "date": "2026-12-18",
-      "total_tokens_b": 239568.833,
-      "total_prompt_tokens_b": 235522.001,
+      "total_tokens_b": 239568.834,
+      "total_prompt_tokens_b": 235522.002,
       "total_completion_tokens_b": 4046.832,
       "total_reasoning_tokens_b": 0.0,
-      "total_requests": 6409471684,
+      "total_requests": 6409471689,
       "top_models": [
         {
           "model": "deepseek/deepseek-v4.1-flash-20261214",
@@ -8910,13 +8910,13 @@
           "model": "deepseek/deepseek-v4.1-flash-20261017",
           "tokens_b": 66558.301,
           "share": 0.2778,
-          "requests": 1261280611
+          "requests": 1261280612
         },
         {
           "model": "deepseek/deepseek-v4.1-flash-20260910",
-          "tokens_b": 11694.549,
+          "tokens_b": 11694.55,
           "share": 0.0488,
-          "requests": 451597579
+          "requests": 451597582
         },
         {
           "model": "z-ai/glm-5.3-flash-20260826",
@@ -8965,8 +8965,8 @@
   ],
   "summary": {
     "latest_date": "2026-12-18",
-    "latest_total_tokens_b": 239568.833,
-    "latest_total_requests": 6409471684,
+    "latest_total_tokens_b": 239568.834,
+    "latest_total_requests": 6409471689,
     "dod_pct": 0.0497,
     "wow_pct": 0.3115,
     "top_movers_wow": [

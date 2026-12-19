@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-12-18T15:35:42.230640+00:00",
+  "as_of": "2026-12-19T01:06:10.289819+00:00",
   "triggers": {
     "token_growth": {
       "state": "green",
       "evidence": [
-        "WoW token-throughput change: +30.2% (snapshot 2026-12-17)",
-        "Top WoW share gainers: deepseek-v4.1-flash-20261214 +27.9pp, jev-1.13-20260917 +1.9pp"
+        "WoW token-throughput change: +31.1% (snapshot 2026-12-18)",
+        "Top WoW share gainers: deepseek-v4.1-flash-20261214 +35.5pp, jev-1.13-20260917 +1.8pp"
       ],
       "rule": "Frontier inference WoW token growth: GREEN ≥+5% / AMBER 0–5% / RED negative or history insufficient."
     },

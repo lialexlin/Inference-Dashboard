@@ -1,5 +1,19 @@
 [
   {
+    "id": "rss-e380d5d9ef851ffd",
+    "date": "2026-12-18",
+    "source": "Utility Dive",
+    "source_type": "industry",
+    "headline": "New York, other states sue Trump administration over $1.22B offshore wind buyback",
+    "quote": "The lawsuit, over a 2.8 GW project, is the fourth filed by New York State contesting the legality of the administration’s deals with energy companies to cancel such projects.",
+    "url": "https://www.utilitydive.com/news/new-york-other-states-sue-trump-administration-over-122b-offshore-wind-b/886319/",
+    "layer_ids": [
+      "hyperscalers"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
     "id": "rss-6c216e54b15432c4",
     "date": "2026-12-18",
     "source": "SemiWiki",
@@ -10,6 +24,20 @@
     "layer_ids": [
       "gpu",
       "foundry"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-e6f841b2db81f5cb",
+    "date": "2026-12-18",
+    "source": "Stratechery",
+    "source_type": "analyst",
+    "headline": "2026.51: Widgets and Workbenches",
+    "quote": "The best Stratechery content from the week of December 14, 2026, including the future of devices in an AI world, widgets and Skydive, and Andy Jassy on Amazon, AWS, and agents.",
+    "url": "https://stratechery.com/2026/widgets-and-workbenches/",
+    "layer_ids": [
+      "hyperscalers"
     ],
     "tickers": [],
     "arch_risk": false
@@ -203,17 +231,20 @@
     "arch_risk": false
   },
   {
-    "id": "rss-1909e5044e1b26b5",
+    "id": "rss-a60d5b81f4771183",
     "date": "2026-12-16",
     "source": "DigiTimes",
     "source_type": "industry",
-    "headline": "TSMC picks Texas site for US$22.6 billion chip campus - digitimes",
-    "quote": "TSMC picks Texas site for US$22.6 billion chip campus digitimes",
-    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNN1JhZG9Uc3dqd3NQSlJQb1IxX3pLVFBGTTFicFlONFJBeXREay1JbDFKWEtLaWQwX21YNlRvdlZYYkhWVGVGRk9lZDJ3U0ROQXptbE9zckh4WnhFVG1NS0VRdklvdEZxb1BTQTEydVRlOGtTUm9RRnk3LTlFTG9vR1Zaemw0WHNuOHJDQ1hJUndjVnliYm5PNw?oc=5",
+    "headline": "SK Hynix reportedly seeks TSMC-style subsidies for Japan chip plant - digitimes",
+    "quote": "SK Hynix reportedly seeks TSMC-style subsidies for Japan chip plant digitimes",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxONW9CcFVGTmxuQ05Xakk5RlJLa0ZfX2ktLVBMRGVtckhTMlp4c2Y4TzkyR0wzSlVGcmxhQnYxdVFvUHp6Y2tGYUh5T0RqYjJZTk1GbUMyNndOYkJHbXRZMGdTZDY5dFJzaS13ZFNQSjdTR1hmMlZmR2NvQlBTdldlVTJoTDMtazJob2tmdjZPODVXa2RCUmh4SzVYUHVJMGRjZEw4MDBR?oc=5",
     "layer_ids": [
-      "foundry"
+      "foundry",
+      "hbm"
     ],
-    "tickers": [],
+    "tickers": [
+      "000660.KS"
+    ],
     "arch_risk": false
   },
   {
@@ -231,6 +262,36 @@
     "arch_risk": false
   },
   {
+    "id": "rss-1909e5044e1b26b5",
+    "date": "2026-12-16",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "TSMC picks Texas site for US$22.6 billion chip campus - digitimes",
+    "quote": "TSMC picks Texas site for US$22.6 billion chip campus digitimes",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNN1JhZG9Uc3dqd3NQSlJQb1IxX3pLVFBGTTFicFlONFJBeXREay1JbDFKWEtLaWQwX21YNlRvdlZYYkhWVGVGRk9lZDJ3U0ROQXptbE9zckh4WnhFVG1NS0VRdklvdEZxb1BTQTEydVRlOGtTUm9RRnk3LTlFTG9vR1Zaemw0WHNuOHJDQ1hJUndjVnliYm5PNw?oc=5",
+    "layer_ids": [
+      "foundry"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-f5ff6f786ebf23cf",
+    "date": "2026-12-16",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "SK Hynix's new NAND could cut read energy by 32% - digitimes",
+    "quote": "SK Hynix's new NAND could cut read energy by 32% digitimes",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdllidlZtUFhJMzNuanRxdzVJWlBRQXE5NzZOWUZRZ1pzX3RLcTJqSE9QeUZUUUZvYlRaWlFxYm1vd29PMThGd2dMNVJNRjQzWHZMb3FTLVJnUktkakhhWVRpWExOQWRkbm9Ja2tBNWhvX1BXSXdxclJmbDkwUTREOExDcVRjNDFvbkpwdmxB?oc=5",
+    "layer_ids": [
+      "hbm"
+    ],
+    "tickers": [
+      "000660.KS"
+    ],
+    "arch_risk": false
+  },
+  {
     "id": "rss-9d327be51f6ef42b",
     "date": "2026-12-16",
     "source": "DigiTimes",
@@ -245,20 +306,6 @@
     "tickers": [
       "AMD"
     ],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-75feeab71efcb920",
-    "date": "2026-12-16",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "Analysis: TSMC's 2nm Texas fab sets up a showdown with Samsung - digitimes",
-    "quote": "Analysis: TSMC's 2nm Texas fab sets up a showdown with Samsung digitimes",
-    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNVVBFcHgtM0JuQmRHM1pWSldoSkJpQVR6V2RFSzRrb2loQVl3MEM4eGJ6MlZYWFV0Y3c3R1JWZ01IUU5YZkFVaE1RZmt4ZVNGbWJMbURzcVZVVTJ2UGIycGtsSS14bjdRVnZSamhydkJnV2lYUkhKaXVrUGxtNHFPME53?oc=5",
-    "layer_ids": [
-      "foundry"
-    ],
-    "tickers": [],
     "arch_risk": false
   },
   {
@@ -513,19 +560,31 @@
     "arch_risk": false
   },
   {
-    "id": "rss-1ba1f340ceb93834",
-    "date": "2026-12-11",
-    "source": "Nikkei Asia",
-    "source_type": "news",
-    "headline": "South Korea's SK Hynix to build chip-packaging plant in Malaysia - Nikkei Asia",
-    "quote": "South Korea's SK Hynix to build chip-packaging plant in Malaysia Nikkei Asia",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNmpzZnN5dzZ0eDFqWThBTUVKWjlwVzMzVFdIbUlOLTlTSllWVk04REhhY1l4TzVCYkZhQ0d1c2lSSXNOVElTMTlrbERDRlNGVkdWeThuYnJxSjRLVTZUVzg4ZWRZYmNVU2JIdVU4S1NTR1NOSHljOHZBb0VTT2Z4bHFUWHVTbXV3VzZ2VlFZaEF1WjlqOGNuZ2dTRmYyTnEyWGFsSGFfcTBkRjFIY1BoRjhWZTh2cDhO?oc=5",
+    "id": "rss-ce29ca195c320404",
+    "date": "2026-12-12",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "Samsung, TSMC, Tesla compete for engineers in Texas - digitimes",
+    "quote": "Samsung, TSMC, Tesla compete for engineers in Texas digitimes",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOOHBmaU04QTM3eGhfRFlqU1Z0ckdyVGxMSF9heUUtdnppV3Jsck1GZVVKeF80YVJ2aWxkTFVhYWJCS3V5NG5tYUk1NFhpUzFRMmtFcFdSYmF3S0RQbnJEb0tiUDdXQzE3d1I3dnZHRjNOb0ctZmljUXh4RFhMUHNGLXBreDR1RVVEdE8xcl9jNA?oc=5",
     "layer_ids": [
-      "hbm"
+      "foundry"
     ],
-    "tickers": [
-      "000660.KS"
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-e6c5ba7f9b570156",
+    "date": "2026-12-11",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "Nscale weighs data center sale amid funding stall; Musk warns on neocloud outlook - digitimes",
+    "quote": "Nscale weighs data center sale amid funding stall; Musk warns on neocloud outlook digitimes",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOSXhZSWdqZHpsdVRXbTdBM1BaYmRLZWJIZGF6N2NLbEVOc0dRZ2RuZUN4d1hrQk1wUXZYdEJ2a19uVU5JbU9iWHJwU2FXZTZIUUI2dWdpWmVMc2puZlFvY0ljd0NYb3J6YXMyaFh4d3EtT19WUWRKLVhnNm1mWVF5TjB6eE5HeFkzVTN2R0o5NG5Cdm93XzlLVg?oc=5",
+    "layer_ids": [
+      "neoclouds"
     ],
+    "tickers": [],
     "arch_risk": false
   },
   {
@@ -558,20 +617,6 @@
     "tickers": [
       "AMAT"
     ],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-c26e455402bc91b4",
-    "date": "2026-12-10",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "TSMC founder says Arizona unit cost is about twice Taiwan's - digitimes",
-    "quote": "TSMC founder says Arizona unit cost is about twice Taiwan's digitimes",
-    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVDVQMUxmYjRDcWgyZVpPUm9MYWZ5dDVSNmViSnh5ZUdzSWZOdkwxN0YwOEo0R3dWNUUxNU82YTRiX1ZpSC1QaFFxZy16OE5wekZLM3Q2Sk1OMmlOMTVMQ18wRzdlNEhmYXg0WTlBV0VVekR4YUpGbE1laVQwY2hDajFRNXhpWlZkcjYyMlNyZnk4dw?oc=5",
-    "layer_ids": [
-      "foundry"
-    ],
-    "tickers": [],
     "arch_risk": false
   },
   {
@@ -628,6 +673,20 @@
     "tickers": [
       "SNPS"
     ],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-6012fdd599845a96",
+    "date": "2026-12-05",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "Trump praises TSMC's C.C. Wei at Arizona groundbreaking, blames past US leaders, not Taiwan, for chip decline - digitimes",
+    "quote": "Trump praises TSMC's C.C. Wei at Arizona groundbreaking, blames past US leaders, not Taiwan, for chip decline digitimes",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBiN1dzdW9TT05KbGJ0RVpTUU5hOFBxYzFsUlF3Q2UwVnpRRXJ5ak5xZllibTVuYWxaaDlpRUxsald6V3dwME1CZ0ktVHFvNzgxVFBJZlRIM0NaMUs2WW1V?oc=5",
+    "layer_ids": [
+      "foundry"
+    ],
+    "tickers": [],
     "arch_risk": false
   },
   {

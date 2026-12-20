@@ -1,5 +1,5 @@
 {
-  "last_refresh_at": "2026-12-20T00:33:59.262334+00:00",
+  "last_refresh_at": "2026-12-20T15:00:01.560850+00:00",
   "version": "0.1.0",
   "sources": {
     "prices": {
@@ -7,7 +7,7 @@
       "errors": {
         "6967.T": "no history returned"
       },
-      "ts": "2026-12-20T00:34:29.346449+00:00"
+      "ts": "2026-12-20T15:00:31.060282+00:00"
     },
     "rss": {
       "ok": 9,
@@ -24,24 +24,24 @@
         "Stratechery": 10
       },
       "errors": {},
-      "ts": "2026-12-20T00:34:33.571511+00:00"
+      "ts": "2026-12-20T15:00:35.168904+00:00"
     },
     "edgar": {
       "entries": 160,
       "summarized": 0,
       "errors": {},
-      "ts": "2026-12-20T00:34:41.996584+00:00"
+      "ts": "2026-12-20T15:00:41.877726+00:00"
     },
     "ciq": {
       "ok": 0,
       "history_tickers": 0,
       "errors": {
-        "__connection__": "390100 (28000): Failed to login: Login error: Incorrect username or password was specified. [fd87c1fe-405c-437a-b515-a5344bffa3a1], code: 390100"
+        "__connection__": "390100 (28000): Failed to login: Login error: Incorrect username or password was specified. [b08709c6-a3d5-4b14-8b09-773ff3612596], code: 390100"
       },
       "unmapped": [
         "6967.T"
       ],
-      "ts": "2026-12-20T00:34:00.737512+00:00"
+      "ts": "2026-12-20T15:00:03.938791+00:00"
     },
     "scoring": {
       "ok": 63,
@@ -66,32 +66,32 @@
         "val_price_run_z": 62
       },
       "tickers_scored": 63,
-      "ts": "2026-12-20T00:36:49.880692+00:00"
+      "ts": "2026-12-20T15:02:53.177181+00:00"
     },
     "bottleneck": {
       "ok": 15,
       "top_layers": [
         {
-          "layer_id": "foundry",
-          "tightness_score": 52
-        },
-        {
           "layer_id": "hbm",
-          "tightness_score": 47
+          "tightness_score": 87
         },
         {
           "layer_id": "gpu",
-          "tightness_score": 47
+          "tightness_score": 49
+        },
+        {
+          "layer_id": "foundry",
+          "tightness_score": 44
         }
       ],
-      "ts": "2026-12-20T00:36:49.860878+00:00"
+      "ts": "2026-12-20T15:02:53.142214+00:00"
     },
     "openrouter": {
       "ok": 1,
-      "daily_rows": 128,
-      "latest_date": "2026-12-18",
-      "latest_total_tokens_b": 239568.834,
-      "ts": "2026-12-20T00:36:49.855665+00:00"
+      "daily_rows": 129,
+      "latest_date": "2026-12-19",
+      "latest_total_tokens_b": 243454.465,
+      "ts": "2026-12-20T15:02:53.135339+00:00"
     },
     "exit_triggers": {
       "ok": 1,
@@ -102,7 +102,7 @@
         "arch_risk": "green",
         "taiwan": "green"
       },
-      "ts": "2026-12-20T00:36:49.882918+00:00"
+      "ts": "2026-12-20T15:02:53.180442+00:00"
     },
     "transcripts": {
       "ok": 48,
@@ -177,7 +177,7 @@
         "SIEGY": "not found on earningscalls.dev"
       },
       "total_calls_on_disk": 110,
-      "ts": "2026-12-20T00:36:48.982940+00:00"
+      "ts": "2026-12-20T15:02:51.912403+00:00"
     },
     "narrative": {
       "ok": 48,
@@ -190,37 +190,37 @@
         "lead_times",
         "pricing"
       ],
-      "ts": "2026-12-20T00:36:49.340112+00:00"
+      "ts": "2026-12-20T15:02:52.494574+00:00"
     },
     "cross_quarter": {
       "ok": 5,
       "manual": 2,
       "auto_generated": 3,
-      "ts": "2026-12-20T00:36:49.859255+00:00"
+      "ts": "2026-12-20T15:02:53.140192+00:00"
     },
     "tw_universe": {
       "ok": 1970,
       "stock_count": 1970,
       "sector_count": 71,
       "latest_date": "2026-12-18",
-      "ts": "2026-12-20T00:38:33.634561+00:00"
+      "ts": "2026-12-20T15:04:46.656342+00:00"
     },
     "us_universe": {
       "ok": 0,
       "errors": {
         "__stage__": "The read operation timed out"
       },
-      "ts": "2026-12-20T00:39:33.700723+00:00"
+      "ts": "2026-12-20T15:05:46.725934+00:00"
     }
   },
   "signals": {
     "curated": 26,
-    "discovered_kept": 310,
-    "total": 336
+    "discovered_kept": 304,
+    "total": 330
   },
   "broken_stages": {
     "ciq": {
-      "__connection__": "390100 (28000): Failed to login: Login error: Incorrect username or password was specified. [fd87c1fe-405c-437a-b515-a5344bffa3a1], code: 390100"
+      "__connection__": "390100 (28000): Failed to login: Login error: Incorrect username or password was specified. [b08709c6-a3d5-4b14-8b09-773ff3612596], code: 390100"
     },
     "us_universe": {
       "__stage__": "The read operation timed out"

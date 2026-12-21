@@ -1,27 +1,69 @@
 [
   {
-    "id": "rss-c8030b7de7e33b28",
-    "date": "2026-12-20",
-    "source": "SemiWiki",
+    "id": "rss-36c8ca063d790c25",
+    "date": "2026-12-22",
+    "source": "The Next Platform",
     "source_type": "analyst",
-    "headline": "Hybrid Bonding: Beyond Interconnect Density",
-    "quote": "Hybrid bonding is emerging as an important enabling technology for the next generation of high-performance computing, AI accelerators, and three-dimensional semiconductor integration. By replacing conventional solder-based interconnections with direct copper and dielectric bonding, hybrid bonding provides opportunities… Read More The post Hybrid Bonding: Beyond Interconnect Density appeared first on SemiWiki .",
-    "url": "https://semiwiki.com/3dic/377564-hybrid-bonding-beyond-interconnect-density/",
+    "headline": "The new way to build with Google Cloud databases",
+    "quote": "Explore real-world success stories across 10 industries like retail, financial services, and technology.",
+    "url": "https://intelligence.theregister.com/paper/view/21565",
     "layer_ids": [
-      "gpu",
-      "cooling"
+      "hyperscalers"
     ],
     "tickers": [],
     "arch_risk": false
   },
   {
-    "id": "rss-af890f20f6dbc6f4",
-    "date": "2026-12-18",
+    "id": "rss-77104f249c3e8521",
+    "date": "2026-12-21",
+    "source": "The Next Platform",
+    "source_type": "analyst",
+    "headline": "As Goes The HBM Market, So Goes The AI Market",
+    "quote": "",
+    "url": "https://www.nextplatform.com/store/2026/12/21/as-goes-the-hbm-market-so-goes-the-ai-market/5317998",
+    "layer_ids": [
+      "hbm"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-f115f2e95380ae68",
+    "date": "2026-12-21",
+    "source": "SemiWiki",
+    "source_type": "analyst",
+    "headline": "Scaling Coherent Chiplet Systems with CXL 4.0-over-UCIe 3.0",
+    "quote": "By Kartik Sahajpal and Karan Tiwari, Siemens EDA Chiplet architectures allow system designers to integrate processors, GPUs, accelerators, memory, and I/O across multiple dies in a single package. Compute Express Link (CXL) brings a coherent protocol model to these systems, while Universal Chiplet Interconnect Express … Read More The post Scaling Coherent Chiplet Systems with CXL 4.0-over-UCIe 3.0 appeared first on SemiWiki .",
+    "url": "https://semiwiki.com/eda/siemens-eda/377287-scaling-coherent-chiplet-systems-with-cxl-4-0-over-ucie-3-0/",
+    "layer_ids": [
+      "gpu",
+      "eda"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-7be52cbcda1dd5d1",
+    "date": "2026-12-21",
+    "source": "SemiWiki",
+    "source_type": "analyst",
+    "headline": "Why Chiplet Packaging Matters for UCIe",
+    "quote": "The performance of a chiplet-based system depends on how quickly and efficiently its pieces exchange data. Splitting a large chip into smaller pieces of silicon, called dies, lets designers build each function using a suitable manufacturing process and reuse dies across products. It can also ease some of the manufacturing constraints… Read More The post Why Chiplet Packaging Matters for UCIe appeared first on SemiWiki .",
+    "url": "https://semiwiki.com/eda/synopsys/377129-why-chiplet-packaging-matters-for-ucie/",
+    "layer_ids": [
+      "packaging"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-d346c4b789b41147",
+    "date": "2026-12-19",
     "source": "DigiTimes",
     "source_type": "industry",
-    "headline": "TSMC, Micron, ASE expansion drives Taiwan fab engineering suppliers into US market - digitimes",
-    "quote": "TSMC, Micron, ASE expansion drives Taiwan fab engineering suppliers into US market digitimes",
-    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOcE5QWU9NeW4tZEV5aGhUcGoyTms2TUYzMUhtanhqb1hTMUlVTVNNNWZmX0h0cHE4c2hQWmRvT25PUEV3X2tkNEF3MTFsVXBrem4xVHVOOUxhWXhJcGdReWxaVjZBVUVxT05kNU5Jd056eUdlTjNmLU5Yel9yV3c2d3ByX1FYcUhUNHc?oc=5",
+    "headline": "Foxconn interview, part 3: can Taiwan become quantum's TSMC? - digitimes",
+    "quote": "Foxconn interview, part 3: can Taiwan become quantum's TSMC? digitimes",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNdDkyWXFOS2xscXJDU0U3WDdzT0VHT3VUZ3JrY1BpbEJSank0SE9aYlRodnlFaWExdmxud3hEeTZ3UjZibnA4OUd4ZFFXMTR4dHJ6VXl2cWo1YW9FSnV2Q1JWckhSMHZYZktJZ1JLR1FLN3duYWJjTkdfaWVQcG9QRjlOU25nMEdvRFpzcU5ac2g?oc=5",
     "layer_ids": [
       "foundry"
     ],
@@ -57,15 +99,43 @@
     "arch_risk": false
   },
   {
-    "id": "rss-5a06758401db0950",
+    "id": "rss-af890f20f6dbc6f4",
     "date": "2026-12-18",
     "source": "DigiTimes",
     "source_type": "industry",
-    "headline": "Vietnam opens advanced chip packaging lab to move beyond basic assembly - digitimes",
-    "quote": "Vietnam opens advanced chip packaging lab to move beyond basic assembly digitimes",
-    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOOEltU0FuNUFYSUlKV19OcGpCS3VtT1ctWDh6a0UxYldjY3luc01vY3pqUEluMWlneHdMeDRacmFCZmZhczBMbURKWi1xMXVmRHBzME45THAzY1h5MzFNV2lHN0J5SVhTRE9zRHUtR0Zhd2JjNTBlanRBMXM3cVd5cFB0V1RVNmRIX19rZWtyOEVpYWNXODB3?oc=5",
+    "headline": "TSMC, Micron, ASE expansion drives Taiwan fab engineering suppliers into US market - digitimes",
+    "quote": "TSMC, Micron, ASE expansion drives Taiwan fab engineering suppliers into US market digitimes",
+    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOcE5QWU9NeW4tZEV5aGhUcGoyTms2TUYzMUhtanhqb1hTMUlVTVNNNWZmX0h0cHE4c2hQWmRvT25PUEV3X2tkNEF3MTFsVXBrem4xVHVOOUxhWXhJcGdReWxaVjZBVUVxT05kNU5Jd056eUdlTjNmLU5Yel9yV3c2d3ByX1FYcUhUNHc?oc=5",
     "layer_ids": [
-      "gpu"
+      "foundry"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-177d391a9d21ff83",
+    "date": "2026-12-18",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "DIGITIMES Insight: Apple set to lead adoption of TSMC's Angstrom-era processes from 2028 - digitimes",
+    "quote": "DIGITIMES Insight: Apple set to lead adoption of TSMC's Angstrom-era processes from 2028 digitimes",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBrRFV0R2lETnc5U29meG1Zd2VxODQwUVladHNvWm1oTS1pcVJrNFQ2ZGlaVExfXzdyQXlBSVFjN2M0cXgzNUJaV09RdXVlWUhrT245ZHNkVU1rNzhpcVk0?oc=5",
+    "layer_ids": [
+      "foundry"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-172b607bf80a3116",
+    "date": "2026-12-18",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "Commentary: China's rare-earth leverage could complicate TSMC's US expansion under MATCH Act - digitimes",
+    "quote": "Commentary: China's rare-earth leverage could complicate TSMC's US expansion under MATCH Act digitimes",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdlBXNmpBYnp5WWZHek9pcXF1cWZVLVd3bUs3ZEpaQUpydzRkbmRBdnFGVmVkd3R1NEVhaGtTYmFSQ1NGZmRnTWhLSGFFVUQ3S0ItX2tZaUpQN1BESUFOeFVaQ2FVT3JxLU02OGF0clJqUVhsOE93aU90RWNEa1RFSVRHOG5DVW1iRnB3SE11Nk0wN0owTktlcC0tYmFuTzB3Tlk4c3l3d3FHUQ?oc=5",
+    "layer_ids": [
+      "foundry"
     ],
     "tickers": [],
     "arch_risk": false
@@ -76,7 +146,7 @@
     "source": "Utility Dive",
     "source_type": "industry",
     "headline": "New York, other states sue Trump administration over $1.22B offshore wind buyback",
-    "quote": "The lawsuit, over a 2.8 GW project, is the fourth filed by New York State contesting the legality of the administration’s deals with energy companies to cancel such projects.",
+    "quote": "The lawsuit, over a 2.8 GW project, is the fourth New York State has filed contesting the legality of the administration’s deals with energy companies to cancel such projects.",
     "url": "https://www.utilitydive.com/news/new-york-other-states-sue-trump-administration-over-122b-offshore-wind-b/886319/",
     "layer_ids": [
       "hyperscalers"
@@ -113,41 +183,6 @@
     ],
     "tickers": [
       "MU"
-    ],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-66529267cfc7485c",
-    "date": "2026-12-17",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "SK Hynix joins TSMC, ASML push for 12-inch EUV masks - digitimes",
-    "quote": "SK Hynix joins TSMC, ASML push for 12-inch EUV masks digitimes",
-    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbUo4TDJpdmJFNE9TcE9mZnA1eTlyTHdWSUJIeGNCOEZRcXhOMWlfOHg3anZHdG1qcWR0emdGaTFLcGdJemVIR1k1cG5lMHBqSU5tUUxOdWVtVWlnLXBqdUhRblM5TnloMnVTb2x3YWhMNkN6Nk9aTVIxZnNRZmgyNXpGQ2FjZHVy?oc=5",
-    "layer_ids": [
-      "wfe",
-      "foundry"
-    ],
-    "tickers": [
-      "000660.KS",
-      "ASML"
-    ],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-a4da9130cc3d9bcb",
-    "date": "2026-12-17",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "SK Hynix boosts HBM output despite DRAM price surge - digitimes",
-    "quote": "SK Hynix boosts HBM output despite DRAM price surge digitimes",
-    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOT2pNRFo0dFFObjlON0xMQUNVNVZqbmtkYTZZUndjRUNnRVU5eXVhZ0RGaGMtSVM2a1E3c1dkS0NSa2JuOWNlTW5YcXF5Yk56eUZLeU5sYU9nOXQ2Ym01VDQ3MjNLOFVCWW9nU1lOOWdqQ1F3LU1nVDhZdHFYRU1hdkNlWHM2b0Ruc19oN3R3?oc=5",
-    "layer_ids": [
-      "hbm",
-      "gpu"
-    ],
-    "tickers": [
-      "000660.KS"
     ],
     "arch_risk": false
   },
@@ -259,6 +294,23 @@
     "arch_risk": false
   },
   {
+    "id": "rss-ec2dbcfc0bb3dfd5",
+    "date": "2026-12-16",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "TSMC's Texas bet shows electricity now shapes where leading-edge chips get made - digitimes",
+    "quote": "TSMC's Texas bet shows electricity now shapes where leading-edge chips get made digitimes",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPb2pocnZjdnJjanNhVDdWMjV0S0RHMUFycjFQclJMZFNkVjFlMExoRWNOejJvX3MzRm83QlM2cHlsMVZTU01rcEdxVm1rcy1ZYV91cVNaNjRBUi03Wm1FRmJXLXQ5NlY2QnZheDU0cHM1TmZ0Ynk5d3ZtUlY4bVZOOTJWLTVJbUpJMTlmdFVVNA?oc=5",
+    "layer_ids": [
+      "foundry",
+      "software"
+    ],
+    "tickers": [
+      "NOW"
+    ],
+    "arch_risk": false
+  },
+  {
     "id": "rss-1909e5044e1b26b5",
     "date": "2026-12-16",
     "source": "DigiTimes",
@@ -268,20 +320,6 @@
     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNN1JhZG9Uc3dqd3NQSlJQb1IxX3pLVFBGTTFicFlONFJBeXREay1JbDFKWEtLaWQwX21YNlRvdlZYYkhWVGVGRk9lZDJ3U0ROQXptbE9zckh4WnhFVG1NS0VRdklvdEZxb1BTQTEydVRlOGtTUm9RRnk3LTlFTG9vR1Zaemw0WHNuOHJDQ1hJUndjVnliYm5PNw?oc=5",
     "layer_ids": [
       "foundry"
-    ],
-    "tickers": [],
-    "arch_risk": false
-  },
-  {
-    "id": "rss-ea5842b8238383cf",
-    "date": "2026-12-16",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "Memory price rally nears peak as server DRAM may decline by late 2027 - digitimes",
-    "quote": "Memory price rally nears peak as server DRAM may decline by late 2027 digitimes",
-    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQVF9vZktNU2Nyd18tbTJmdlNXTlk2eHR5YjZMN0hKTFMyeXJ2SzhJOE9xSmw1LUpZNzVYVkRZLXNhTkxmeUY4VzJYOXphcUdIZTdyYWZKbW8xNjIybElwdEpBRHFMcVZ6azIyd2l5SjFwcWp4RVduOFJGWm9ac3VPVEVuck5Gb3BjcGc?oc=5",
-    "layer_ids": [
-      "hbm"
     ],
     "tickers": [],
     "arch_risk": false
@@ -338,19 +376,17 @@
     "arch_risk": false
   },
   {
-    "id": "rss-c4aaafb0e54649f3",
+    "id": "rss-8ffe5653bd8116c9",
     "date": "2026-12-15",
-    "source": "ServeTheHome",
-    "source_type": "news",
-    "headline": "Phison Pascari X201P 15.36TB U.2 NVMe SSD Review",
-    "quote": "Today, we are taking a look at Phison's latest-generation data center drive, the Pascari X201P. Based around Phison's X2 controller and SK hynix's V9 NAND, the drive delivers tremendous mixed-workload performance. The post Phison Pascari X201P 15.36TB U.2 NVMe SSD Review appeared first on ServeTheHome .",
-    "url": "https://www.servethehome.com/phison-pascari-x201p-15-36tb-u-2-nvme-ssd-review/",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "G20: Trump cites TSMC Arizona fab as tariff win; Xi pushes back on trade curbs - digitimes",
+    "quote": "G20: Trump cites TSMC Arizona fab as tariff win; Xi pushes back on trade curbs digitimes",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdWZNSXRXMHRFTGxvVjJlRk1oWFVGSzUxLW5MbmwwcVBNNFY1NHhRWEUxUG9vMFIxVWtWLWJoaDdvZ1VsQnEydVh2ajc1Z2NVdjVZNWwtTmdhX295ejByQUI0Zk1sRWgyRC1UOG1oUldtbVQ4SV9Fa1NTbzVJMERjZWNvaXNnbDV3dmo0YVo1QTVWWWVkWTRr?oc=5",
     "layer_ids": [
-      "hbm"
+      "foundry"
     ],
-    "tickers": [
-      "000660.KS"
-    ],
+    "tickers": [],
     "arch_risk": false
   },
   {
@@ -388,20 +424,6 @@
     "arch_risk": false
   },
   {
-    "id": "rss-6631b1e795d7450d",
-    "date": "2026-12-14",
-    "source": "DigiTimes",
-    "source_type": "industry",
-    "headline": "TSMC restrictions and SMIC capacity crunch accelerate China chip reshuffle - digitimes",
-    "quote": "TSMC restrictions and SMIC capacity crunch accelerate China chip reshuffle digitimes",
-    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNQko3d29QYmdoU2NBVEVrZjFHZGs1SWY2cThEaUlEdXZRM3RyOE1iLXVzUmRKbjFweW9KamFXTzVrWWRQcHNpOWlBZkc0U0tvTnp2bWxBSXFVai1pc0JCa3pYV3ZvUnBVdFZ4WnVBc0dSMHRFekxmVV9uQ0FaRC1SeGhaR2prNHZsX1RxMA?oc=5",
-    "layer_ids": [
-      "foundry"
-    ],
-    "tickers": [],
-    "arch_risk": false
-  },
-  {
     "id": "rss-e3f413ef95e93def",
     "date": "2026-12-14",
     "source": "DigiTimes",
@@ -415,6 +437,20 @@
     "tickers": [
       "000660.KS"
     ],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-13b824de417978df",
+    "date": "2026-12-14",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "Taiwan pushes back on Lutnick: TSMC and govt share mutually beneficial ties - digitimes",
+    "quote": "Taiwan pushes back on Lutnick: TSMC and govt share mutually beneficial ties digitimes",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOWUE4WUxEbXo5OU9JRUdiVUxMRHd0dXhWNTNBTEZKRkI4LU9oQUNXcmQzdVM1c0pkQldmeUdQLU5hdGY3UHJsTGMxS190R2d1dktFenVJVFNMNmNzV2UtWmJ3eEl5NjM2cXd6UkllTHZRWVJOWVAyalhtUXRmdnVZSDdjdFo5NXZfN2JhcWEzLVprUQ?oc=5",
+    "layer_ids": [
+      "foundry"
+    ],
+    "tickers": [],
     "arch_risk": false
   },
   {
@@ -463,6 +499,34 @@
     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdUp0elduRi0ySUNmTWZSVHNPTWs5TDZBRlJOSHhtUEp6UlNRZExRUDJSUWZMcGRGYnB1OHdzQlVoRjdvZ3FhR3R5SEd2OTNXWDdiRE5lRElHS1pkR0ZfN0haTTNFLTNZVzFpRThRZFJhREZ1Z0FMWTNObGwzaWlsWWhXWUZMODcxMklxUHh3?oc=5",
     "layer_ids": [
       "packaging"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-a82efecb23b5e71b",
+    "date": "2026-12-13",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "Agentic AI drives computing and power demand, testing TSMC and ODMs on carbon and grid constraints - digitimes",
+    "quote": "Agentic AI drives computing and power demand, testing TSMC and ODMs on carbon and grid constraints digitimes",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQRmlHOE1LSnE4UXZqalhCTHlNUHg5RUtlUEJIR292a2sweWd1eHR2cklzSEgwSlRZQ2NaQzFqb0hZOEI2Zk85eUM0QWRVVU5kM1g0eUZuR3dyTFN1RlhTQjNEOGJVdVptSVFBZUdsQmd5aVZLcWtwTmVLV0lWejhrTnU5dEFYbjkxcXdhcEpxd2E?oc=5",
+    "layer_ids": [
+      "foundry"
+    ],
+    "tickers": [],
+    "arch_risk": false
+  },
+  {
+    "id": "rss-439792a687332124",
+    "date": "2026-12-13",
+    "source": "DigiTimes",
+    "source_type": "industry",
+    "headline": "DIGITIMES Insight: Nvidia storm hits Taiwan, not TSMC - digitimes",
+    "quote": "DIGITIMES Insight: Nvidia storm hits Taiwan, not TSMC digitimes",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOU2JxUUhyaEQ0S1J5NWhxSUxJX3FyNXR2eFY1TkpDREdOM3dsWmE5U1N0SlhuU1V3dUJXa1NORTZnajNtOGE4ZWlmQ1pHRU5GaVVtQXJyX0VMeG1SQzl1MUZEYnR3U2I5Z1FoY0JOaFRydFpST2tHZXd4YnFlY3BqTG1TZlJBYk4xWGlDMFJkQ3MybUt4ck5V?oc=5",
+    "layer_ids": [
+      "foundry"
     ],
     "tickers": [],
     "arch_risk": false

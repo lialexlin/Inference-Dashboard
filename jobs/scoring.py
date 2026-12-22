@@ -1,14 +1,3 @@
-"""Per-ticker Business x Valuation scoring.
-
-Combines CIQ fundamentals, multiples history, prices, signals, and user-curated
-manual estimates into two equal-weighted z-scores per ticker, plus a quadrant
-label. Layer status is rolled up from player quadrants.
-
-Components are z-scored within each ticker's primary-layer peer set so the
-comparison is apples-to-apples. Missing components are skipped, not penalized.
-
-Sign convention: positive = "good" (strong growth or cheap valuation).
-"""
 from __future__ import annotations
 
 import re
@@ -17,14 +6,11 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from jobs.io import write_json
 
-# Quadrant decision thresholds. Tune after observing the first run.
 THRESH = 0.3
 
-# Layer-rollup thresholds.
 ROLL_UNDER_FRACTION = 0.30
 ROLL_PRICED_FRACTION = 0.50
 
-# Signal-density window.
 SIGNAL_DAYS = 90
 
 OPS_TIGHTNESS_RE = re.compile(
@@ -39,7 +25,6 @@ def _signal_text(s: dict) -> str:
 
 
 def _z(values: list[float], v: float) -> float | None:
-    """z-score v against the peer values. Robust to tiny n."""
     if v is None or not values:
         return None
     if len(values) < 2:
@@ -61,7 +46,6 @@ def _median(values: list[float]) -> float | None:
 
 
 def _ratio_vs(value: float | None, baseline: float | None) -> float | None:
-    """Return (value - baseline) / baseline. None-safe."""
     if value is None or baseline is None or baseline == 0:
         return None
     return (value - baseline) / baseline
@@ -71,20 +55,14 @@ def _clamp(v: float, lo: float = -3.0, hi: float = 3.0) -> float:
     return max(lo, min(hi, v))
 
 
-# Reverse-DCF assumptions. Documented as constants so the user sees the levers
-# rather than guessing what's baked in.
-RDCF_DISCOUNT_RATE = 0.10        # Cost of equity / hurdle rate (constant across tickers)
-RDCF_TERMINAL_PE = 18.0          # Exit multiple at year 5 (S&P long-run average ballpark)
+RDCF_DISCOUNT_RATE = 0.10
+RDCF_TERMINAL_PE = 18.0
 RDCF_HORIZON_YEARS = 5
-RDCF_G_LOW = -0.50               # Bisection lower bound for implied CAGR
-RDCF_G_HIGH = 1.50               # Bisection upper bound (150% CAGR — sane ceiling)
+RDCF_G_LOW = -0.50
+RDCF_G_HIGH = 1.50
 
 
 def _rdcf_pe(g: float) -> float:
-    """Forward P/E implied by an EPS CAGR g, under the constant assumptions above.
-
-    P_0 / EPS_0 = sum_{t=1..N} (1+g)^t / (1+r)^t  +  (1+g)^N * pe_terminal / (1+r)^N
-    """
     r = RDCF_DISCOUNT_RATE
     n = RDCF_HORIZON_YEARS
     pv_earnings = sum(((1 + g) ** t) / ((1 + r) ** t) for t in range(1, n + 1))
@@ -93,14 +71,6 @@ def _rdcf_pe(g: float) -> float:
 
 
 def _implied_cagr(pe_trailing: float | None) -> float | None:
-    """Bisection-solve for the 5y EPS CAGR g that would justify the given P/E
-    under fixed (r=10%, terminal P/E=18) assumptions. Returns the CAGR as a
-    decimal (e.g. 0.12 = 12%) or None if pe_trailing is missing/invalid.
-
-    Out-of-range P/Es clamp to the bound that produced them — useful for
-    showing "anything below ~14× ≈ no growth required" vs "anything above 100×
-    ≈ implausible growth required".
-    """
     if pe_trailing is None or pe_trailing <= 0:
         return None
     target = pe_trailing
@@ -130,19 +100,16 @@ def _components_business(
     layer_values: dict[str, list[float]],
     layer_signal_density: list[int],
 ) -> dict:
-    """Per-ticker business components, z-scored within the layer."""
     ciq = (fund.get(ticker, {}) or {}).get("ciq", {}) or {}
     m = manual.get(ticker, {}) or {}
 
     out: dict[str, float] = {}
 
-    # 1. Revenue YoY growth
     rev_yoy = ciq.get("revenue_yoy")
     z = _z(layer_values.get("revenue_yoy", []), rev_yoy)
     if z is not None:
         out["biz_revenue_yoy_z"] = _clamp(z)
 
-    # 2. Acceleration: YoY minus 3y CAGR (positive = accelerating)
     cagr3 = ciq.get("revenue_cagr_3y")
     if rev_yoy is not None and cagr3 is not None:
         accel = rev_yoy - cagr3
@@ -150,31 +117,25 @@ def _components_business(
         if z is not None:
             out["biz_accel_z"] = _clamp(z)
 
-    # 3. EBITDA margin
     ebitda_m = ciq.get("ebitda_margin")
     z = _z(layer_values.get("ebitda_margin", []), ebitda_m)
     if z is not None:
         out["biz_margin_z"] = _clamp(z)
 
-    # 4. EPS revision direction (manual)
     fwd_curr = m.get("fwd_eps_curr")
     history = m.get("fwd_eps_history") or []
     if fwd_curr is not None and history:
         prior = history[0].get("value")
         revision = _ratio_vs(fwd_curr, prior)
-        # Revision z-scored against layer peers' revisions (sparse — fall back to absolute)
         if revision is not None:
-            # Use absolute revision when peer sample is too small.
             peer_revisions = layer_values.get("revision", [])
             if len(peer_revisions) >= 2:
                 z = _z(peer_revisions, revision)
             else:
-                # Map absolute: +10% → ~+1z, +20% → ~+2z
                 z = revision * 10.0
             if z is not None:
                 out["biz_eps_revision_z"] = _clamp(z)
 
-    # 5. Signal density (capex / lead-time mentions, last 90d)
     z = _z([float(x) for x in layer_signal_density], float(signal_density))
     if z is not None:
         out["biz_signal_density_z"] = _clamp(z)
@@ -190,26 +151,20 @@ def _components_valuation(
     prices: dict,
     layer_values: dict[str, list[float]],
 ) -> dict:
-    """Per-ticker valuation components, z-scored within the layer.
-    Sign convention flipped so positive = cheap.
-    """
     ciq = (fund.get(ticker, {}) or {}).get("ciq", {}) or {}
     f_top = fund.get(ticker, {}) or {}
     m = manual.get(ticker, {}) or {}
 
     out: dict[str, float] = {}
 
-    # 1. Current trailing P/E vs own 5y/8y median
     pe_now = ciq.get("pe_trailing")
     hist = (history.get(ticker) or {}).get("pe") or []
     if pe_now and hist:
         own_med = _median([h["value"] for h in hist if h.get("value") and h["value"] > 0])
-        diff = _ratio_vs(pe_now, own_med)  # positive = above own history (expensive)
+        diff = _ratio_vs(pe_now, own_med)
         if diff is not None:
-            # Map: +50% above median = -1z, -50% = +1z. Cap at ~2.
             out["val_vs_own_pe_z"] = _clamp(-diff * 2.0)
 
-    # 2. Forward P/E vs manual 5y median (if user provided)
     pe_fwd = f_top.get("pe_forward")
     fwd_med = m.get("fwd_pe_5y_median")
     if pe_fwd and fwd_med:
@@ -217,7 +172,6 @@ def _components_valuation(
         if diff is not None:
             out["val_vs_own_fwd_pe_z"] = _clamp(-diff * 2.0)
 
-    # 3. Trailing P/E vs layer peer median
     pe_peers = layer_values.get("pe_trailing", [])
     if pe_now and pe_peers:
         peer_med = _median(pe_peers)
@@ -225,7 +179,6 @@ def _components_valuation(
         if diff is not None:
             out["val_vs_peer_pe_z"] = _clamp(-diff * 2.0)
 
-    # 4. EV/EBITDA vs layer peer median
     ev = ciq.get("ev_ebitda")
     ev_peers = layer_values.get("ev_ebitda", [])
     if ev and ev_peers:
@@ -234,11 +187,9 @@ def _components_valuation(
         if diff is not None:
             out["val_vs_peer_ev_z"] = _clamp(-diff * 2.0)
 
-    # 5. 1y price return vs layer peer median (already rallied = expensive)
     px = prices.get(ticker, {}) or {}
     chg_1y = px.get("change_1y")
     if chg_1y is None:
-        # Approximate: derive from history if change_1y missing
         h = px.get("history") or []
         if len(h) >= 240 and h[0].get("close") and h[-1].get("close"):
             chg_1y = (h[-1]["close"] - h[0]["close"]) / h[0]["close"] * 100.0
@@ -246,8 +197,7 @@ def _components_valuation(
     if chg_1y is not None and chg_peers:
         peer_med = _median(chg_peers)
         if peer_med is not None:
-            diff = chg_1y - peer_med  # percentage points above peer median
-            # Map: +100pp above peers → -1z; -100pp → +1z. Cap.
+            diff = chg_1y - peer_med
             out["val_price_run_z"] = _clamp(-diff / 100.0)
 
     return out
@@ -261,7 +211,6 @@ def _layer_values_for_layer(
     prices: dict,
     signal_density_by_ticker: dict[str, int],
 ) -> dict[str, list[float]]:
-    """Build the peer-set vector for each metric within this layer."""
     tickers = [p["ticker"] for p in players if p.get("layer_id") == layer_id]
 
     out: dict[str, list[float]] = defaultdict(list)
@@ -280,7 +229,6 @@ def _layer_values_for_layer(
         if ciq.get("ev_ebitda") and ciq["ev_ebitda"] > 0:
             out["ev_ebitda"].append(ciq["ev_ebitda"])
 
-        # 1y price change (manual: derive if missing)
         px = prices.get(t, {}) or {}
         chg = px.get("change_1y")
         if chg is None:
@@ -290,7 +238,6 @@ def _layer_values_for_layer(
         if chg is not None:
             out["change_1y"].append(chg)
 
-        # EPS revisions (manual)
         m = manual.get(t, {}) or {}
         fwd = m.get("fwd_eps_curr")
         hist = m.get("fwd_eps_history") or []
@@ -305,7 +252,6 @@ def _signal_density(
     signals: list[dict],
     now: datetime,
 ) -> dict[str, int]:
-    """Count operational-tightness mentions per ticker in last SIGNAL_DAYS days."""
     cutoff = now - timedelta(days=SIGNAL_DAYS)
     counts: dict[str, int] = defaultdict(int)
     for s in signals:
@@ -349,11 +295,6 @@ def _avg(values: list[float]) -> float | None:
 
 
 def _layer_status_from_quadrants(quadrants: list[str]) -> str:
-    """Roll quadrant distribution into a layer label.
-
-    Uses the same vocabulary as per-ticker quadrants so the card-level badge
-    and the table-level pills speak one language.
-    """
     scored = [q for q in quadrants if q != "unscored"]
     n = len(scored)
     if n == 0:
@@ -362,10 +303,8 @@ def _layer_status_from_quadrants(quadrants: list[str]) -> str:
     c_priced = sum(1 for q in scored if q == "priced-in")
     c_trap   = sum(1 for q in scored if q == "value-trap")
     c_avoid  = sum(1 for q in scored if q == "avoid")
-    # Top-idea zone is the actionable case → lowest bar.
     if c_under / n >= ROLL_UNDER_FRACTION:
         return "underappreciated"
-    # Directional flags need a clearer majority.
     if c_priced / n >= ROLL_PRICED_FRACTION:
         return "priced-in"
     if c_trap / n >= ROLL_PRICED_FRACTION:
@@ -386,10 +325,6 @@ def compute(
     manual: dict,
     now: datetime | None = None,
 ) -> tuple[dict, dict]:
-    """Compute per-ticker scores and per-layer auto-statuses.
-
-    Returns (scores_map, layer_status_auto_map).
-    """
     now = now or datetime.now(timezone.utc)
     signal_density_by_ticker = _signal_density(signals, now)
 
@@ -399,7 +334,6 @@ def compute(
         for lid in layer_ids
     }
 
-    # Per-layer signal density vector (for z-scoring the per-ticker count)
     layer_signal_density = {
         lid: [signal_density_by_ticker.get(p["ticker"], 0) for p in players if p.get("layer_id") == lid]
         for lid in layer_ids
@@ -430,10 +364,6 @@ def compute(
         q = _quadrant(business, valuation)
         quadrants_by_layer[lid].append(q)
 
-        # Reverse-DCF: solve current trailing P/E for an implied 5y EPS CAGR.
-        # Compare against most recent trailing revenue YoY as a "what the market
-        # is pricing vs what the company just printed" gauge. Decimal form
-        # (0.12 = 12%); frontend formats as %.
         ciq = (fundamentals.get(t, {}) or {}).get("ciq", {}) or {}
         pe_t = ciq.get("pe_trailing")
         implied = _implied_cagr(pe_t)
@@ -459,7 +389,6 @@ def compute(
             },
         }
 
-    # Layer auto-status
     layer_status_auto = {
         lid: _layer_status_from_quadrants(quadrants_by_layer.get(lid, []))
         for lid in layer_ids
@@ -477,11 +406,7 @@ def write_outputs(
     scores_path,
     layers_data: list[dict],
 ) -> None:
-    """Persist scores to scores.json, inject into fundamentals.json, and
-    write status_auto into layers.json (preserving status / status_override).
-    """
     import json
-    # 1. scores.json (compact summary)
     summary = {
         t: {
             "business": s["business"],
@@ -495,13 +420,11 @@ def write_outputs(
     }
     write_json(scores_path, summary)
 
-    # 2. inject into fundamentals.json
     fund = json.loads(fund_path.read_text(encoding="utf-8")) if fund_path.exists() else {}
     for t, s in scores.items():
         fund.setdefault(t, {})["score"] = s
     write_json(fund_path, fund)
 
-    # 3. write status_auto into layers.json; preserve override
     new_layers = []
     for layer in layers_data:
         lid = layer["id"]
@@ -509,8 +432,6 @@ def write_outputs(
         override = layer.get("status_override")
         layer = dict(layer)
         layer["status_auto"] = auto
-        # Rendered status is data-driven: status_override (rarely set) wins,
-        # otherwise the auto rollup, otherwise neutral. No editorial fallback.
         layer["status"] = override or auto or "fair"
         new_layers.append(layer)
     write_json(layers_path, new_layers)

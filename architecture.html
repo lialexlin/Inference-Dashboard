@@ -10,7 +10,6 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="assets/styles.css?v=3">
   <style>
-    /* Local-only styles for the pipeline diagram. */
     .pipeline {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -109,7 +108,6 @@
       </p>
     </header>
 
-    <!-- ============================================================ -->
     <section class="mb-10">
       <div class="section-divider">End-to-end pipeline</div>
       <div class="pipeline">
@@ -176,7 +174,6 @@
       </p>
     </section>
 
-    <!-- ============================================================ -->
     <section class="mb-10">
       <div class="section-divider">What each step actually does — in plain English</div>
       <p class="text-[color:var(--text-dim)] mb-5 max-w-3xl">No computer-science background needed. Read left-to-right, the way the data flows.</p>
@@ -238,14 +235,12 @@
       </div>
     </section>
 
-    <!-- ============================================================ -->
     <section class="mb-10">
       <div class="section-divider">Scoring — how a ticker gets its label</div>
       <p class="text-[color:var(--text-dim)] mb-6 max-w-3xl">
         Every ticker on the site ends up with a <strong class="text-white">colored dot</strong> (green = underappreciated, blue = priced-in, amber = value-trap, red = avoid). Here's exactly what that dot is built from. All maths happen in <code>jobs/scoring.py</code> — no AI, no opaque models, just five fundamentals and five valuation checks, averaged.
       </p>
 
-      <!-- Z-score primer -->
       <div class="layer-card mb-6">
         <div class="text-xs uppercase tracking-widest text-[color:var(--text-faint)] mb-2">First, the one bit of jargon: <em>z-score</em></div>
         <p class="text-sm text-[color:var(--text-dim)] leading-relaxed mb-2">
@@ -262,7 +257,6 @@
         </p>
       </div>
 
-      <!-- Business + Valuation -->
       <div class="grid md:grid-cols-2 gap-4 mb-6">
         <div class="layer-card">
           <div class="text-xs uppercase tracking-widest text-[color:var(--green)] mb-3">Business score · "is the company growing?"</div>
@@ -295,7 +289,6 @@
         </div>
       </div>
 
-      <!-- Worked example -->
       <div class="layer-card mb-6">
         <div class="text-xs uppercase tracking-widest text-[color:var(--text-faint)] mb-3">Worked example — how a quadrant gets assigned</div>
         <p class="text-sm text-[color:var(--text-dim)] mb-3">
@@ -326,7 +319,6 @@
         </p>
       </div>
 
-      <!-- Quadrant grid -->
       <div class="text-xs uppercase tracking-widest text-[color:var(--text-faint)] mb-3">The four quadrants (decision thresholds ±0.3)</div>
       <table class="players data-table mb-6">
         <thead>
@@ -341,7 +333,6 @@
         </tbody>
       </table>
 
-      <!-- Layer rollup -->
       <div class="layer-card mb-6">
         <div class="text-xs uppercase tracking-widest text-[color:var(--text-faint)] mb-2">Layer roll-up — how a whole <em>layer</em> gets a status</div>
         <p class="text-sm text-[color:var(--text-dim)] leading-relaxed mb-2">
@@ -359,7 +350,6 @@
         </p>
       </div>
 
-      <!-- Bottleneck score -->
       <div class="layer-card mb-6">
         <div class="text-xs uppercase tracking-widest text-[color:var(--text-faint)] mb-2">Bottleneck tightness score (0–100) · <code>jobs/bottleneck.py</code></div>
         <p class="text-sm text-[color:var(--text-dim)] leading-relaxed mb-3">
@@ -375,7 +365,6 @@
         </p>
       </div>
 
-      <!-- Reverse DCF -->
       <div class="layer-card mb-6">
         <div class="text-xs uppercase tracking-widest text-[color:var(--text-faint)] mb-2">Reverse-DCF · "what growth rate is the price implying?"</div>
         <p class="text-sm text-[color:var(--text-dim)] leading-relaxed mb-3">
@@ -394,7 +383,6 @@
         </p>
       </div>
 
-      <!-- Exit triggers -->
       <div class="layer-card">
         <div class="text-xs uppercase tracking-widest text-[color:var(--text-faint)] mb-2">Exit triggers · "when is the whole thesis wrong?"</div>
         <p class="text-sm text-[color:var(--text-dim)] leading-relaxed mb-3">
@@ -410,7 +398,6 @@
 
     </section>
 
-    <!-- ============================================================ -->
     <section class="mb-10">
       <div class="section-divider">Data sources</div>
       <table class="players data-table">
@@ -481,7 +468,6 @@
       </table>
     </section>
 
-    <!-- ============================================================ -->
     <section class="mb-10">
       <div class="section-divider">Backend stages (jobs/)</div>
       <div class="layer-card">
@@ -548,7 +534,6 @@
       </div>
     </section>
 
-    <!-- ============================================================ -->
     <section class="mb-10">
       <div class="section-divider">Generated data files</div>
       <table class="players data-table">
@@ -654,7 +639,6 @@
       </table>
     </section>
 
-    <!-- ============================================================ -->
     <section class="mb-10">
       <div class="section-divider">Frontend pages</div>
       <p class="text-[color:var(--text-dim)] mb-5 max-w-3xl">No framework — each HTML page calls <code class="text-[color:var(--text)] bg-[color:var(--bg-elev)] px-1 rounded">loadAll()</code> from <code>assets/app.js</code>, which fetches the JSON files in parallel into <code>window.DATA</code>. Render helpers live in <code>assets/components.js</code>; design tokens (the dark theme, badges, chips, qpills) in <code>assets/styles.css</code>.</p>
@@ -707,7 +691,6 @@
       </table>
     </section>
 
-    <!-- ============================================================ -->
     <section class="mb-10">
       <div class="section-divider">Operational notes</div>
       <div class="grid md:grid-cols-2 gap-4">

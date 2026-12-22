@@ -1,10 +1,6 @@
-// Helpers shared by tw-movers.html and us-movers.html. Returns are in percent
-// (12.3 = +12.3%), so they format with fmtPct from app.js.
 
 const PERIOD_ORDER = ["ret_1d", "ret_1w", "ret_1m", "ret_3m", "ret_6m", "ret_1y"];
 
-// Diverging color for a return, used in heat-map and table cells.
-// Thresholds: ±5% mild, ±15% moderate, ±30% strong.
 function retColor(v) {
   if (v == null || isNaN(v)) return "var(--text-faint)";
   if (v >= 30) return "#34d399";
@@ -24,7 +20,6 @@ function retClass(v) {
   return "ret-strong-dn";
 }
 
-// Heat-map background on the same diverging scale.
 function heatBg(v) {
   if (v == null || isNaN(v)) return "var(--bg-card)";
   const abs = Math.abs(v);
@@ -33,7 +28,6 @@ function heatBg(v) {
   return `rgba(251,113,133,${alpha.toFixed(2)})`;
 }
 
-// Missing values sort last in either direction.
 function numCmp(a, b, dir) {
   const aNull = a == null || (typeof a === "number" && isNaN(a));
   const bNull = b == null || (typeof b === "number" && isNaN(b));
@@ -58,7 +52,6 @@ function median(arr) {
   return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
 }
 
-// Per-industry median return for each period, over the stocks given.
 function computeSectors(subset) {
   const by = new Map();
   subset.forEach((s) => {

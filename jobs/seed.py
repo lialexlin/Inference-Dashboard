@@ -1,13 +1,3 @@
-"""Seed the dashboard's static content: layer definitions, player roster,
-curated initial signals, and per-layer markdown copy.
-
-Run once (or after you edit the curated data here):
-    python -m jobs.seed
-
-Add `--refresh-ciq-mapping` to (re)resolve `ticker → companyId` against
-S&P Capital IQ — required when adding new players. Refresh.py merges live
-data into the structures this file produces.
-"""
 from __future__ import annotations
 
 import argparse
@@ -25,9 +15,6 @@ CONTENT = ROOT / "content" / "layers"
 log = logging.getLogger(__name__)
 
 
-# ---------------------------------------------------------------------------
-# Layers — the 15 bottleneck-candidate layers of the inference stack.
-# ---------------------------------------------------------------------------
 
 LAYERS = [
     {
@@ -221,44 +208,33 @@ LAYERS = [
 ]
 
 
-# ---------------------------------------------------------------------------
-# Players — public tickers mapped to layers. Primary layer is the one most
-# meaningful for thesis-tracking; secondary_layers captures cross-cutting names.
-# ---------------------------------------------------------------------------
 
 PLAYERS = [
-    # HBM
     {"ticker": "000660.KS", "name": "SK Hynix", "exchange": "KRX", "country": "KR", "layer_id": "hbm", "secondary_layers": [], "role": "~62% HBM share Q2 2025; anchor supplier to NVDA/OpenAI; 2026 capacity pre-booked."},
     {"ticker": "005930.KS", "name": "Samsung Electronics", "exchange": "KRX", "country": "KR", "layer_id": "hbm", "secondary_layers": ["foundry"], "role": "NVDA-qualified on 12-Hi HBM3E; first to claim HBM4 mass production (Feb 2026)."},
     {"ticker": "MU", "name": "Micron Technology", "exchange": "NASDAQ", "country": "US", "layer_id": "hbm", "secondary_layers": [], "role": "15–20% HBM share; HBM sold out through CY26; power-per-watt leader."},
 
-    # Foundry
     {"ticker": "TSM", "name": "Taiwan Semiconductor", "exchange": "NYSE", "country": "TW", "layer_id": "foundry", "secondary_layers": ["packaging"], "role": "Effective monopoly on N3/N2 for AI silicon; controls CoWoS-S/L packaging."},
     {"ticker": "INTC", "name": "Intel", "exchange": "NASDAQ", "country": "US", "layer_id": "foundry", "secondary_layers": ["packaging"], "role": "18A risk-on; foundry remains a show-me. EMIB/Foveros qualifying with hyperscalers."},
     {"ticker": "GFS", "name": "GlobalFoundries", "exchange": "NASDAQ", "country": "US", "layer_id": "foundry", "secondary_layers": [], "role": "Mature-node foundry; not on AI leading edge but structural beneficiary of trailing-node demand."},
 
-    # Packaging (OSATs)
     {"ticker": "ASX", "name": "ASE Technology", "exchange": "NYSE", "country": "TW", "layer_id": "packaging", "secondary_layers": [], "role": "Top OSAT; ramping CoWoP and FOPLP for CoWoS spillover."},
     {"ticker": "AMKR", "name": "Amkor Technology", "exchange": "NASDAQ", "country": "US", "layer_id": "packaging", "secondary_layers": [], "role": "US packaging buildout (Arizona); secondary CoWoS-class capacity."},
     {"ticker": "2449.TW", "name": "King Yuan Electronics (KYEC)", "exchange": "TWSE", "country": "TW", "layer_id": "packaging", "secondary_layers": [], "role": "Testing bottleneck partner for AI packaging."},
 
-    # WFE / Litho
     {"ticker": "ASML", "name": "ASML", "exchange": "NASDAQ", "country": "NL", "layer_id": "wfe", "secondary_layers": [], "role": "EUV monopoly; 2026 guide €36–40B; €38.8B backlog. High-NA at SKH and Samsung."},
     {"ticker": "AMAT", "name": "Applied Materials", "exchange": "NASDAQ", "country": "US", "layer_id": "wfe", "secondary_layers": [], "role": "Deposition/etch breadth; HBM TSV exposure."},
     {"ticker": "LRCX", "name": "Lam Research", "exchange": "NASDAQ", "country": "US", "layer_id": "wfe", "secondary_layers": [], "role": "Etch + memory tooling; direct HBM levered. Underappreciated for HBM TSV ramp."},
     {"ticker": "KLAC", "name": "KLA Corporation", "exchange": "NASDAQ", "country": "US", "layer_id": "wfe", "secondary_layers": [], "role": "Process control; irreplaceable at 2nm."},
     {"ticker": "8035.T", "name": "Tokyo Electron", "exchange": "TYO", "country": "JP", "layer_id": "wfe", "secondary_layers": [], "role": "Etch/coat; strong HBM exposure."},
 
-    # GPUs / Accelerators
     {"ticker": "NVDA", "name": "NVIDIA", "exchange": "NASDAQ", "country": "US", "layer_id": "gpu", "secondary_layers": ["networking"], "role": "~85%+ of merchant AI training silicon. Blackwell sold out mid-2026."},
     {"ticker": "AMD", "name": "Advanced Micro Devices", "exchange": "NASDAQ", "country": "US", "layer_id": "gpu", "secondary_layers": [], "role": "MI300/MI350 ramping at OpenAI, Meta inference."},
     {"ticker": "AVGO", "name": "Broadcom", "exchange": "NASDAQ", "country": "US", "layer_id": "gpu", "secondary_layers": ["networking"], "role": "Custom-AI ASIC kingmaker (Google TPU, Meta MTIA); ~70% custom-AI share."},
     {"ticker": "MRVL", "name": "Marvell Technology", "exchange": "NASDAQ", "country": "US", "layer_id": "gpu", "secondary_layers": ["networking", "optics"], "role": "Trainium (AWS), Maia (MSFT), Meta DPU; underappreciated on ASIC mix shift."},
     {"ticker": "GOOGL", "name": "Alphabet (TPU)", "exchange": "NASDAQ", "country": "US", "layer_id": "hyperscalers", "secondary_layers": ["gpu"], "role": "TPU is the only fully integrated hyperscaler stack (TPU + DeepMind + YT ads)."},
 
-    # Networking silicon (most cross from gpu) — keep ANET as switches primary
 
-    # Optics / EML
     {"ticker": "LITE", "name": "Lumentum", "exchange": "NASDAQ", "country": "US", "layer_id": "optics", "secondary_layers": [], "role": "Only volume supplier of 200G/lane EMLs (the 1.6T enabler). Demand 25–30% above supply."},
     {"ticker": "COHR", "name": "Coherent", "exchange": "NYSE", "country": "US", "layer_id": "optics", "secondary_layers": [], "role": "InP lasers sold out through 2027; 4x book-to-bill in DC."},
     {"ticker": "FN", "name": "Fabrinet", "exchange": "NYSE", "country": "TH", "layer_id": "optics", "secondary_layers": [], "role": "Contract optical manufacturer; first $1B quarter; +36% YoY."},
@@ -266,14 +242,12 @@ PLAYERS = [
     {"ticker": "300502.SZ", "name": "Eoptolink", "exchange": "SZSE", "country": "CN", "layer_id": "optics", "secondary_layers": [], "role": "33% net margins, +179% revenue. High-quality optics business."},
     {"ticker": "MXL", "name": "MaxLinear", "exchange": "NASDAQ", "country": "US", "layer_id": "optics", "secondary_layers": [], "role": "Optical DSPs."},
 
-    # Switches / Systems
     {"ticker": "ANET", "name": "Arista Networks", "exchange": "NYSE", "country": "US", "layer_id": "switches", "secondary_layers": ["networking"], "role": "Took DC switch crown from Cisco. 2026 guide ~+20%; AI/campus growth ~60%."},
     {"ticker": "CSCO", "name": "Cisco Systems", "exchange": "NASDAQ", "country": "US", "layer_id": "switches", "secondary_layers": ["networking"], "role": "Raised AI infra revenue to $3B; HPE/Juniper combined now competitive."},
     {"ticker": "HPE", "name": "Hewlett Packard Enterprise", "exchange": "NYSE", "country": "US", "layer_id": "switches", "secondary_layers": [], "role": "Post-Juniper, full networking suite."},
     {"ticker": "CLS", "name": "Celestica", "exchange": "NYSE", "country": "CA", "layer_id": "switches", "secondary_layers": [], "role": "White-box ODM gaining hyperscaler networking share. Sleeper."},
     {"ticker": "2345.TW", "name": "Accton Technology", "exchange": "TWSE", "country": "TW", "layer_id": "switches", "secondary_layers": [], "role": "Taiwan white-box ODM; hyperscaler switch supplier."},
 
-    # Power
     {"ticker": "GEV", "name": "GE Vernova", "exchange": "NYSE", "country": "US", "layer_id": "power", "secondary_layers": [], "role": "Transformers + gas turbines; backlog $163B; 2026 DC orders $2.4B already exceed all 2025."},
     {"ticker": "ETN", "name": "Eaton", "exchange": "NYSE", "country": "US", "layer_id": "power", "secondary_layers": [], "role": "Switchgear, distribution, PDUs. DC orders +30%+ for 4 quarters."},
     {"ticker": "VRT", "name": "Vertiv", "exchange": "NYSE", "country": "US", "layer_id": "cooling", "secondary_layers": ["power"], "role": "Power + cooling integrated; $15B backlog (+109% YoY); NVDA partner."},
@@ -284,7 +258,6 @@ PLAYERS = [
     {"ticker": "OKLO", "name": "Oklo Inc.", "exchange": "NYSE", "country": "US", "layer_id": "power", "secondary_layers": [], "role": "SMR developer (Aurora powerhouse); Sam Altman-backed; pure-play on AI-driven SMR demand."},
     {"ticker": "LEU", "name": "Centrus Energy", "exchange": "NYSE-AM", "country": "US", "layer_id": "power", "secondary_layers": [], "role": "Sole US producer of HALEU; fuel bottleneck for advanced reactors and SMRs."},
 
-    # Cooling (VRT primary in cooling)
     {"ticker": "NVT", "name": "nVent Electric", "exchange": "NYSE", "country": "US", "layer_id": "cooling", "secondary_layers": ["power"], "role": "~30% DC exposure, growing NVDA depth."},
     {"ticker": "MOD", "name": "Modine Manufacturing", "exchange": "NYSE", "country": "US", "layer_id": "cooling", "secondary_layers": [], "role": "DC sales +31% sequential Q3 FY26; mgmt guides 50–70% DC growth."},
     {"ticker": "SU.PA", "name": "Schneider Electric", "exchange": "EPA", "country": "FR", "layer_id": "cooling", "secondary_layers": ["power"], "role": "Broadest DC power+cooling portfolio."},
@@ -292,28 +265,23 @@ PLAYERS = [
     {"ticker": "3653.TW", "name": "Jentech Precision Industrial", "exchange": "TWSE", "country": "TW", "layer_id": "cooling", "secondary_layers": [], "role": "Heat-spreader / vapor-chamber specialist for AI-server thermal solutions."},
     {"ticker": "3324.TWO", "name": "Auras Technology", "exchange": "TPEx", "country": "TW", "layer_id": "cooling", "secondary_layers": [], "role": "Liquid cooling / cold-plate supplier on TPEx; pure-play AI thermal beneficiary."},
 
-    # Hyperscalers
     {"ticker": "MSFT", "name": "Microsoft", "exchange": "NASDAQ", "country": "US", "layer_id": "hyperscalers", "secondary_layers": [], "role": "CY26 capex $190B; CFO attributed $25B of increase to memory/component costs."},
     {"ticker": "META", "name": "Meta Platforms", "exchange": "NASDAQ", "country": "US", "layer_id": "hyperscalers", "secondary_layers": [], "role": "FY26 raised $10B to >$145B; –90% FCF projected."},
     {"ticker": "AMZN", "name": "Amazon", "exchange": "NASDAQ", "country": "US", "layer_id": "hyperscalers", "secondary_layers": [], "role": "~$200B FY26 capex; –$17B projected FCF."},
     {"ticker": "ORCL", "name": "Oracle", "exchange": "NYSE", "country": "US", "layer_id": "hyperscalers", "secondary_layers": [], "role": "~$50B capex; capex/sales ~86% — most stretched."},
 
-    # Neoclouds
     {"ticker": "CRWV", "name": "CoreWeave", "exchange": "NASDAQ", "country": "US", "layer_id": "neoclouds", "secondary_layers": [], "role": "~$59B mkt cap, 2026E rev ~$12.5B (+143%); 2027 ~$23.5B."},
     {"ticker": "NBIS", "name": "Nebius Group", "exchange": "NASDAQ", "country": "NL", "layer_id": "neoclouds", "secondary_layers": [], "role": "2026E +206% rev; EV ~½ of CRWV."},
 
-    # Software
     {"ticker": "CRM", "name": "Salesforce", "exchange": "NYSE", "country": "US", "layer_id": "software", "secondary_layers": [], "role": "Agentforce — enterprise AI agents."},
     {"ticker": "NOW", "name": "ServiceNow", "exchange": "NYSE", "country": "US", "layer_id": "software", "secondary_layers": [], "role": "Now Assist; workflow AI."},
     {"ticker": "SNOW", "name": "Snowflake", "exchange": "NYSE", "country": "US", "layer_id": "software", "secondary_layers": [], "role": "Cortex AI on data warehouse."},
     {"ticker": "PLTR", "name": "Palantir", "exchange": "NASDAQ", "country": "US", "layer_id": "software", "secondary_layers": [], "role": "AIP; richly priced."},
 
-    # EDA
     {"ticker": "CDNS", "name": "Cadence Design Systems", "exchange": "NASDAQ", "country": "US", "layer_id": "eda", "secondary_layers": [], "role": "2026 guide raised $6.13–6.23B; TSMC alliance."},
     {"ticker": "SNPS", "name": "Synopsys", "exchange": "NASDAQ", "country": "US", "layer_id": "eda", "secondary_layers": [], "role": "~31% global EDA share; merging closes Ansys."},
     {"ticker": "SIEGY", "name": "Siemens (EDA)", "exchange": "OTC", "country": "DE", "layer_id": "eda", "secondary_layers": [], "role": "13% EDA share."},
 
-    # Substrates
     {"ticker": "4062.T", "name": "Ibiden", "exchange": "TYO", "country": "JP", "layer_id": "substrates", "secondary_layers": [], "role": "Premium FC-BGA; NVDA supplier. Quality compounder mispriced as cyclical."},
     {"ticker": "3037.TW", "name": "Unimicron Technology", "exchange": "TWSE", "country": "TW", "layer_id": "substrates", "secondary_layers": [], "role": "Top 5 FC-BGA; expanding."},
     {"ticker": "6967.T", "name": "Shinko Electric", "exchange": "TYO", "country": "JP", "layer_id": "substrates", "secondary_layers": [], "role": "Premium high-end (being taken private by JIC consortium)."},
@@ -322,10 +290,6 @@ PLAYERS = [
 ]
 
 
-# ---------------------------------------------------------------------------
-# Curated initial signals — concrete recent (Q1–Q2 2026) bottleneck datapoints.
-# refresh.py adds new RSS-discovered entries on top of these.
-# ---------------------------------------------------------------------------
 
 SIGNALS = [
     {
@@ -617,9 +581,6 @@ SIGNALS = [
 ]
 
 
-# ---------------------------------------------------------------------------
-# Long-form per-layer markdown.
-# ---------------------------------------------------------------------------
 
 LAYER_CONTENT = {
     "hbm": """## What it does
@@ -851,30 +812,20 @@ Every CoWoS package needs an FC-BGA substrate, and every AI server needs FC-BGA 
 }
 
 
-# ---------------------------------------------------------------------------
-# CIQ ticker → companyId resolution
-# ---------------------------------------------------------------------------
 
-# Manual overrides for tickers that don't resolve cleanly via name search.
-# Set to None to explicitly skip a ticker (e.g. delisted, wrong-name overlap).
-# Add an integer companyId to override the resolver. Look it up with find_company
-# in the sp-capiq skill (axiom-plugins lab plugin).
 CIQ_OVERRIDES: dict[str, int | None] = {
-    "6967.T": None,     # Shinko Electric — being taken private by JIC; CIQ data stale anyway
-    "ATS.VI": 2444485,  # AT&S Austria Technologie & Systemtechnik AG (special char in name foils resolver)
+    "6967.T": None,
+    "ATS.VI": 2444485,
 }
 
 
 def _bare_ticker(ticker: str) -> str:
-    """Strip exchange suffix. '000660.KS' -> '000660'. 'NVDA' -> 'NVDA'."""
     return ticker.split(".")[0]
 
 
 def _resolve_one(cur, ticker: str, name: str) -> tuple[int | None, str | None, str]:
-    """Return (companyId, companyName, resolved_via). Tries ticker then name."""
     bare = _bare_ticker(ticker)
 
-    # 1. Ticker-based: most-securities wins among primaryFlag=1 hits.
     cur.execute("""
         SELECT s.companyId, c.companyName, COUNT(DISTINCT s2.securityId) AS sec_count
         FROM CIQTRADINGITEM ti
@@ -888,16 +839,11 @@ def _resolve_one(cur, ticker: str, name: str) -> tuple[int | None, str | None, s
     """, (bare,))
     rows = cur.fetchall()
 
-    # Cross-check: ticker hit must share a name keyword. Avoids "000660"
-    # collision where SZSE Guangzhou Datong shares the bare ticker with
-    # SK Hynix on KOSPI (different exchange, same number). No ticker-only
-    # fallback — too prone to picking unrelated companies on numeric tickers.
     name_keywords = [w for w in re.split(r"\s+", name.lower()) if len(w) > 2][:2]
     for cid, cname, _ in rows:
         if any(kw in cname.lower() for kw in name_keywords):
             return int(cid), cname, "ticker+name-cross-check"
 
-    # 2. Name-based: highest-sec-count match wins (proxy for listed parent).
     cur.execute("""
         SELECT c.companyId, c.companyName, COUNT(DISTINCT s.securityId) AS sec_count
         FROM CIQCOMPANY c LEFT JOIN CIQSECURITY s ON s.companyId = c.companyId
@@ -906,16 +852,13 @@ def _resolve_one(cur, ticker: str, name: str) -> tuple[int | None, str | None, s
         ORDER BY sec_count DESC LIMIT 5
     """, (f"%{name.lower()}%",))
     rows = cur.fetchall()
-    if rows and rows[0][2] >= 3:  # at least 3 securities = real listed parent
+    if rows and rows[0][2] >= 3:
         return int(rows[0][0]), rows[0][1], "name"
 
     return None, None, "unresolved"
 
 
 def resolve_ciq_mapping(verbose: bool = True) -> dict:
-    """Resolve every PLAYERS ticker → companyId via Snowflake. Persists to
-    data/ciq_mapping.json. Idempotent — overrides take precedence; everything
-    else is re-resolved on each call."""
     from jobs.sources.capital_iq import get_connection
 
     if verbose:
@@ -972,8 +915,6 @@ def main() -> None:
     DATA.mkdir(parents=True, exist_ok=True)
     CONTENT.mkdir(parents=True, exist_ok=True)
 
-    # Preserve data-derived fields (status_auto, status) on rerun so reseeding
-    # doesn't stomp the scoring stage's output. Seed owns editorial fields only.
     prior_layers_path = DATA / "layers.json"
     prior_by_id: dict[str, dict] = {}
     if prior_layers_path.exists():

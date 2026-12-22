@@ -46,7 +46,6 @@
       const tickerSignals = (DATA.signals || []).filter((s) => (s.tickers || []).includes(ticker));
       const mh = (DATA.multiples_history || {})[ticker];
 
-      // ---------- Earnings ribbon ----------
       let earningsPill = "";
       if (ne && ne.date) {
         const today = new Date();
@@ -65,7 +64,6 @@
         earningsPill = `<span class="earnings-pill ${within ? 'earnings-pill--imminent' : ''}" title="Next earnings · ${escapeHtml(confirmTip)}">📅 Earnings ${escapeHtml(dateLbl)} <span class="earnings-pill__rel">${escapeHtml(dayLbl)}</span></span>`;
       }
 
-      // ---------- Header ----------
       const headerHtml = `
         <a href="layer.html?id=${player.layer_id}" class="text-xs text-[color:var(--text-faint)] hover:text-[color:var(--text-dim)]">← ${escapeHtml(primaryLayer ? primaryLayer.name : "back")}</a>
         <div class="stock-header mt-4">
@@ -96,12 +94,10 @@
         </div>
       `;
 
-      // ---------- Breakdown ----------
       const breakdownHtml = score
         ? renderQuadrantBreakdown(player, f)
         : `<div class="text-sm text-[color:var(--text-faint)]">No score yet for ${escapeHtml(ticker)} — usually means CIQ data is missing.</div>`;
 
-      // ---------- Key metrics ----------
       const me = (DATA.manual_estimates || {})[ticker];
       const oneYrReturn = px.history && px.history.length > 20
         ? ((px.history[px.history.length - 1].close / px.history[0].close - 1) * 100)
@@ -166,25 +162,20 @@
         </div>
       `;
 
-      // ---------- Multiples history chart ----------
       const hasMH = mh && ((mh.pe || []).length || (mh.ev_ebitda || []).length || (mh.p_s || []).length);
       const chartHtml = hasMH
         ? `<div class="layer-card"><div id="mh-chart" style="height: 320px;"></div></div>`
         : `<div class="text-sm text-[color:var(--text-faint)] py-4">No multiples history available for ${escapeHtml(ticker)}.</div>`;
 
-      // ---------- Cross-quarter shifts (synthesis across last 2-4 filings) ----------
       const cq = (DATA.cross_quarter || {})[ticker];
       const cqHtml = renderCrossQuarter(ticker, cq);
 
-      // ---------- Management narrative drift (per-call theme tone) ----------
       const narrativeHtml = renderNarrativeDrift(ticker);
 
-      // ---------- Signals ----------
       const signalsHtml = tickerSignals.length
         ? `<section class="grid gap-3">${tickerSignals.map(renderSignalCard).join("")}</section>`
         : `<div class="text-sm text-[color:var(--text-faint)] py-4">No signals tagged with ${escapeHtml(ticker)} yet.</div>`;
 
-      // ---------- Assemble ----------
       root.innerHTML = `
         ${headerHtml}
 
@@ -210,7 +201,6 @@
         ${signalsHtml}
       `;
 
-      // ---------- Render multiples chart ----------
       if (hasMH) {
         const chartEl = document.getElementById("mh-chart");
         const chart = echarts.init(chartEl, null, { renderer: "canvas" });

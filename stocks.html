@@ -45,7 +45,6 @@
       document.getElementById("header").innerHTML = shellHeader("stocks");
       document.getElementById("quadrant-legend").innerHTML = renderQuadrantLegend();
 
-      // Build per-ticker rows with everything needed for sort + render.
       const todayMs = (() => { const d = new Date(); d.setHours(0,0,0,0); return d.getTime(); })();
       const rows = DATA.players.map((p) => {
         const px = DATA.prices[p.ticker] || {};
@@ -84,7 +83,6 @@
         };
       });
 
-      // Counts for filter chips.
       const counts = { all: rows.length, underappreciated: 0, "priced-in": 0, "value-trap": 0, avoid: 0, fair: 0, unscored: 0 };
       rows.forEach((r) => { counts[r.quadrant] = (counts[r.quadrant] || 0) + 1; });
       for (const k of Object.keys(counts)) {
@@ -92,17 +90,15 @@
         if (el) el.textContent = ` (${counts[k]})`;
       }
 
-      // Default sort: by business score desc, nulls last. Each group keeps its own
-      // sort state (key + direction) so clicks on one group don't reshuffle others.
       const QUAD_ORDER = ["underappreciated", "priced-in", "value-trap", "avoid", "fair", "unscored"];
-      const groupSort = {}; // {quadrant: {key, dir}}
+      const groupSort = {};
       QUAD_ORDER.forEach((q) => { groupSort[q] = { key: "biz", dir: "desc" }; });
 
       const numCmp = (a, b, dir) => {
         const aNull = a == null || isNaN(a);
         const bNull = b == null || isNaN(b);
         if (aNull && bNull) return 0;
-        if (aNull) return 1;  // nulls last regardless of direction
+        if (aNull) return 1;
         if (bNull) return -1;
         return dir === "desc" ? b - a : a - b;
       };
@@ -126,7 +122,7 @@
         pe_fwd: { type: "num", get: (r) => r.pe_fwd },
         ev_ebitda: { type: "num", get: (r) => r.ev_ebitda },
         rev_yoy: { type: "num", get: (r) => r.rev_yoy },
-        earn: { type: "num", get: (r) => r.earn_days },  // asc = soonest first
+        earn: { type: "num", get: (r) => r.earn_days },
         biz: { type: "num", get: (r) => r.biz },
         val: { type: "num", get: (r) => r.val },
         implied_cagr: { type: "num", get: (r) => r.implied_cagr },
@@ -260,7 +256,6 @@
 
         document.getElementById("empty").classList.toggle("hidden", filtered.length > 0);
 
-        // Wire header sort clicks per group.
         host.querySelectorAll("section[data-group]").forEach((section) => {
           const quadrant = section.getAttribute("data-group");
           section.querySelectorAll("th[data-sort-key]").forEach((th) => {
@@ -271,8 +266,6 @@
                 cur.dir = cur.dir === "desc" ? "asc" : "desc";
               } else {
                 cur.key = key;
-                // Earnings: asc (soonest first) is the useful default; other
-                // numeric columns: desc (biggest first).
                 cur.dir = key === "earn" ? "asc" : (SORT_KEYS[key].type === "num" ? "desc" : "asc");
               }
               render();
@@ -294,7 +287,6 @@
         render();
       });
 
-      // Pre-select quadrant from URL (?q=underappreciated etc.)
       const qParam = qs("q");
       if (qParam && document.querySelector(`[data-q="${qParam}"]`)) {
         document.querySelectorAll("[data-q]").forEach((b) => b.classList.remove("active"));

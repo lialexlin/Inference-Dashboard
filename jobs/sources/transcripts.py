@@ -1,33 +1,3 @@
-"""Earnings-call transcript scraper.
-
-Pulls the latest transcript per ticker from earningscalls.dev — a free
-web aggregator (Nasdaq-fed, no signup) with global coverage of US-listed
-tickers including ADRs (TSM, ASML).
-
-The point of this source is NOT new filings — EDGAR already covers those.
-The point is the analyst Q&A and shareholder/analyst calls that don't get
-filed as 8-Ks, where management's narrative on supply / demand / capex
-actually drifts quarter to quarter.
-
-Storage model:
-  data/transcripts/{ticker}-{call_id}.json   — one file per call (immutable
-      once written; call_id is earningscalls.dev's stable integer ID)
-  data/transcripts_index.json                — per-ticker latest pointer +
-      coverage stats, read by the frontend and the narrative-tracking stage
-
-We rely on the redirect pattern:
-  GET https://earningscalls.dev/transcripts/{TICKER}
-      -> 302 Location: /transcript/{call_id}
-On the destination page, content is in `.speaker-segment` divs with
-`.speaker-name`, `.speaker-role`, `.speaker-text` children, plus an
-`info-item` table with the call date / sector / industry. The page also
-declares the call type in an <h2> ("Earnings Call", "Shareholder/Analyst
-Call", etc.) — we preserve it so downstream can filter.
-
-Non-US tickers map to their US-listed ADR symbol via ADR_MAP. Unmapped
-local tickers (CN A-shares, TW small caps, JP non-ADR names, KR locals)
-return no data — documented as a coverage gap for the about page.
-"""
 from __future__ import annotations
 
 import logging
@@ -43,37 +13,28 @@ log = logging.getLogger(__name__)
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
 BASE = "https://earningscalls.dev"
 
-# Local exchange ticker → US-listed symbol on earningscalls.dev.
-# Only entries verified to redirect are listed; the rest are intentional gaps.
 ADR_MAP: dict[str, str] = {
-    # TSM/ASML/ASX/NBIS already use US tickers in seed.py, so no mapping needed.
-    # Add verified non-US → ADR resolutions here as we discover them.
 }
 
-# Calls older than this are skipped — narrative drift loses signal beyond a year.
 MAX_AGE_DAYS = 400
 
 
 @dataclass
 class TranscriptResult:
-    fetched: list[dict] = field(default_factory=list)   # net new this run
-    cached: list[str] = field(default_factory=list)     # already on disk
+    fetched: list[dict] = field(default_factory=list)
+    cached: list[str] = field(default_factory=list)
     errors: dict[str, str] = field(default_factory=dict)
     rate_limited: list[str] = field(default_factory=list)
     unmapped: list[str] = field(default_factory=list)
 
 
 def _resolve_symbol(ticker: str) -> str | None:
-    """Map a local-exchange ticker to the symbol earningscalls.dev uses.
-    Returns None if we know there's no ADR coverage."""
     if "." not in ticker:
-        return ticker  # US listing — pass through
+        return ticker
     return ADR_MAP.get(ticker)
 
 
 def _latest_call_id(session, symbol: str) -> tuple[int | None, int]:
-    """Probe /transcripts/{SYMBOL} and return (call_id, http_status).
-    302 → extract id from Location. 200/404/429 → (None, status)."""
     r = session.get(f"{BASE}/transcripts/{symbol}", allow_redirects=False, timeout=15)
     if r.status_code == 302:
         loc = r.headers.get("Location", "")
@@ -84,7 +45,6 @@ def _latest_call_id(session, symbol: str) -> tuple[int | None, int]:
 
 
 def _parse_transcript_page(html: str) -> dict:
-    """Extract structured fields from a /transcript/{id} HTML page."""
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(html, "html.parser")
 
@@ -92,21 +52,15 @@ def _parse_transcript_page(html: str) -> dict:
     company = h1.get_text(strip=True) if h1 else None
     h2 = soup.find("h2")
     call_type = h2.get_text(strip=True) if h2 else None
-    # H2 reads either "{Company} - {CallType}" (dash separator, e.g. NVDA) or
-    # "{Company}, {CallType}, {Date}" (comma separator, e.g. TSM/ASML/MU).
-    # Strip the company prefix, drop the trailing date suffix if any.
     if call_type and company and call_type.startswith(company):
         call_type = call_type[len(company):].lstrip(" -–—,").strip()
-        # Comma-separated form: keep only the call-type segment (drop date)
         if "," in call_type:
             parts = [p.strip() for p in call_type.split(",")]
-            # The call-type segment is the one containing "Call" or "Earnings"
             for part in parts:
                 if "Call" in part or "Earnings" in part:
                     call_type = part
                     break
 
-    # info-item rows: Date / Sector / Industry
     info: dict[str, str] = {}
     for item in soup.select(".info-item"):
         label = item.select_one(".label")
@@ -114,7 +68,6 @@ def _parse_transcript_page(html: str) -> dict:
         if label and value:
             info[label.get_text(strip=True).rstrip(":").lower()] = value.get_text(strip=True)
 
-    # Parse the human date ("Tuesday, March 17, 2026") into ISO.
     iso_date = None
     raw_date = info.get("date")
     if raw_date:
@@ -161,12 +114,6 @@ def fetch(
     sleep_between: float = 2.5,
     max_429_retries: int = 2,
 ) -> TranscriptResult:
-    """Fetch the latest transcript for each ticker; cache by call_id.
-
-    `sleep_between` paces requests politely — earningscalls.dev starts
-    returning 429 after ~20 rapid requests. 2.5s spacing has been stable
-    in practice.
-    """
     import requests
 
     data_dir.mkdir(parents=True, exist_ok=True)
@@ -183,7 +130,6 @@ def fetch(
             log.debug("Skip %s (no ADR mapping)", ticker)
             continue
 
-        # 1. Latest-call probe (with one 429 retry).
         call_id: int | None = None
         for attempt in range(max_429_retries + 1):
             try:
@@ -200,7 +146,6 @@ def fetch(
                 time.sleep(wait)
                 continue
             if status == 404:
-                # Unknown symbol — record and move on (don't keep retrying).
                 result.errors[ticker] = "not found on earningscalls.dev"
                 break
             result.errors[ticker] = f"http {status}"
@@ -212,16 +157,13 @@ def fetch(
             time.sleep(sleep_between)
             continue
 
-        # 2. Cache hit?
         out_path = _store_path(data_dir, ticker, call_id)
         if out_path.exists():
             result.cached.append(ticker)
             log.debug("CACHED %s call_id=%d", ticker, call_id)
-            # Still sleep — keeps subsequent probes polite.
             time.sleep(sleep_between)
             continue
 
-        # 3. Fetch the transcript HTML.
         try:
             r = session.get(f"{BASE}/transcript/{call_id}", timeout=20)
             if r.status_code != 200:
@@ -235,10 +177,6 @@ def fetch(
             time.sleep(sleep_between)
             continue
 
-        # 4. Age filter. Skip writing undated calls too — without a parseable
-        # date the age filter can't run and a null date pollutes downstream
-        # (narrative sort, and transform.merge's date sort). Better to drop it
-        # and re-fetch once the date format is supported.
         if not parsed.get("date"):
             log.info("NODATE %s call_id=%d — unparseable date, skipping write", ticker, call_id)
             time.sleep(sleep_between)
@@ -274,7 +212,6 @@ def fetch(
 
 
 def build_index(data_dir: Path) -> dict:
-    """Aggregate all per-call JSONs into a per-ticker index for the frontend."""
     import json
     by_ticker: dict[str, list[dict]] = {}
     if not data_dir.exists():
@@ -297,7 +234,6 @@ def build_index(data_dir: Path) -> dict:
             "word_count": entry.get("word_count"),
             "source": entry.get("source"),
         })
-    # Sort each ticker's history newest-first.
     for t, calls in by_ticker.items():
         calls.sort(key=lambda c: c.get("date") or "", reverse=True)
     return {

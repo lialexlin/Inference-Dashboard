@@ -1,16 +1,3 @@
-"""Daily refresh orchestrator.
-
-Pulls live data from all sources, tags signals, merges with curated seed data,
-and atomically rewrites data/*.json.
-
-Usage:
-    python -m jobs.refresh                # full refresh
-    python -m jobs.refresh --skip-rss     # for fast local iteration
-    python -m jobs.refresh --skip-edgar
-    python -m jobs.refresh --skip-ciq          # skip Capital IQ (e.g. when warehouse paused)
-    python -m jobs.refresh --skip-tw-universe  # skip Taiwan universe momentum
-    python -m jobs.refresh --tickers AAPL,MSFT  # subset (debug)
-"""
 from __future__ import annotations
 
 import argparse
@@ -49,25 +36,16 @@ def _load_json(path: Path, default):
 
 
 def prior_ciq_blocks(prev_fund: dict, keep: set[str]) -> dict[str, dict]:
-    """The `ciq` sub-blocks from a previous fundamentals.json, limited to
-    `keep` so a ticker dropped from PLAYERS or unmapped from CIQ loses its
-    block instead of carrying it forever."""
     return {t: v["ciq"] for t, v in prev_fund.items()
             if t in keep and isinstance(v, dict) and v.get("ciq")}
 
 
-# Signal ids with these prefixes were discovered by a fetch. Every other id is
-# curated in seed.py, and this prefix check is all that carries it across refreshes.
 DISCOVERED_PREFIXES = ("rss-", "edgar-", "transcript-")
 
-# Stages whose upstream blips often and recovers by the next run: one failure
-# is noise, two in a row is an outage.
 FLAKY_STAGES = {"tw_universe", "us_universe"}
 
 
 def _stage_broken(src) -> dict | None:
-    """The errors that mark a stage as failed, or None when it is healthy:
-    a stage-level error (key starting `__`), or a run where every item failed."""
     if not isinstance(src, dict) or not isinstance(src.get("errors"), dict):
         return None
     errs = src["errors"]
@@ -80,9 +58,6 @@ def _stage_broken(src) -> dict | None:
 
 
 def broken_stages(sources: dict, prev_sources: dict, started: str) -> dict[str, dict]:
-    """Stages that failed in the run that started at `started` (ISO UTC).
-    Blocks carried forward from earlier runs are ignored, and a flaky stage
-    counts only when it also failed on the previous run."""
     out = {}
     for name, src in sources.items():
         if not isinstance(src, dict) or (src.get("ts") or "") < started:
@@ -122,11 +97,10 @@ def main() -> int:
     logging.basicConfig(
         level=logging.DEBUG if args.verbose else logging.INFO,
         format="%(asctime)s %(levelname)s %(name)s %(message)s",
-        force=True,  # otherwise pyenv blake2 root-handler shadows our config
+        force=True,
     )
     log = logging.getLogger("refresh")
 
-    # Seed if data/ is empty (idempotent — running it costs ~50ms)
     if not (DATA / "layers.json").exists():
         log.info("Seeding (data/ missing) ...")
         seed.main()
@@ -142,8 +116,6 @@ def main() -> int:
         wanted = set(args.tickers.split(","))
         tickers = [t for t in tickers if t in wanted]
 
-    # Preserve previous-run source blocks so partial refreshes (--skip-*)
-    # don't blank out unrelated stats on the about page.
     prev_meta = _load_json(DATA / "meta.json", {})
     started = datetime.now(timezone.utc).isoformat()
     meta = {
@@ -152,16 +124,11 @@ def main() -> int:
         "sources": dict(prev_meta.get("sources", {})),
     }
 
-    # Capital IQ ----------------------------------------------------------
-    # Run before yfinance: the heavy fundamentals + multiples come from CIQ
-    # when available; yfinance fills the forward-data gap (forwardPE, target
-    # prices) that CIQ's Xpressfeed subscription doesn't include.
     prev_fund = _load_json(DATA / "fundamentals.json", {})
     ciq_mapping = _load_json(DATA / "ciq_mapping.json", {})
     all_tickers = [p["ticker"] for p in players]
     ciq_tracked = {t for t in all_tickers
                    if (ciq_mapping.get(t) or {}).get("company_id") is not None}
-    # Start from the prior run's CIQ blocks; a successful fetch layers over them.
     ciq_blocks: dict[str, dict] = prior_ciq_blocks(prev_fund, ciq_tracked)
     ciq_history: dict[str, dict] = _load_json(DATA / "multiples_history.json", {})
 
@@ -177,12 +144,7 @@ def main() -> int:
             log.info("Fetching CIQ for %d tickers (%d resolved) ...", len(tickers), len(cid_map))
             try:
                 cr = ciq_src.fetch(list(cid_map.keys()), cid_map, currency_map)
-                # fetch() swallows connect and per-ticker failures into
-                # cr.errors, so a bad login returns an empty snapshot. Layer
-                # fresh blocks over the prior ones so a failed or partial
-                # fetch never wipes what the last good run stored.
                 ciq_blocks = {**ciq_blocks, **cr.snapshot}
-                # Merge new history into prior history (preserve unrefreshed tickers)
                 ciq_history.update(cr.history)
                 write_json(DATA / "multiples_history.json", ciq_history)
                 meta["sources"]["ciq"] = {
@@ -204,17 +166,12 @@ def main() -> int:
     else:
         log.info("Skipping CIQ.")
 
-    # Prices + fundamentals -----------------------------------------------
     if not args.skip_prices:
         log.info("Fetching prices for %d tickers ...", len(tickers))
         pr = prices_src.fetch(tickers)
-        # fetch() records failures per ticker, so a blocked Yahoo returns
-        # nothing. Keep each tracked ticker's prior entry unless this run
-        # refreshed it, as the CIQ stage does.
         prev_prices = _load_json(DATA / "prices.json", {})
         write_json(DATA / "prices.json",
                     {**{t: prev_prices[t] for t in all_tickers if t in prev_prices}, **pr.prices})
-        # Merge yfinance fundamentals with CIQ blocks under a `ciq` sub-key.
         merged_fund = {t: {k: v for k, v in prev_fund[t].items() if k != "ciq"}
                        for t in all_tickers if isinstance(prev_fund.get(t), dict)}
         merged_fund.update(pr.fundamentals)
@@ -229,7 +186,6 @@ def main() -> int:
         log.info("Prices: %d ok, %d errors", len(pr.prices), len(pr.errors))
     else:
         log.info("Skipping prices.")
-        # Even when prices skipped, refresh the ciq-merged fundamentals if CIQ ran.
         for t in list(prev_fund):
             if isinstance(prev_fund[t], dict) and t not in ciq_blocks:
                 prev_fund[t].pop("ciq", None)
@@ -237,7 +193,6 @@ def main() -> int:
             prev_fund.setdefault(t, {})["ciq"] = block
         write_json(DATA / "fundamentals.json", prev_fund)
 
-    # RSS feeds ----------------------------------------------------------
     discovered: list[dict] = []
     if not args.skip_rss:
         log.info("Fetching RSS feeds ...")
@@ -254,14 +209,10 @@ def main() -> int:
     else:
         log.info("Skipping RSS.")
 
-    # EDGAR --------------------------------------------------------------
     if not args.skip_edgar:
         log.info("Fetching EDGAR filings ...")
         er = edgar_src.fetch(tickers, days_back=365, max_reports_per_ticker=2)
 
-        # Attach summaries from data/filing_summaries.json (written by the
-        # claude.ai daily routine). Missing summaries are fine — frontend
-        # falls back to the bare card.
         summaries = _load_json(DATA / "filing_summaries.json", {})
         summarized = 0
         for entry in er.entries:
@@ -275,11 +226,9 @@ def main() -> int:
                 "quote": summary.get("quote"),
                 "quote_section": summary.get("quote_section"),
             }
-            # LLM layer_tags override the keyword tagger for filings.
             llm_tags = summary.get("layer_tags") or []
             if llm_tags:
                 entry["layer_ids"] = llm_tags
-            # Surface the quote on the bare card too (legacy `quote` field).
             if summary.get("quote") and not entry.get("quote"):
                 entry["quote"] = summary["quote"]
             summarized += 1
@@ -296,11 +245,6 @@ def main() -> int:
     else:
         log.info("Skipping EDGAR.")
 
-    # Transcripts --------------------------------------------------------
-    # Earnings-call + shareholder-call transcripts from earningscalls.dev.
-    # Per-call JSONs land in data/transcripts/{ticker}-{call_id}.json; the
-    # aggregate index at data/transcripts_index.json is rebuilt every run
-    # from on-disk files (cheap — counts a directory listing).
     if not args.skip_transcripts:
         log.info("Fetching transcripts for %d tickers ...", len(tickers))
         try:
@@ -329,11 +273,6 @@ def main() -> int:
     else:
         log.info("Skipping transcripts.")
 
-    # Narrative theme extraction -----------------------------------------
-    # Scan every transcript on disk and emit per-call tone scores across
-    # supply / demand / capex / lead-times / pricing. Cheap (pure-Python
-    # text scan), so we run it every refresh even if no new transcripts
-    # landed — keeps the JSON consistent with on-disk transcripts.
     if not args.skip_narrative:
         log.info("Extracting narrative themes from on-disk transcripts ...")
         try:
@@ -359,10 +298,6 @@ def main() -> int:
     else:
         log.info("Skipping narrative.")
 
-    # Mine on-disk transcripts into signal entries so the bottleneck scorer and
-    # exit-trigger pipeline see management Q&A language (not just filings + RSS).
-    # Runs independently of the network fetch above — operates on cached JSONs —
-    # so it works even when --skip-transcripts is set or the upstream is down.
     try:
         transcript_signals = transcripts_extract_src.build_signals(DATA / "transcripts")
         log.info("Transcripts → %d signal entries (supply/demand language present)",
@@ -372,21 +307,17 @@ def main() -> int:
         log.error("Transcript extraction failed: %s", e)
         transcript_signals = []
 
-    # Tag + merge signals -------------------------------------------------
     existing = _load_json(DATA / "signals.json", [])
     curated_only = [s for s in existing if not s["id"].startswith(DISCOVERED_PREFIXES)]
     if not curated_only:
         curated_only = seed.SIGNALS
 
     if args.skip_rss and args.skip_edgar:
-        # Preserve previously-discovered entries so partial refreshes don't wipe.
-        # Freshly-mined transcript entries take precedence over their prior copy.
         new_transcript_ids = {s["id"] for s in transcript_signals}
         prev_discovered = [s for s in existing
                            if s["id"].startswith(DISCOVERED_PREFIXES)
                            and s["id"] not in new_transcript_ids]
         prev_discovered.extend(transcript_signals)
-        # Re-tag so flags added in later code (e.g. arch_risk) get backfilled.
         transform.tag(prev_discovered + curated_only, players)
         merged = transform.merge(curated_only, prev_discovered)
         log.info("Skipped both RSS and EDGAR — preserving %d discovered signals (%d transcripts re-mined).",
@@ -409,9 +340,6 @@ def main() -> int:
         "total": len(merged),
     }
 
-    # OpenRouter demand telemetry ----------------------------------------
-    # Rolling daily snapshots of frontier inference token throughput.
-    # Preserves prior history on parse failure (same shape as RSS/CIQ recovery).
     if not args.skip_openrouter:
         log.info("Fetching OpenRouter demand telemetry ...")
         prev_demand = _load_json(DATA / "demand_signals.json", {})
@@ -439,10 +367,6 @@ def main() -> int:
     else:
         log.info("Skipping OpenRouter.")
 
-    # Cross-quarter auto-generator --------------------------------------
-    # Derives supply-tightness shifts from filing_summaries for tickers
-    # without a manually-written entry. Bottleneck (next stage) reads
-    # cross_quarter.json fresh, so this must run before it.
     try:
         filing_summ_for_cq = _load_json(DATA / "filing_summaries.json", {})
         prev_cq = _load_json(DATA / "cross_quarter.json", {})
@@ -465,9 +389,6 @@ def main() -> int:
             "ts": datetime.now(timezone.utc).isoformat(),
         }
 
-    # Bottleneck heat-map ------------------------------------------------
-    # Per-layer tightness score from signal density + supply-language extraction.
-    # Reads merged signals, players, cross_quarter; emits data/bottleneck.json.
     if not args.skip_bottleneck:
         log.info("Computing per-layer bottleneck scores ...")
         try:
@@ -495,9 +416,6 @@ def main() -> int:
     else:
         log.info("Skipping bottleneck.")
 
-    # Scoring ------------------------------------------------------------
-    # Final stage: per-ticker business x valuation z-scores + per-layer auto status.
-    # Reads everything written above. Idempotent and cheap (<1s for 66 tickers).
     if not args.skip_scoring:
         log.info("Computing per-ticker scores ...")
         try:
@@ -522,7 +440,6 @@ def main() -> int:
                 scores_path=DATA / "scores.json",
                 layers_data=layers,
             )
-            # Track coverage metrics for about page.
             manual_covered = sum(1 for t in [pp["ticker"] for pp in players]
                                  if t in manual and manual[t].get("fwd_eps_curr") is not None)
             quadrant_counts: dict[str, int] = {}
@@ -553,9 +470,6 @@ def main() -> int:
     else:
         log.info("Skipping scoring.")
 
-    # Exit-trigger status panel ------------------------------------------
-    # Last stage: rolls up signals, demand_signals, filing_summaries, and the
-    # manual Taiwan flag into 4 trigger states (green/amber/red).
     if not args.skip_exit_triggers:
         log.info("Computing exit-trigger states ...")
         try:
@@ -587,13 +501,6 @@ def main() -> int:
     else:
         log.info("Skipping exit-triggers.")
 
-    # Taiwan universe momentum -------------------------------------------
-    # All-stock TWSE + TPEx daily closes, multi-window returns, sector medians.
-    # Wave-1 detector: spot which sectors already ripped so the user can hunt
-    # for Wave-2 laggards in the AI inference supply chain.
-    # Runs LAST (slowest, most failure-prone network stage): a slow or failed
-    # TW fetch must never delay or block the core dashboard stages above
-    # (scoring / bottleneck / exit-triggers). Failure preserves the prior file.
     if not args.skip_tw_universe:
         log.info("Fetching Taiwan universe momentum ...")
         prev_movers = _load_json(DATA / "tw_movers.json", {})
@@ -621,12 +528,6 @@ def main() -> int:
     else:
         log.info("Skipping TW Universe.")
 
-    # US large-cap universe momentum ------------------------------------
-    # US analogue of the TW stage: Nasdaq screener (market cap + GICS sector +
-    # industry, one call) gated at $10B, then yfinance bulk history for the
-    # multi-window returns. Wave-1 detector for the broad US tape with a curated
-    # AI sub-industry overlay. Runs LAST alongside TW (slow, failure-prone
-    # network): failure preserves the prior file and never blocks core stages.
     if not args.skip_us_universe:
         log.info("Fetching US universe momentum ...")
         prev_us_movers = _load_json(DATA / "us_movers.json", {})

@@ -1,4 +1,3 @@
-// Render helpers shared across pages.
 
 window.statusLabel = function (status) {
   return status.replace("-", " ");
@@ -22,9 +21,6 @@ window.renderPlayerChip = function (player) {
     </span>`;
 };
 
-// Single-line legend strips. Short defs inline, full def in the hover tooltip.
-// Layer status and player quadrants now share the same 5 labels — the layer
-// version means "≥X% of the layer's tickers fell into this quadrant".
 const STATUS_SHORT = {
   underappreciated: "≥30% strong + cheap",
   "priced-in": "≥50% strong but expensive",
@@ -94,9 +90,6 @@ window.renderLayerCard = function (layer) {
     </a>`;
 };
 
-// Renders a 0-100 tightness "heat meter". Rose at high tightness (binding
-// bottleneck), amber at mid, faint at low. Tooltip carries up to 3 evidence
-// quotes — the supply-language hits that pushed the score up.
 window.renderHeatMeter = function (score, evidence, opts) {
   opts = opts || {};
   if (score == null || isNaN(score)) return "";
@@ -117,8 +110,6 @@ window.renderHeatMeter = function (score, evidence, opts) {
     </div>`;
 };
 
-// Full-width "Bottleneck status" callout for layer.html — same data as the
-// homepage heat-meter but with evidence rendered inline.
 window.renderBottleneckCallout = function (layerId) {
   const bn = (DATA.bottleneck || {})[layerId];
   if (!bn) return "";
@@ -155,9 +146,6 @@ window.renderSignalCard = function (sig, opts) {
   const archTag = sig.arch_risk ? `<span class="layer-pill layer-pill--arch" title="Architectural-risk signal: mentions an algorithmic shift (Mamba, MoE, linear attention, KV-cache compression, etc.) that could change inference FLOPs/token economics.">arch risk</span>` : "";
   const tickers = (sig.tickers || []).slice(0, 6).map((t) => `<a href="stock.html?ticker=${encodeURIComponent(t)}" class="font-mono text-[11px] text-[color:var(--text-dim)] hover:text-[color:var(--sky)] hover:underline underline-offset-2">${t}</a>`).join("<span class='text-[color:var(--text-faint)]'>·</span>");
 
-  // Filing summary block (10-K / 10-Q / paired earnings 8-K with summary from
-  // data/filing_summaries.json). Falls back to bare card if no summary.
-  // Compact mode (homepage arch-risk strip) hides this block entirely.
   let summaryBlock = "";
   if (!compact && sig.source_type === "filing" && sig.summary) {
     const s = sig.summary;
@@ -227,11 +215,6 @@ window.renderSignalCard = function (sig, opts) {
     </article>`;
 };
 
-// Cross-quarter shifts — a single synthesized "what's changed over the last
-// 2-4 filings" card per stock. Data lives in data/cross_quarter.json,
-// populated by a claude.ai routine (paused since May 2026).
-// Schema: { headline, covers, as_of, based_on_accessions, shifts: [{area,
-// direction, trend, note}], verdict }.
 const CQ_DIR_UP = new Set(["accelerating", "improving", "raised", "easing", "expanding"]);
 const CQ_DIR_DOWN = new Set(["decelerating", "deteriorating", "lowered", "tightening", "tight", "contracting"]);
 const CQ_DIR_FLAT = new Set(["stable", "flat", "unchanged"]);
@@ -276,10 +259,6 @@ window.renderCrossQuarter = function (ticker, cq) {
     </article>`;
 };
 
-// Management narrative drift — per-theme tone score across earnings calls.
-// Reads data/narrative_tracking.json. Positive tone = bottleneck thesis
-// reinforced (tight supply / strong demand / raised capex / extending lead
-// times / rising prices). Negative tone = thesis weakening.
 const NARRATIVE_THEMES = [
   { id: "supply",     label: "Supply",     pos: "tight",     neg: "easing" },
   { id: "demand",     label: "Demand",     pos: "strong",    neg: "weak" },
@@ -295,20 +274,15 @@ window.renderNarrativeDrift = function (ticker) {
     return `<div class="text-sm text-[color:var(--text-faint)] py-3">No transcript on file for ${escapeHtml(ticker)} — earningscalls.dev covers US listings + ADRs; local non-US tickers are documented gaps. Drift comparison becomes meaningful once 2–3 quarterly transcripts accumulate.</div>`;
   }
 
-  // Helper: tone score [-1, +1] → centered fill on a score-bar.
-  // Score 0 → no visible fill. Positive → green to the right; negative → rose to the left.
   const renderScoreBar = (score) => {
     const v = Math.max(-1, Math.min(1, score || 0));
-    const widthPct = Math.abs(v) * 50; // half the bar = score of 1
+    const widthPct = Math.abs(v) * 50;
     const fillClass = v >= 0 ? "score-bar__fill--pos" : "score-bar__fill--neg";
     const left = v >= 0 ? "50%" : `${50 - widthPct}%`;
     return `<span class="score-bar"><span class="score-bar__fill ${fillClass}" style="left: ${left}; width: ${widthPct}%;"></span></span>
             <span class="score-bar__val">${v >= 0 ? "+" : ""}${v.toFixed(2)}</span>`;
   };
 
-  // Mini drift sparkline: one dot per call (newest on the right).
-  // Color-coded by tone score. With one call it's just a single dot —
-  // intentional; the user can see drift fill in as more quarters land.
   const renderSparkline = (themeId) => {
     const dots = [...calls].reverse().map((c) => {
       const s = (c.themes[themeId] || {}).tone_score || 0;
@@ -378,9 +352,6 @@ window.renderNarrativeDrift = function (ticker) {
     </article>`;
 };
 
-// Exit-trigger status panel — 4 tiles showing thesis-break trigger states.
-// Lives at the top of index.html so the user sees thesis health at a glance,
-// even during emotional drawdowns.
 const EXIT_TRIGGER_META = {
   token_growth:      { label: "Token-growth",      desc: "Frontier inference token throughput (WoW)." },
   hyperscaler_capex: { label: "Hyperscaler capex", desc: "MSFT/GOOGL/META/AMZN capex-cut language in last 90d filings." },
@@ -429,12 +400,8 @@ window.renderExitTriggers = function () {
     </div>`;
 };
 
-// A decimal fraction as a signed percent: 0.123 -> "+12.3%".
 const fmtPctSigned = (v) => v == null ? "—" : (v >= 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
 
-// Demand telemetry strip — homepage. Shows latest OpenRouter snapshot of
-// frontier inference token throughput, WoW change, and top model movers.
-// This is the variant-perception signal that *leads* hyperscaler capex.
 window.renderDemandStrip = function () {
   const demand = DATA.demand_signals || null;
   if (!demand || !demand.daily || !demand.daily.length) return "";
@@ -445,7 +412,6 @@ window.renderDemandStrip = function () {
     ? `<span class="${wowCls}">${fmtPctSigned(summary.wow_pct)}</span> WoW`
     : `<span class="text-[color:var(--text-faint)]">awaiting history</span>`;
 
-  // Top 5 models for at-a-glance dominance view
   const topRows = (latest.top_models || []).slice(0, 5).map((m) => {
     const short = m.model.split("/").slice(-1)[0].replace(/-\d{8}$/, "");
     return `
@@ -455,7 +421,6 @@ window.renderDemandStrip = function () {
       </div>`;
   }).join("");
 
-  // Movers (share-delta vs 7d prior, if we have history)
   let moversHtml = "";
   if (summary.top_movers_wow && summary.top_movers_wow.length) {
     const movers = summary.top_movers_wow.slice(0, 3).map((m) => {
@@ -487,24 +452,18 @@ window.renderDemandStrip = function () {
     </div>`;
 };
 
-// Reverse-DCF "What's priced in" card — surfaces the gap between the 5y EPS
-// CAGR implied by the current multiple and the company's most-recent trailing
-// revenue YoY. Negative delta = market expects deceleration = variant-perception
-// zone if you believe recent growth is durable.
 window.renderImpliedCAGRCard = function (ticker, fundamentals) {
   const score = fundamentals && fundamentals.score;
   const ciq = (fundamentals && fundamentals.ciq) || {};
   if (!score || score.implied_5y_cagr == null) {
     return `<div class="text-sm text-[color:var(--text-faint)] py-3">No reverse-DCF available for ${escapeHtml(ticker)} (needs a positive trailing P/E from S&P Capital IQ).</div>`;
   }
-  const impl = score.implied_5y_cagr;          // decimal CAGR (e.g. 0.265 = 26.5%)
-  const delta = score.implied_vs_recent_growth; // decimal delta
+  const impl = score.implied_5y_cagr;
+  const delta = score.implied_vs_recent_growth;
   const revYoy = ciq.revenue_yoy;
   const peT = ciq.pe_trailing;
   const a = score.rdcf_assumptions || {};
 
-  // Verdict logic. Big-negative delta = variant-perception buy if you trust the demand thesis.
-  // Big-positive delta = priced for growth that hasn't shown up yet.
   let verdict = "";
   let tone = "neutral";
   if (delta != null) {
@@ -562,9 +521,6 @@ window.escapeHtml = function (s) {
     .replace(/'/g, "&#39;");
 };
 
-// Render a small horizontal bar showing where a z-score sits within roughly
-// [-2, +2], plus the numeric value. Tinted green if positive (favours quadrant)
-// or red if negative. Used on stock.html in the "Why this quadrant" breakdown.
 window.renderZBar = function (z) {
   if (z == null || isNaN(z)) {
     return `<span class="zbar"></span><span class="zbar__val">—</span>`;
@@ -577,9 +533,6 @@ window.renderZBar = function (z) {
   return `<span class="zbar"><span class="zbar__fill ${cls}" style="${fillStyle}"></span></span><span class="zbar__val ${pos ? 'pos' : 'neg'}">${z >= 0 ? "+" : ""}${z.toFixed(2)}</span>`;
 };
 
-// "Why this quadrant" — turns the score.components dict into a table of rows
-// (label, raw value, peer/own median, z-bar, one-line interpretation).
-// Reads peer values client-side so we don't need to change scoring.py.
 window.renderQuadrantBreakdown = function (player, fundamentals) {
   const score = fundamentals && fundamentals.score;
   if (!score || !score.components) {
@@ -610,8 +563,6 @@ window.renderQuadrantBreakdown = function (player, fundamentals) {
     let raw = null, peer = null;
     try { raw = meta.raw(ticker, fundamentals); } catch (e) {}
     try {
-      // val_vs_own_*: peer() is given the ticker (looks up own history).
-      // Everything else: peer() is given the peer-player list.
       peer = (key === "val_vs_own_pe_z" || key === "val_vs_own_fwd_pe_z")
         ? meta.peer(ticker)
         : meta.peer(peers);
@@ -633,7 +584,6 @@ window.renderQuadrantBreakdown = function (player, fundamentals) {
       </div>`;
   };
 
-  // Order: business components first (in scoring.py order), then valuation.
   const order = [
     "biz_revenue_yoy_z", "biz_accel_z", "biz_margin_z", "biz_eps_revision_z", "biz_signal_density_z",
     "val_vs_own_pe_z", "val_vs_own_fwd_pe_z", "val_vs_peer_pe_z", "val_vs_peer_ev_z", "val_price_run_z",
@@ -641,7 +591,6 @@ window.renderQuadrantBreakdown = function (player, fundamentals) {
   const bizRows = order.filter((k) => COMPONENT_META[k] && COMPONENT_META[k].axis === "business").map(row).join("");
   const valRows = order.filter((k) => COMPONENT_META[k] && COMPONENT_META[k].axis === "valuation").map(row).join("");
 
-  // One-line summary: pick the two highest-magnitude components per axis.
   const topByAxis = (axis) => {
     return Object.entries(comps)
       .filter(([k, v]) => COMPONENT_META[k] && COMPONENT_META[k].axis === axis && v != null)

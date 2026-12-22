@@ -1,37 +1,3 @@
-"""OpenRouter demand telemetry — scrape /rankings for daily token throughput.
-
-OpenRouter's rankings page server-renders a `rankingData` array containing
-per-(model, day) totals: total_prompt_tokens, total_completion_tokens, count.
-Each fetch returns 4 recent days. We accumulate snapshots into a rolling
-history so the series grows with each daily refresh.
-
-Schema of data/demand_signals.json:
-{
-  "as_of": "2026-05-13T...",
-  "daily": [
-    {
-      "date": "2026-05-12",
-      "total_tokens_b": 1234.5,
-      "total_requests": 12345678,
-      "top_models": [
-        {"model": "google/gemini-3.1-flash-lite-...", "tokens_b": 123.4, "share": 0.099, "requests": 6789012},
-        ...
-      ]
-    }, ...
-  ],
-  "summary": {
-    "latest_total_tokens_b": ...,
-    "wow_pct": ...,        # vs 7 days prior
-    "dod_pct": ...,        # vs prior day
-    "top_movers_wow": [    # top movers by week-over-week token-share change
-      {"model": "...", "share_now": 0.142, "share_prev": 0.098, "share_delta": +0.044}, ...
-    ]
-  }
-}
-
-Graceful degradation: any HTTP or parse failure preserves the existing
-demand_signals.json. The refresh stage records an error in meta.json.sources.openrouter.
-"""
 from __future__ import annotations
 
 import json
@@ -47,7 +13,7 @@ LOG = logging.getLogger(__name__)
 URL = "https://openrouter.ai/rankings"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 TIMEOUT = 30
-MAX_HISTORY_DAYS = 200          # cap rolling history at ~6 months
+MAX_HISTORY_DAYS = 200
 TOP_MODELS_PER_DAY = 10
 
 
@@ -58,21 +24,13 @@ def _fetch_html() -> str:
 
 
 def _extract_ranking_records(html: str) -> list[dict]:
-    """Pull the rankingData entries from the RSC streamed payload.
-
-    Pattern: self.__next_f.push([1,"<escaped-json-chunk>"]) — combine all chunks,
-    then locate '"rankingData":[' and parse the array.
-    """
     chunks = re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)', html, re.S)
     combined = "".join(
         bytes(c, "utf-8").decode("unicode_escape", errors="ignore") for c in chunks
     )
-    # Find every entry. The records are dicts with model_permaslug + date.
-    # We pull them via a regex-anchored brace-match to survive the streamed format.
     records: list[dict] = []
     for m in re.finditer(r'\{"date":"(\d{4}-\d{2}-\d{2})[^"]*","model_permaslug":"([^"]+)"', combined):
         date, slug = m.group(1), m.group(2)
-        # Walk forward to find the closing brace of this object.
         start = m.start()
         depth = 0
         end = -1
@@ -96,13 +54,6 @@ def _extract_ranking_records(html: str) -> list[dict]:
 
 
 def _dominant_date(records: list[dict]) -> str | None:
-    """Return the most-frequent date string in the record set.
-
-    OpenRouter's rankings response is a snapshot: ~99% of records carry the
-    same date (the snapshot date), with a handful of stale/edge records
-    leaking in for other dates. We keep only the dominant date so the daily
-    series isn't polluted with sparse outlier rows.
-    """
     counts: dict[str, int] = defaultdict(int)
     for r in records:
         d = (r.get("date") or "")[:10]
@@ -114,11 +65,6 @@ def _dominant_date(records: list[dict]) -> str | None:
 
 
 def _aggregate_for_date(records: list[dict], date: str) -> dict:
-    """Sum token totals + per-model breakdown for the given snapshot date.
-
-    Numbers are cumulative-to-date as reported by OpenRouter; meaningful when
-    compared across snapshots (DoD/WoW deltas).
-    """
     agg = {"prompt": 0, "completion": 0, "reasoning": 0, "count": 0,
            "models": defaultdict(lambda: {"tokens": 0, "requests": 0})}
     for r in records:
@@ -142,7 +88,6 @@ def _aggregate_for_date(records: list[dict], date: str) -> dict:
 
 
 def _shape_snapshot(date: str, agg: dict) -> dict:
-    """Build a single snapshot row with totals + top_models[] for storage."""
     total_tokens = agg["prompt"] + agg["completion"] + agg["reasoning"]
     ranked = sorted(agg["models"].items(), key=lambda kv: -kv[1]["tokens"])
     top = []
@@ -166,7 +111,6 @@ def _shape_snapshot(date: str, agg: dict) -> dict:
 
 
 def _merge_history(existing: list[dict], fresh: list[dict]) -> list[dict]:
-    """Latest snapshot wins per date; cap at MAX_HISTORY_DAYS rows."""
     by_date = {e["date"]: e for e in existing}
     for row in fresh:
         by_date[row["date"]] = row
@@ -175,7 +119,6 @@ def _merge_history(existing: list[dict], fresh: list[dict]) -> list[dict]:
 
 
 def _summarize(daily: list[dict]) -> dict:
-    """Compute DoD / WoW totals and top model-share movers."""
     if not daily:
         return {}
     latest = daily[-1]
@@ -186,9 +129,7 @@ def _summarize(daily: list[dict]) -> dict:
             return None
         return round((now - prev) / prev, 4)
 
-    # DoD
     dod_prev = daily[-2] if len(daily) >= 2 else None
-    # WoW: walk back 7 calendar days
     import datetime as _dt
     latest_dt = _dt.date.fromisoformat(latest["date"])
     target_str = (latest_dt - _dt.timedelta(days=7)).isoformat()
@@ -202,7 +143,6 @@ def _summarize(daily: list[dict]) -> dict:
         "wow_pct": pct(latest["total_tokens_b"], wow_prev["total_tokens_b"]) if wow_prev else None,
     }
 
-    # Top movers: share-delta vs 7d ago
     if wow_prev:
         prev_shares = {m["model"]: m["share"] for m in wow_prev.get("top_models", [])}
         now_shares = {m["model"]: m["share"] for m in latest.get("top_models", [])}
@@ -222,15 +162,6 @@ def _summarize(daily: list[dict]) -> dict:
 
 
 def fetch(existing: list[dict] | None = None) -> dict:
-    """Fetch OpenRouter rankings, merge with existing daily history, summarize.
-
-    `existing` is the prior `daily` array (from data/demand_signals.json).
-    Returns a fresh demand_signals.json payload — caller is responsible for
-    writing it (and recording per-stage meta).
-
-    Raises on network or parse failure so caller can record the error and
-    preserve prior state.
-    """
     html = _fetch_html()
     records = _extract_ranking_records(html)
     if not records:

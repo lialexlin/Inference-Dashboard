@@ -41,7 +41,6 @@
         `<a href="${s.url}" target="_blank" rel="noopener" class="block text-sm text-[color:var(--sky)] hover:underline mb-1">${escapeHtml(s.name)} <span class="text-[color:var(--text-faint)]">↗</span></a>`
       ).join("");
 
-      // Markdown content fetch
       const mdPath = `content/layers/${String(layer.order).padStart(2, "0")}-${layer.id}.md`;
       let mdBody = "";
       try {
@@ -132,14 +131,12 @@
         ${recentSignals.length === 0 ? '<div class="text-sm text-[color:var(--text-faint)] py-4">No tagged signals yet for this layer — check back after the next refresh.</div>' : ''}
       `;
 
-      // Render markdown
       if (mdBody) {
         document.querySelector("section.markdown").innerHTML = marked.parse(mdBody);
       } else {
         document.querySelector("section.markdown").innerHTML = '<p class="text-sm text-[color:var(--text-faint)]">Long-form content pending.</p>';
       }
 
-      // Players table
       const tbody = document.getElementById("players-body");
       tbody.innerHTML = players.map((p) => {
         const px = DATA.prices[p.ticker] || {};
@@ -148,7 +145,6 @@
         const score = f.score || null;
         const q = (score && score.quadrant) || "unscored";
         const c1 = px.change_1m, c6 = px.change_6m, cy = px.change_ytd;
-        // Prefer CIQ market cap (currency-aware via reporting currency) over yfinance's.
         const mcap = ciq.market_cap_usd ?? f.market_cap_usd ?? (f.currency === "USD" ? f.market_cap : null);
         const qpill = `<span class="qpill qpill--${q}" title="${escapeHtml(quadrantLabel(q) + ' — ' + quadrantDefinition(q))}">${escapeHtml(quadrantLabel(q))}</span>`;
         return `
@@ -171,7 +167,6 @@
           </tr>`;
       }).join("");
 
-      // Quadrant distribution panel below Bottleneck status
       const qcounts = { underappreciated: 0, "priced-in": 0, "value-trap": 0, avoid: 0, fair: 0, unscored: 0 };
       players.forEach((p) => {
         const s = (DATA.fundamentals[p.ticker] || {}).score;
@@ -187,18 +182,14 @@
         distEl.innerHTML = `<div class="text-xs uppercase tracking-widest text-[color:var(--text-faint)] mb-2">Players by quadrant</div><div class="flex flex-wrap items-center gap-y-2">${parts}</div>`;
       }
 
-      // Quadrant legend strip lives just above the Players table — full page width.
       const sectionDividers = document.querySelectorAll(".section-divider");
       const playersDivider = Array.from(sectionDividers).find((el) => el.textContent.startsWith("Players ("));
       if (playersDivider) {
         playersDivider.insertAdjacentHTML("afterend", renderQuadrantLegend());
       }
 
-      // Signals
       document.getElementById("signals").innerHTML = recentSignals.map(renderSignalCard).join("");
 
-      // Quadrant scatter — Business (x) × Valuation (y). Render before the price
-      // chart so the click handler below can reference renderChart.
       const QUAD_COLORS = {
         underappreciated: "#34d399",
         "priced-in": "#38bdf8",
@@ -290,7 +281,6 @@
         window.addEventListener("resize", () => qChart.resize());
       }
 
-      // Chart
       const chartHost = document.getElementById("chart-host");
       const chartEl = document.getElementById("chart");
       const chart = echarts.init(chartEl, null, { renderer: "canvas" });
@@ -317,14 +307,12 @@
       };
       tbody.querySelectorAll("tr[data-ticker]").forEach((tr) => {
         tr.addEventListener("click", (e) => {
-          // Ticker text is an <a> to stock.html — let normal navigation happen.
           if (e.target.closest("[data-stock-link]")) return;
           renderChart(tr.getAttribute("data-ticker"));
         });
       });
       document.getElementById("chart-close").addEventListener("click", () => chartHost.classList.add("hidden"));
 
-      // Auto-open chart if URL has #TICKER hash
       const hashTicker = decodeURIComponent((location.hash || "").replace("#", ""));
       if (hashTicker && DATA.prices[hashTicker]) renderChart(hashTicker);
 

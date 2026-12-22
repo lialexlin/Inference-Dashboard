@@ -1,8 +1,3 @@
-"""A layer or player is authored in several places; a half-added one renders
-blank or loses a data source without any error.
-
-Run: uv run python -m unittest discover tests
-"""
 from __future__ import annotations
 
 import json

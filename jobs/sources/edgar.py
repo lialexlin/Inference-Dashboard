@@ -1,21 +1,3 @@
-"""Pull recent SEC filings (10-K / 10-Q + paired earnings 8-K) for US-listed
-tickers via the SEC EDGAR public submissions API. No key required.
-
-Scope is intentionally narrow:
-  - 10-K (annual) and 10-Q (quarterly) reports
-  - 8-K filings ONLY when their items list contains "2.02" (Results of
-    Operations and Financial Condition — i.e., the earnings press release)
-    AND they're filed within [-21, +1] days of a 10-Q/10-K we already kept.
-    The asymmetric window covers fiscal-year-end pairs where the earnings
-    8-K is released 1-3 weeks before the matching 10-K.
-  - All other 8-Ks (5.02 exec changes, 8.01 other, etc.) are dropped.
-
-The paired-8-K rule exists because forward guidance lives in the earnings
-press release exhibit (ex-99.1) attached to the 8-K, not in the 10-Q/10-K
-itself.
-
-EDGAR enforces a 10 req/sec global cap and requires a User-Agent with contact.
-"""
 from __future__ import annotations
 
 import logging
@@ -25,10 +7,8 @@ from datetime import datetime, timedelta, timezone
 
 log = logging.getLogger(__name__)
 
-# Set via env if you fork this — EDGAR requires a contact email.
 USER_AGENT = "InferenceDashboard/0.1 (xelailnil@gmail.com)"
 
-# Ticker → CIK (zero-padded 10 digits). Maintained list, US-listed only.
 CIK_MAP = {
     "MU": "0000723125",
     "TSM": "0001046179",
@@ -78,7 +58,7 @@ CIK_MAP = {
 }
 
 REPORT_FORMS = {"10-K", "10-Q"}
-EARNINGS_8K_ITEM = "2.02"  # SEC item code for "Results of Operations and Financial Condition"
+EARNINGS_8K_ITEM = "2.02"
 
 
 @dataclass
@@ -94,9 +74,6 @@ def _filing_url(cik: str, accession: str, primary_doc: str) -> str:
 
 def _make_entry(ticker: str, cik: str, form: str, fdate, accession: str,
                 primary_doc: str, desc: str) -> dict:
-    # EDGAR sometimes returns the form name as the description (e.g. "8-K"),
-    # which would produce headlines like "MU files 8-K: 8-K". Treat that as
-    # empty so the form-specific fallback takes over.
     if desc and desc.strip().upper() == form.upper():
         desc = ""
     if not desc:
@@ -117,10 +94,6 @@ def _make_entry(ticker: str, cik: str, form: str, fdate, accession: str,
 
 
 def fetch(tickers: list[str], days_back: int = 365, max_reports_per_ticker: int = 2) -> EdgarResult:
-    """Fetch the last `max_reports_per_ticker` 10-K/10-Q per ticker, plus any
-    8-K with Item 2.02 (earnings release) filed within [-21, +1] days of one
-    of those reports. days_back of 365 comfortably catches 4 quarterly
-    reports."""
     import requests
 
     headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
@@ -144,7 +117,6 @@ def fetch(tickers: list[str], days_back: int = 365, max_reports_per_ticker: int 
             descriptions = recent.get("primaryDocDescription", [])
             items_list = recent.get("items", [])
 
-            # Pass 1: collect the most recent 10-K/10-Q reports.
             reports: list[dict] = []
             report_dates: list = []
             for i, form in enumerate(forms):
@@ -162,7 +134,6 @@ def fetch(tickers: list[str], days_back: int = 365, max_reports_per_ticker: int 
                 reports.append(_make_entry(ticker, cik, form, fdate, accessions[i], primary_docs[i], desc))
                 report_dates.append(fdate)
 
-            # Pass 2: collect 8-Ks with item 2.02 filed within ±1 day of a kept report.
             earnings_8ks: list[dict] = []
             for i, form in enumerate(forms):
                 if form != "8-K":
@@ -174,9 +145,6 @@ def fetch(tickers: list[str], days_back: int = 365, max_reports_per_ticker: int 
                     fdate = datetime.fromisoformat(dates[i]).date()
                 except (TypeError, ValueError):
                     continue
-                # Earnings 8-K is released BEFORE the matching periodic report
-                # (1 day before for 10-Qs, often 1-3 weeks before for 10-Ks).
-                # A symmetric ±1 day window misses every fiscal-year-end pair.
                 if not any(-21 <= (fdate - rd).days <= 1 for rd in report_dates):
                     continue
                 desc = descriptions[i] if i < len(descriptions) else ""
@@ -186,7 +154,7 @@ def fetch(tickers: list[str], days_back: int = 365, max_reports_per_ticker: int 
             result.entries.extend(earnings_8ks)
             log.info("OK EDGAR %s: %d reports + %d earnings 8-Ks",
                      ticker, len(reports), len(earnings_8ks))
-            time.sleep(0.12)  # respect 10 req/sec cap
+            time.sleep(0.12)
         except Exception as e:
             log.warning("FAIL EDGAR %s: %s", ticker, e)
             result.errors[ticker] = str(e)

@@ -81,11 +81,9 @@
       const SAVED_KEY = "inference-dashboard-saved";
       const savedIds = new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"));
 
-      // Build type filter buttons
       const typeHost = document.getElementById("type-filters");
       typeHost.innerHTML = types.map((t) => `<button class="btn-ghost" data-type="${t}">${t}</button>`).join("");
 
-      // Build layer filter buttons (sorted by stack order)
       const layerHost = document.getElementById("layer-filters");
       layerHost.innerHTML = DATA.layers.slice().sort((a, b) => a.order - b.order).map((l) =>
         `<button class="btn-ghost text-left" data-layer="${l.id}">${l.order.toString().padStart(2, "0")} ${l.name}</button>`
@@ -111,7 +109,6 @@
         host.innerHTML = filtered.slice(0, 200).map((s) => {
           const card = renderSignalCard(s);
           const saved = savedIds.has(s.id);
-          // Inject save star (post-hoc, since renderSignalCard is shared)
           return card.replace(/<\/article>/, `
             <button class="mt-2 text-xs text-[color:var(--text-faint)] hover:text-[color:var(--amber)]" data-save="${s.id}">${saved ? "★ saved" : "☆ save"}</button>
           </article>`);
@@ -168,7 +165,6 @@
         render();
       });
 
-      // Pre-select layer from URL
       const layerParam = qs("layer");
       if (layerParam) {
         layerFilters.add(layerParam);

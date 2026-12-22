@@ -1,4 +1,3 @@
-// Shared utilities + data loaders. Pure functions on window for reuse across pages.
 
 window.DATA = window.DATA || {};
 
@@ -37,7 +36,6 @@ window.loadAll = async function () {
   return window.DATA;
 };
 
-// ---------- Formatting helpers ----------
 
 window.fmtPct = function (v, withSign = true) {
   if (v == null || isNaN(v)) return "—";
@@ -67,8 +65,6 @@ window.fmtPE = function (v) {
   return v.toFixed(1);
 };
 
-// Generic ratio (EV/EBITDA, P/S, P/B, etc.) — same shape as fmtPE but stays as a separate helper
-// in case we want to differentiate styling later.
 window.fmtMultiple = function (v) {
   if (v == null || isNaN(v)) return "—";
   if (v < 0) return "—";
@@ -105,13 +101,11 @@ window.changeClass = function (v) {
   return "flat";
 };
 
-// ---------- URL helpers ----------
 
 window.qs = function (key) {
   return new URLSearchParams(location.search).get(key);
 };
 
-// ---------- Layer + player helpers ----------
 
 window.playersForLayer = function (layerId) {
   return DATA.players.filter(
@@ -127,7 +121,6 @@ window.playerByTicker = function (ticker) {
   return (DATA.players || []).find((p) => p.ticker === ticker) || null;
 };
 
-// Median of a numeric array, ignoring null/NaN. Returns null if no values.
 window.peerMedian = function (values) {
   const xs = (values || []).filter((v) => v != null && !isNaN(v)).slice().sort((a, b) => a - b);
   if (!xs.length) return null;
@@ -135,10 +128,6 @@ window.peerMedian = function (values) {
   return xs.length % 2 ? xs[m] : (xs[m - 1] + xs[m]) / 2;
 };
 
-// Friendly labels + raw-value resolvers for each score component.
-// Mirrors the component math in jobs/scoring.py (75-203). Returns null if the
-// underlying raw value isn't present in fundamentals (rare for biz components,
-// expected for val_*_fwd_pe when the ticker has no manual estimates).
 window.COMPONENT_META = {
   biz_revenue_yoy_z: {
     axis: "business",
@@ -178,7 +167,7 @@ window.COMPONENT_META = {
     label: "Forward-EPS revision",
     desc: "Change in forward-EPS estimate vs the most recent prior snapshot in manual_estimates.",
     fmt: (v) => v == null ? "—" : (v >= 0 ? "+" : "") + (v * 100).toFixed(1) + "%",
-    raw: () => null, // not directly stored in fundamentals; the z value tells the story
+    raw: () => null,
     peer: () => null,
     peerLabel: "peer median",
   },
@@ -257,7 +246,6 @@ window.COMPONENT_META = {
   },
 };
 
-// ---------- Score / quadrant helpers ----------
 
 window.scoreFor = function (ticker) {
   const f = (DATA.fundamentals || {})[ticker];
@@ -275,9 +263,6 @@ window.quadrantLabel = function (q) {
   })[q] || q;
 };
 
-// Plain-language definitions surfaced on hover and in inline legends.
-// These mirror the thresholds in jobs/scoring.py (THRESH = 0.3 for quadrants;
-// ROLL_UNDER_FRACTION = 0.30 and ROLL_PRICED_FRACTION = 0.50 for layer rollup).
 window.quadrantDefinition = function (q) {
   return ({
     underappreciated: "Strong fundamentals AND cheap vs. peers — top idea zone.",
@@ -299,14 +284,12 @@ window.statusDefinition = function (status) {
   })[status] || "";
 };
 
-// Score bar fill: maps a value in roughly [-2, +2] to a half-bar that grows
-// out from the center, colored green (positive) or red (negative).
 window.renderScoreBar = function (v) {
   if (v == null || isNaN(v)) {
     return `<span class="score-bar"></span><span class="score-bar__val">—</span>`;
   }
   const clamped = Math.max(-2, Math.min(2, v));
-  const half = Math.abs(clamped) / 2 * 50; // up to 50% of bar
+  const half = Math.abs(clamped) / 2 * 50;
   const pos = clamped >= 0;
   const fillStyle = pos
     ? `left: 50%; width: ${half}%;`

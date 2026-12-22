@@ -9,40 +9,19 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from statistics import median
 from typing import Any
-from urllib.request import Request, urlopen
 from jobs.io import write_json
 
 LOG = logging.getLogger(__name__)
 
-TIMEOUT = 60
 MIN_MKTCAP = 10e9
+SCREEN_FLOOR = 1e9
+SCREEN_PAGE = 250
+EXCHANGES = ("NMS", "NGM", "NCM", "NYQ", "ASE", "BTS")
 BATCH = 120
 BATCH_SLEEP_S = 1.0
 INFO_SLEEP_S = 0.05
 INFO_CHECKPOINT = 50
-SYMBOL_RE = re.compile(r"^[A-Z]{1,5}(/[A-Z])?$")
-
-SCREENER_URL = (
-    "https://api.nasdaq.com/api/screener/stocks"
-    "?tableonly=true&limit=10000&offset=0&download=true"
-)
-SCREENER_HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
-    ),
-    "Accept": "application/json, text/plain, */*",
-    "Accept-Language": "en-US,en;q=0.9",
-}
-
-_NAME_SUFFIX_RE = re.compile(
-    r"\s+(Common Stock|Common Shares|Ordinary Shares|"
-    r"Class [A-Z] (Common Stock|Ordinary Shares|Capital Stock)|"
-    r"American Depositary Shares|ADS|"
-    r"\(.*?\)).*$",
-    re.IGNORECASE,
-)
-
+SYMBOL_RE = re.compile(r"^[A-Z]{1,5}(-[A-Z])?$")
 
 INDUSTRY_DISPLAY: dict[str, str] = {
     "Software - Application": "Software",
@@ -231,40 +210,38 @@ SYMBOL_OVERRIDE: dict[str, str] = {
 
 
 
-def _clean_name(raw: str) -> str:
-    name = (raw or "").strip()
-    name = _NAME_SUFFIX_RE.sub("", name).strip()
-    return name or raw.strip()
-
-
 def _fetch_screener() -> list[dict]:
-    req = Request(SCREENER_URL, headers=SCREENER_HEADERS)
-    with urlopen(req, timeout=TIMEOUT) as r:
-        payload = json.loads(r.read().decode("utf-8", errors="replace"))
-    rows = (payload.get("data") or {}).get("rows")
-    if not rows:
-        raise RuntimeError("us_universe: screener returned no rows")
+    import yfinance as yf
+    from yfinance import EquityQuery
 
-    out: list[dict] = []
+    query = EquityQuery("and", [
+        EquityQuery("eq", ["region", "us"]),
+        EquityQuery("is-in", ["exchange", *EXCHANGES]),
+        EquityQuery("gte", ["intradaymarketcap", SCREEN_FLOOR]),
+    ])
+    rows: list[dict] = []
+    total = 1
+    while len(rows) < total:
+        page = yf.screen(query, offset=len(rows), size=SCREEN_PAGE,
+                         sortField="intradaymarketcap", sortAsc=False)
+        total = page["total"]
+        if not page["quotes"]:
+            raise RuntimeError(f"us_universe: screener stopped at {len(rows)} of {total} rows")
+        rows.extend(page["quotes"])
+
+    out: dict[str, dict] = {}
     for row in rows:
-        symbol = str(row.get("symbol", "")).strip().upper()
-        if not SYMBOL_RE.match(symbol):
+        symbol = row["symbol"]
+        mktcap = row.get("marketCap") or 0
+        if not SYMBOL_RE.match(symbol) or mktcap < MIN_MKTCAP:
             continue
-        try:
-            mktcap = float(row.get("marketCap") or 0)
-        except (TypeError, ValueError):
-            mktcap = 0.0
-        if mktcap < MIN_MKTCAP:
-            continue
-        out.append({
+        out[symbol] = {
             "symbol": symbol,
-            "yf_symbol": symbol.replace("/", "-"),
-            "name": _clean_name(row.get("name", "")),
+            "name": row.get("longName") or row.get("shortName") or symbol,
             "mktcap": mktcap,
-            "nasdaq_industry": (row.get("industry") or "").strip(),
-        })
+        }
     LOG.info("Screener: %d names at/above $%.0fB", len(out), MIN_MKTCAP / 1e9)
-    return out
+    return list(out.values())
 
 
 
@@ -277,7 +254,7 @@ def _classify(universe: list[dict], cache_path: Path) -> dict[str, dict]:
             LOG.warning("Industry cache %s unreadable, refetching: %s", cache_path.name, e)
             cache = {}
 
-    missing = [u["yf_symbol"] for u in universe if u["yf_symbol"] not in cache]
+    missing = [u["symbol"] for u in universe if u["symbol"] not in cache]
     if not missing:
         return cache
 
@@ -460,7 +437,7 @@ def fetch(existing: dict | None = None) -> dict:
 
     classification = _classify(universe, root / "data" / "us_industry.json")
 
-    yf_symbols = [u["yf_symbol"] for u in universe]
+    yf_symbols = [u["symbol"] for u in universe]
     LOG.info("Fetching 2y history for %d symbols (batches of %d) ...", len(yf_symbols), BATCH)
     hist_by_symbol = _fetch_history(yf_symbols)
     if not hist_by_symbol:
@@ -475,18 +452,17 @@ def fetch(existing: dict | None = None) -> dict:
 
     stocks: list[dict] = []
     for u in universe:
-        hist = hist_by_symbol.get(u["yf_symbol"])
+        hist = hist_by_symbol.get(u["symbol"])
         if not hist:
             continue
         rets = _returns_for(hist, anchors)
-        label, sector = _resolve_label(u["symbol"], classification.get(u["yf_symbol"]))
+        label, sector = _resolve_label(u["symbol"], classification.get(u["symbol"]))
         stocks.append({
             "symbol": u["symbol"],
             "name": u["name"],
             "sector": sector,
             "industry": label,
             "industry_en": label,
-            "nasdaq_industry": u["nasdaq_industry"],
             "close": hist[-1]["close"],
             "mktcap": round(u["mktcap"]),
             "pe": None,

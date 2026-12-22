@@ -50,7 +50,7 @@
         Inference-stack names carry functional sub-industries — Memory &amp; Storage, Servers, GPUs &amp; Accelerators, Networking, Cooling, Power &amp; Grid — and the rest of the market is grouped by plain industry (Banks, Pharmaceuticals, Oil &amp; Gas…).
         <span id="as-of-note" class="ml-1 text-[color:var(--text-faint)] tabular-nums"></span>
       </p>
-      <p class="mt-1 text-xs text-[color:var(--text-faint)]">Split- and dividend-adjusted closes (yfinance); market cap from the Nasdaq screener; industry from yfinance/GICS. Treat extreme single-name moves as leads to verify, not signal — recently-listed names (IPOs / spin-offs in the last ~1–2y) show inflated 1Y figures off a low or post-listing base. The industry wave-map uses medians and is robust to these outliers.</p>
+      <p class="mt-1 text-xs text-[color:var(--text-faint)]">Split- and dividend-adjusted closes (yfinance); market cap from the Yahoo Finance screener; industry from yfinance/GICS. Treat extreme single-name moves as leads to verify, not signal — recently-listed names (IPOs / spin-offs in the last ~1–2y) show inflated 1Y figures off a low or post-listing base. The industry wave-map uses medians and is robust to these outliers.</p>
     </header>
 
     <section class="mb-6 flex flex-wrap items-center gap-3">
@@ -330,7 +330,7 @@
         ${hcell("Name", "name")}
         ${hcell("Industry", "industry_en", { hidden: "hidden lg:table-cell" })}
         ${hcell("Close $", "close", { align: "right" })}
-        ${hcell("Mkt Cap", "mktcap", { align: "right", title: "Market cap (USD) — Nasdaq screener" })}
+        ${hcell("Mkt Cap", "mktcap", { align: "right", title: "Market cap (USD) — Yahoo Finance screener" })}
         ${hcell("1D", "ret_1d", { align: "right", hidden: "hidden sm:table-cell" })}
         ${hcell("1W", "ret_1w", { align: "right", hidden: "hidden sm:table-cell" })}
         ${hcell("1M", "ret_1m", { align: "right", hidden: "hidden sm:table-cell" })}

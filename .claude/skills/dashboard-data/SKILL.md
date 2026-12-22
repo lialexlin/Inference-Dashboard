@@ -23,7 +23,9 @@ Two inputs are not refreshed: `data/filing_summaries.json` stopped growing when 
 
 `data/meta.json` › `broken_stages` names the stages that failed. Every stage keeps its prior output on failure so the others still publish, and the workflow's last step (`jobs.refresh --check`) turns the run red; read that step's annotations rather than re-running it. A failed Capital IQ login in CI means the repo secrets `SF_ACCOUNT`, `SF_USER` and `SF_PASS` are missing or stale: Doppler `inference-dashboard/prd` is their source of truth, so re-sync each one with `doppler secrets get <NAME> --plain | gh secret set <NAME>`.
 
-The Taiwan and US universe stages refuse a sparse result and keep the prior file, so skewed medians never ship. In CI the cause is almost always the source throttling GitHub's IPs, and a local refresh fixes it. The 09:00 UTC run leaves hours after the Taiwan close because TPEx quotes lag TWSE.
+The Taiwan and US universe stages refuse a sparse result and keep the prior file, so skewed medians never ship. For Taiwan in CI the cause is almost always the source throttling GitHub's IPs, and a local refresh fixes it. The 09:00 UTC run leaves hours after the Taiwan close because TPEx quotes lag TWSE.
+
+The US universe comes from Yahoo's screener through yfinance. It replaced Nasdaq's screener, which since 17 December 2026 leaves scripts hanging on any network and answers only a real browser, so don't go back to it. Yahoo's screen filters on the listed class's market cap while the quote carries the whole company's, so the query asks from $1B and the $10B cut is made on the quote; asking from $10B drops names such as Symbotic and TPG.
 
 ## Pushing after the cloud refresh
 

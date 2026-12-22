@@ -274,7 +274,7 @@ python -m jobs.refresh --tickers NVDA  # debug a single ticker</pre>
       const usSrc = sources.us_universe || {};
       const usStageErr = (usSrc.errors || {}).__stage__;
       rows.push({
-        name: "US universe momentum (Nasdaq screener + yfinance)",
+        name: "US universe momentum (Yahoo Finance screener + yfinance)",
         type: "prices",
         entries: usSrc.stock_count || 0,
         ok: !usStageErr && (usSrc.ok || 0) > 0,

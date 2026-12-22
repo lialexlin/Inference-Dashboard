@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest import mock
 
 from jobs import bottleneck, refresh, scoring, seed
-from jobs.sources import capital_iq, prices, transcripts
+from jobs.sources import capital_iq, prices, transcripts, us_universe
 
 REPO_DATA = Path(__file__).resolve().parent.parent / "data"
 SKIP_ALL_BUT_CIQ_AND_PRICES = [
@@ -176,6 +176,26 @@ class TranscriptsAreWrittenOnce(unittest.TestCase):
                 result = transcripts.fetch(["MU"], data_dir=Path(d), sleep_between=0)
             self.assertEqual(kept.read_bytes(), b"as first written")
             self.assertEqual(result.cached, ["MU"])
+
+
+class UsScreener(unittest.TestCase):
+    def _fetch(self, *pages):
+        with mock.patch("yfinance.screen", side_effect=pages):
+            return us_universe._fetch_screener()
+
+    def test_reads_every_page_and_keeps_companies_above_the_cut(self):
+        out = self._fetch(
+            {"total": 4, "quotes": [{"symbol": "BRK-B", "longName": "Berkshire", "marketCap": 1e12},
+                                    {"symbol": "WFC-PC", "longName": "Wells Fargo", "marketCap": 1e11}]},
+            {"total": 4, "quotes": [{"symbol": "SMALL", "longName": "Small", "marketCap": 2e9},
+                                    {"symbol": "SYM", "shortName": "Symbotic", "marketCap": 2e10}]},
+        )
+        self.assertEqual([(u["symbol"], u["name"]) for u in out], [("BRK-B", "Berkshire"), ("SYM", "Symbotic")])
+
+    def test_a_short_read_fails_the_stage(self):
+        with self.assertRaises(RuntimeError):
+            self._fetch({"total": 2, "quotes": [{"symbol": "AAPL", "marketCap": 4e12}]},
+                        {"total": 2, "quotes": []})
 
 
 if __name__ == "__main__":

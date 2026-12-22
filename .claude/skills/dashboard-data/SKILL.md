@@ -5,7 +5,13 @@ description: Change the Inference Dashboard's data layer — add a stack layer, 
 
 # Dashboard data layer
 
-`jobs/refresh.py` runs the pipeline into `data/*.json`, which the pages read directly, so its shape is the contract. Each module's docstring and comments give its reasons and quirks.
+`jobs/refresh.py` runs the pipeline into `data/*.json`, which the pages read directly, so its shape is the contract.
+
+## Which source owns which field
+
+Capital IQ (`jobs/sources/capital_iq.py`) owns trailing multiples and their eight-year history, margins, growth, returns and USD fundamentals, because they are audit-grade and consistent across markets. yfinance (`jobs/sources/prices.py`) owns daily prices and everything forward-looking (forward P/E, targets, analyst counts, earnings dates): the Capital IQ subscription has no forward estimates and does not serve daily history at scale. Capital IQ has no reporting-currency column, so a player's `country` in `PLAYERS` sets its currency; a country missing from `COUNTRY_TO_CURRENCY` reports as USD. The data-item IDs in the queries come from the `sp-capiq` skill in axiom-plugins.
+
+Two inputs are not refreshed: `data/filing_summaries.json` stopped growing when its claude.ai routine was paused in May 2026, and hand-written entries in `data/cross_quarter.json` (no `auto_generated` flag) always win over generated ones.
 
 ## Adding things
 
@@ -15,7 +21,9 @@ description: Change the Inference Dashboard's data layer — add a stack layer, 
 
 ## A failed or red run
 
-`data/meta.json` › `broken_stages` names the stages that failed. For CI, including a failed Capital IQ login, read the comments in `.github/workflows/refresh.yml`.
+`data/meta.json` › `broken_stages` names the stages that failed. Every stage keeps its prior output on failure so the others still publish, and the workflow's last step (`jobs.refresh --check`) turns the run red; read that step's annotations rather than re-running it. A failed Capital IQ login in CI means the repo secrets `SF_ACCOUNT`, `SF_USER` and `SF_PASS` are missing or stale: Doppler `inference-dashboard/prd` is their source of truth, so re-sync each one with `doppler secrets get <NAME> --plain | gh secret set <NAME>`.
+
+The Taiwan and US universe stages refuse a sparse result and keep the prior file, so skewed medians never ship. In CI the cause is almost always the source throttling GitHub's IPs, and a local refresh fixes it. The 09:00 UTC run leaves hours after the Taiwan close because TPEx quotes lag TWSE.
 
 ## Pushing after the cloud refresh
 

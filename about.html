@@ -150,7 +150,6 @@ python -m jobs.refresh --tickers NVDA  # debug a single ticker</pre>
         <div class="mt-1">Dashboard version: ${meta.version || "—"}</div>
       `;
 
-      // Health rows
       const rows = [];
       const pricesSrc = sources.prices || {};
       rows.push({
@@ -260,9 +259,6 @@ python -m jobs.refresh --tickers NVDA  # debug a single ticker</pre>
             ? `0 / ${manualTotal} tickers — EPS-revision component is DARK. Add entries to data/manual_estimates.json to bring it online.`
             : `${manualCovered} / ${manualTotal} tickers with manual estimates`,
       });
-      // Score-component coverage — a low fill rate on any component means that
-      // component is silently absent from the average. Surface it so the user
-      // sees what's dark.
       const cqSrc = sources.cross_quarter || {};
       const cqStageErr = (cqSrc.errors || {}).__stage__;
       rows.push({
@@ -308,7 +304,6 @@ python -m jobs.refresh --tickers NVDA  # debug a single ticker</pre>
         </tr>
       `).join("");
 
-      // Coverage stats
       const tickerCount = DATA.players.length;
       const priceCount = Object.keys(DATA.prices || {}).length;
       const sigStats = meta.signals || {};
@@ -331,9 +326,6 @@ python -m jobs.refresh --tickers NVDA  # debug a single ticker</pre>
         </div>
       `).join("");
 
-      // Score-component coverage — shows which inputs are firing across the
-      // universe so silent gaps (e.g. EPS revisions when manual_estimates is
-      // empty) are visible at a glance.
       const compCov = (sources.scoring || {}).component_coverage || {};
       const tickersScored = (sources.scoring || {}).tickers_scored || DATA.players.length;
       const compLabels = [

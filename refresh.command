@@ -1,6 +1,4 @@
 #!/bin/bash
-# Double-click this file to refresh all the dashboard's data.
-# Takes about five minutes.
 
 set -e
 cd "$(dirname "$0")"

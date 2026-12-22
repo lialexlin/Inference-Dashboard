@@ -1,13 +1,3 @@
-"""Fetch 1-year daily prices + fundamentals snapshot via yfinance.
-
-Resilient: any ticker that fails gets a per-ticker error logged and the rest
-continue. Output JSON keys are the source ticker symbols (e.g., "000660.KS").
-
-Daily prices and everything forward-looking (forward P/E, targets, analyst
-counts, earnings dates) come from here: Capital IQ is not friendly to daily
-history at scale and our subscription has no forward estimates. CN A-shares
-work but lag.
-"""
 from __future__ import annotations
 
 import logging
@@ -62,11 +52,6 @@ def _ytd_change(history: list[dict]) -> float | None:
 
 
 def _next_earnings(yt) -> dict[str, Any] | None:
-    """Earliest upcoming earnings date from yfinance, with a `confirmed` flag.
-
-    Reliability varies: solid for US large caps, spotty for ADRs and Asian
-    listings — callers must render gracefully when None.
-    """
     today = date.today()
 
     def _coerce(x) -> date | None:
@@ -106,7 +91,6 @@ def _next_earnings(yt) -> dict[str, Any] | None:
             "confirmed": len(cal_dates) == 1,
         }
 
-    # Fallback: earnings_dates DataFrame includes both past and future.
     try:
         df = yt.earnings_dates
     except Exception as e:
@@ -126,8 +110,6 @@ def _next_earnings(yt) -> dict[str, Any] | None:
 
 
 def _fx_to_usd(currency: str, cache: dict[str, float | None]) -> float | None:
-    """Rate such that `usd_amount = local_amount / rate`. yfinance pair `USDxxx=X`
-    quotes 1 USD in local currency. Returns None on failure (caller falls back)."""
     if not currency or currency == "USD":
         return 1.0
     if currency in cache:

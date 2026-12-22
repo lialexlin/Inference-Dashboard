@@ -1,7 +1,4 @@
 #!/bin/bash
-# Double-click this file to launch the dashboard.
-# Starts a local web server, opens your browser, and keeps the Terminal
-# window open until you close it (or press Ctrl+C).
 
 set -e
 cd "$(dirname "$0")"

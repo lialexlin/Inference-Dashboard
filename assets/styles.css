@@ -1,5 +1,3 @@
-/* Dashboard custom styles. Tailwind CDN handles the bulk; this is for tokens
-   and tweaks Tailwind alone can't express cleanly. */
 
 :root {
   --bg: #08080b;
@@ -35,7 +33,6 @@ body {
 
 .tabular-nums { font-variant-numeric: tabular-nums; }
 
-/* Status badges */
 .badge {
   display: inline-flex; align-items: center; gap: 0.35rem;
   padding: 0.15rem 0.55rem; border-radius: 999px;
@@ -43,8 +40,6 @@ body {
   text-transform: uppercase;
   border: 1px solid transparent;
 }
-/* Badge colors mirror the per-ticker quadrant pills so the card badge and the
-   ticker pills inside the layer page speak the same vocabulary. */
 .badge--underappreciated { color: var(--green); background: rgba(52,211,153,0.08); border-color: rgba(52,211,153,0.25); }
 .badge--priced-in        { color: var(--sky); background: rgba(56,189,248,0.08); border-color: rgba(56,189,248,0.25); }
 .badge--value-trap       { color: var(--amber); background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.25); }
@@ -56,7 +51,6 @@ body {
   background: currentColor; opacity: 0.85;
 }
 
-/* Player chip */
 .chip {
   display: inline-flex; align-items: center; gap: 0.4rem;
   padding: 0.25rem 0.55rem; border-radius: 6px;
@@ -71,7 +65,6 @@ body {
 .chip__chg.dn { color: var(--rose); }
 .chip__chg.flat { color: var(--text-faint); }
 
-/* Quadrant dot — leads each player chip, also reused as a pill on layer.html */
 .qdot {
   width: 0.5rem; height: 0.5rem; border-radius: 50%;
   flex-shrink: 0;
@@ -84,7 +77,6 @@ body {
 .qdot--fair            { background: var(--text-faint); }
 .qdot--unscored        { background: transparent; border: 1px dashed var(--text-faint); box-shadow: none; }
 
-/* Quadrant pill — sits next to the ticker in the layer detail table */
 .qpill {
   display: inline-flex; align-items: center; gap: 0.3rem;
   padding: 0.08rem 0.4rem; border-radius: 999px;
@@ -99,9 +91,6 @@ body {
 .qpill--fair             { color: var(--text-faint); background: transparent; border-color: var(--border-soft); }
 .qpill--unscored         { color: var(--text-faint); background: transparent; border: 1px dashed var(--border-soft); }
 
-/* Earnings-date pill — sits next to the quadrant pill on stock.html and
-   appears as a compact cell on stocks.html. Imminent variant (≤14d) flips
-   to violet to draw the eye. */
 .earnings-pill {
   display: inline-flex; align-items: baseline; gap: 0.35rem;
   padding: 0.08rem 0.45rem; border-radius: 999px;
@@ -123,7 +112,6 @@ body {
 }
 .earnings-pill--imminent .earnings-pill__rel { color: rgba(167,139,250,0.75); }
 
-/* Score bar — used in Biz/Val columns. range -2 .. +2 */
 .score-bar {
   position: relative; display: inline-block;
   width: 64px; height: 6px; border-radius: 3px;
@@ -145,9 +133,6 @@ body {
   font-size: 0.7rem; color: var(--text-dim);
 }
 
-/* Inline legend strip — a single horizontal row of "pill: short-def" pairs.
-   Hover any pill for the full definition (title attr). Wraps naturally on
-   narrow viewports; no card chrome so it stays light. */
 .legend-row {
   display: flex;
   flex-wrap: wrap;
@@ -174,14 +159,12 @@ body {
   color: var(--text-dim);
 }
 
-/* Auto/manual hint next to the layer status badge */
 .badge-hint {
   font-size: 0.62rem; color: var(--text-faint);
   text-transform: uppercase; letter-spacing: 0.04em;
   margin-left: 0.4rem;
 }
 
-/* Layer card */
 .layer-card {
   background: var(--bg-card);
   border: 1px solid var(--border-soft);
@@ -192,7 +175,6 @@ body {
 }
 .layer-card:hover { border-color: var(--border); }
 
-/* Source-type tags */
 .tag {
   display: inline-flex; align-items: center;
   padding: 0.1rem 0.45rem; border-radius: 4px;
@@ -208,7 +190,6 @@ body {
 .tag--news { color: var(--text-dim); }
 .tag--analyst { color: var(--green); border-color: rgba(52,211,153,0.3); background: rgba(52,211,153,0.06); }
 
-/* Subtle dividers and headings */
 .section-divider {
   display: flex; align-items: center; gap: 0.75rem;
   text-transform: uppercase; letter-spacing: 0.12em;
@@ -220,7 +201,6 @@ body {
   background: linear-gradient(90deg, var(--border-soft), transparent);
 }
 
-/* Markdown content (rendered by marked.js) */
 .markdown { color: var(--text); line-height: 1.65; }
 .markdown h2 {
   font-family: "Newsreader", ui-serif, Georgia, serif;
@@ -243,7 +223,6 @@ body {
   padding: 0.05rem 0.3rem; border-radius: 4px; font-size: 0.85em;
 }
 
-/* Table */
 table.players { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 table.players th {
   text-align: left; padding: 0.5rem 0.75rem;
@@ -262,7 +241,6 @@ table.players tr:hover td { background: rgba(255,255,255,0.02); }
 table.players td .ticker { font-family: ui-monospace, monospace; font-weight: 600; }
 table.players td .num { font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 
-/* Buttons / inputs */
 .btn-ghost {
   padding: 0.4rem 0.75rem; border-radius: 6px;
   border: 1px solid var(--border-soft); background: transparent;
@@ -280,7 +258,6 @@ input.search {
 input.search:focus { outline: none; border-color: var(--accent); }
 input.search::placeholder { color: var(--text-faint); }
 
-/* Subtle background grid effect (very faint, decorative) */
 .grid-bg {
   background-image:
     linear-gradient(var(--border-soft) 1px, transparent 1px),
@@ -294,7 +271,6 @@ input.search::placeholder { color: var(--text-faint); }
   mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, black 30%, transparent 70%);
 }
 
-/* Signal card */
 .signal {
   border: 1px solid var(--border-soft);
   background: var(--bg-card);
@@ -313,7 +289,6 @@ input.search::placeholder { color: var(--text-faint); }
   padding-left: 0.85rem;
 }
 
-/* Filing summary block (10-K / 10-Q / earnings 8-K) */
 .signal__tldr {
   margin-top: 0.6rem;
   color: var(--text);
@@ -422,7 +397,6 @@ input.search::placeholder { color: var(--text-faint); }
   text-transform: uppercase;
 }
 
-/* Cross-quarter shifts (stock.html — synthesis across last 2-4 filings) */
 .cq-card {
   border: 1px solid var(--border-soft);
   background: var(--bg-card);
@@ -521,7 +495,6 @@ input.search::placeholder { color: var(--text-faint); }
   color: var(--text);
 }
 
-/* Ticker layer-tag pill */
 .layer-pill {
   display: inline-flex; padding: 0.1rem 0.5rem;
   border-radius: 4px;
@@ -530,7 +503,6 @@ input.search::placeholder { color: var(--text-faint); }
   border: 1px solid rgba(167,139,250,0.2);
   font-size: 0.7rem; letter-spacing: 0.02em;
 }
-/* Arch-risk variant — rose tint so the thesis-killer tag reads as risk, not topic. */
 .layer-pill--arch {
   background: rgba(251,113,133,0.08);
   color: var(--rose);
@@ -541,9 +513,6 @@ input.search::placeholder { color: var(--text-faint); }
   letter-spacing: 0.06em;
 }
 
-/* Architectural-risk strip — homepage, above the layer filter row. Surfaces the
-   most recent algorithmic-shift signals so they catch the eye before the
-   structural cards render. */
 .arch-risk-strip {
   border: 1px solid rgba(251,113,133,0.25);
   background: linear-gradient(180deg, rgba(251,113,133,0.04), transparent 60%);
@@ -583,16 +552,12 @@ input.search::placeholder { color: var(--text-faint); }
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
 
-/* Compact signal card — used inside the arch-risk strip and other density-
-   constrained contexts. Drops padding, the footer, and tickers. */
 .signal--compact {
   padding: 0.6rem 0.75rem;
   font-size: 0.83rem;
 }
 .signal--compact h4 { font-size: 0.86rem; }
 
-/* Heat meter — inline horizontal bar on layer cards showing 0-100 tightness.
-   Rose at hot (>=60), amber at warm (>=30), faint blue/grey at cool. */
 .heat-meter {
   display: inline-flex; align-items: center; gap: 0.45rem;
   font-size: 0.62rem;
@@ -626,7 +591,6 @@ input.search::placeholder { color: var(--text-faint); }
   font-weight: 600;
 }
 
-/* Bottleneck callout — full-width card on layer.html with score + evidence. */
 .bottleneck-callout {
   border: 1px solid var(--border-soft);
   border-left-width: 3px;
@@ -680,8 +644,6 @@ input.search::placeholder { color: var(--text-faint); }
 }
 .bottleneck-callout__evidence li { margin-bottom: 0.35rem; }
 
-/* Reverse-DCF card — "what's priced in" on stock.html. Tone reflects the gap
-   between implied 5y CAGR and most-recent revenue YoY. */
 .rdcf-card {
   border: 1px solid var(--border-soft);
   border-left-width: 3px;
@@ -743,9 +705,6 @@ input.search::placeholder { color: var(--text-faint); }
   color: var(--text);
 }
 
-/* Demand telemetry strip — top of homepage. Surfaces frontier inference
-   demand (OpenRouter token throughput) as the variant-perception signal that
-   leads hyperscaler capex. */
 .demand-strip {
   border: 1px solid rgba(56,189,248,0.2);
   background: linear-gradient(135deg, rgba(56,189,248,0.05), rgba(167,139,250,0.04) 60%);
@@ -822,8 +781,6 @@ input.search::placeholder { color: var(--text-faint); }
   color: var(--text-faint);
 }
 
-/* Exit-trigger panel — 4 tiles + overall worst-state badge. Visible at top of
-   homepage so the user sees thesis health at a glance under stress. */
 .exit-panel {
   border: 1px solid var(--border-soft);
   background: var(--bg-card);
@@ -915,7 +872,6 @@ input.search::placeholder { color: var(--text-faint); }
   line-height: 1.4;
 }
 
-/* Quadrant breakdown (stock.html "Why this quadrant" section) */
 .breakdown-summary {
   font-size: 0.95rem;
   color: var(--text);
@@ -1005,7 +961,6 @@ input.search::placeholder { color: var(--text-faint); }
   .component-row__interp { grid-column: 1 / -1; }
 }
 
-/* Z-bar — like score-bar but smaller; used in the breakdown table */
 .zbar {
   position: relative; display: inline-block;
   width: 96px; height: 6px; border-radius: 3px;
@@ -1030,7 +985,6 @@ input.search::placeholder { color: var(--text-faint); }
 .zbar__val.pos { color: var(--green); }
 .zbar__val.neg { color: var(--rose); }
 
-/* Stock page header */
 .stock-header {
   display: flex;
   align-items: flex-start;
@@ -1086,7 +1040,6 @@ input.search::placeholder { color: var(--text-faint); }
   text-align: right;
 }
 
-/* Key-metric grid */
 .kmgrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -1119,8 +1072,6 @@ input.search::placeholder { color: var(--text-faint); }
   color: var(--text);
 }
 
-/* Management narrative drift — per-call theme tone scores on stock.html.
-   Reuses .cq-card chrome; adds a 5-row grid with tone bar + dot sparkline. */
 .narrative-card__head {
   display: flex;
   justify-content: space-between;
@@ -1272,7 +1223,6 @@ input.search::placeholder { color: var(--text-faint); }
   .narrative-row--head { display: none; }
 }
 
-/* Subtle scrollbar tweak */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }

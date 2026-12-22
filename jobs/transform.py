@@ -1,19 +1,9 @@
-"""Tag raw signals (from RSS/EDGAR) to layers + tickers via heuristic match.
-
-Inputs: list[Signal]-shaped dicts where layer_ids/tickers are empty.
-Output: same dicts with layer_ids and tickers populated.
-
-Algorithm: lowercase headline+quote, match against per-layer keyword lists and
-ticker tokens (with word boundaries). Layer tags ranked by keyword density;
-keep up to 2 layers.
-"""
 from __future__ import annotations
 
 import re
 from collections import Counter
 
 
-# Per-layer keyword lists. Order matters only for tie-breaking by list position.
 LAYER_KEYWORDS: dict[str, list[str]] = {
     "hbm": ["hbm", "hbm3e", "hbm4", "high-bandwidth memory", "high bandwidth memory", "ddr5", "dram"],
     "foundry": ["tsmc", "samsung foundry", "intel foundry", "n2 process", "n3 process", "2nm", "3nm", "1.4nm", "wafer fab"],
@@ -32,23 +22,13 @@ LAYER_KEYWORDS: dict[str, list[str]] = {
     "substrates": ["abf substrate", "fc-bga", "ic substrate", "ibiden", "unimicron", "shinko electric", "at&s"],
 }
 
-# Build a master keyword → layer_id map (longest first to prefer specific matches).
 _KEYWORD_INDEX: list[tuple[str, str]] = sorted(
     [(kw, layer) for layer, kws in LAYER_KEYWORDS.items() for kw in kws],
     key=lambda x: -len(x[0]),
 )
 
 
-# Architectural-risk keywords — algorithmic shifts that could collapse FLOPs/token
-# and break the inference-capex thesis. Three classes:
-#   (1) non-attention architectures (SSMs, RWKV, RetNet, Hyena, diffusion LMs)
-#   (2) attention-cost reduction (MoE, linear/grouped/multi-query, paged, sparsity)
-#   (3) inference-shape changes (speculative decoding, prefill/decode disagg,
-#       KV-cache offload, distillation, quantization, edge/on-device inference)
-# Word-isolation rules: short tokens are space-padded; ambiguous tokens
-# ("compressed"→margin compression, "agentic"→product marketing) are excluded.
 ARCH_RISK_KEYWORDS: list[str] = [
-    # (1) Non-attention / sub-quadratic frontier architectures
     "mamba",
     "state space model",
     "state-space model",
@@ -69,7 +49,6 @@ ARCH_RISK_KEYWORDS: list[str] = [
     "griffin",
     "mixture of recursions",
     "mixture-of-recursions",
-    # (2) Attention-cost reduction
     "linear attention",
     "flash attention",
     "flashattention",
@@ -90,7 +69,6 @@ ARCH_RISK_KEYWORDS: list[str] = [
     " mqa ",
     "paged attention",
     "pagedattention",
-    # (3) Inference-shape changes
     "speculative decoding",
     "speculative streaming",
     "self-speculative",
@@ -129,41 +107,27 @@ def _norm(text: str) -> str:
 
 
 def _ticker_set(players: list[dict]) -> dict[str, dict]:
-    """Build {alias_lower: player_dict}.
-
-    Aliases are limited to ticker symbols (with and without exchange suffix)
-    and distinctive multi-word company names. Single-word brand aliases are
-    excluded to avoid false positives (e.g. "samsung 9100 SSD" mistagging HBM).
-    """
     by_alias: dict[str, dict] = {}
     for p in players:
         by_alias[p["ticker"].lower()] = p
         sym = p["ticker"].split(".")[0].lower()
         by_alias.setdefault(sym, p)
-        # Distinctive multi-word names only
         name = re.sub(
             r"\b(corporation|corp|inc|ltd|technologies|technology|company|co|group|holdings)\b\.?",
             "",
             p["name"].lower(),
         ).strip()
-        # Require the cleaned name to have at least 2 tokens so we don't
-        # tag generic brand mentions ("samsung", "intel", "amazon")
         if name and len(name.split()) >= 2:
             by_alias.setdefault(name, p)
     return by_alias
 
 
 def _has_arch_risk(text: str) -> bool:
-    """True if any architectural-risk keyword hits in the normalized text.
-
-    Pads with spaces so short tokens like ' moe ' and ' gqa ' match word-isolated.
-    """
     padded = f" {text} "
     return any(kw in padded for kw in ARCH_RISK_KEYWORDS)
 
 
 def tag(signals: list[dict], players: list[dict]) -> list[dict]:
-    """Mutate-and-return: fill layer_ids, tickers, and arch_risk on each signal."""
     aliases = _ticker_set(players)
 
     for sig in signals:
@@ -171,11 +135,10 @@ def tag(signals: list[dict], players: list[dict]) -> list[dict]:
         sig["arch_risk"] = _has_arch_risk(text_for_arch)
 
         if sig.get("layer_ids") and sig.get("tickers"):
-            continue  # already curated (arch_risk still set above)
+            continue
 
         text = text_for_arch
 
-        # Tickers: word-boundary match on each alias
         found_tickers: list[str] = []
         seen_tickers: set[str] = set()
         for alias, player in aliases.items():
@@ -188,7 +151,6 @@ def tag(signals: list[dict], players: list[dict]) -> list[dict]:
         if not sig.get("tickers"):
             sig["tickers"] = found_tickers
 
-        # Keyword score
         keyword_hits = 0
         layer_score: Counter[str] = Counter()
         for kw, layer in _KEYWORD_INDEX:
@@ -196,11 +158,6 @@ def tag(signals: list[dict], players: list[dict]) -> list[dict]:
                 layer_score[layer] += 3
                 keyword_hits += 1
 
-        # Filings and earnings transcripts are tagged purely by ticker — the
-        # speaker is known, so the player's primary/secondary layers apply
-        # regardless of whether the quoted text happens to mention a keyword.
-        # RSS/news must clear a keyword OR full-company-name bar to stay
-        # relevant (single-word brand mentions are too noisy).
         ticker_authoritative = (
             sig.get("source_type") in ("filing", "earnings") and sig.get("tickers")
         )
@@ -212,7 +169,6 @@ def tag(signals: list[dict], players: list[dict]) -> list[dict]:
             sig["layer_ids"] = []
             continue
 
-        # Layer credit from ticker primary/secondary layers
         for t in sig["tickers"]:
             p = next((pp for pp in players if pp["ticker"] == t), None)
             if p:
@@ -227,12 +183,9 @@ def tag(signals: list[dict], players: list[dict]) -> list[dict]:
 
 
 def merge(curated: list[dict], discovered: list[dict]) -> list[dict]:
-    """Merge curated (priority) with discovered (RSS/EDGAR) by id; sorted desc."""
     by_id: dict[str, dict] = {}
-    for sig in discovered + curated:  # curated wins because written second
+    for sig in discovered + curated:
         by_id[sig["id"]] = sig
     merged = list(by_id.values())
-    # `date` may be missing/None (e.g. a transcript whose date didn't parse) —
-    # coerce to "" so the sort never raises TypeError comparing None to str.
     merged.sort(key=lambda s: s.get("date") or "", reverse=True)
     return merged

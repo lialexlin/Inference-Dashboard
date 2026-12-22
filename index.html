@@ -65,9 +65,6 @@
       document.getElementById("exit-triggers").innerHTML = renderExitTriggers();
       document.getElementById("demand-strip").innerHTML = renderDemandStrip();
 
-      // Arch-risk strip — top 5 most-recent algorithmic-shift signals (last 30d).
-      // Thesis-killer category; hidden if zero. Each signal already carries
-      // arch_risk: bool from jobs/transform.py.
       (function renderArchRiskStrip() {
         const strip = document.getElementById("arch-risk-strip");
         if (!strip) return;

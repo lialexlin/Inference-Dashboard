@@ -1,34 +1,8 @@
-"""Auto-generate cross_quarter.json supply-tightness entries from filings.
-
-The hand-written entries (e.g. MU, NVDA) carry rich narrative — headline,
-multi-area shifts list, verdict. The auto-generator can't match that quality.
-What it CAN do is extract the binary supply-tightness signal across two
-consecutive filings, which is exactly what `bottleneck.py` reads to flag
-`cross_quarter_supply_tight=True` per layer. That single bit is the
-highest-value contribution to the heat-map from this stage.
-
-Behaviour:
-  - Group filing_summaries by ticker, newest-first by filed_date
-  - For each ticker with ≥2 filings within MAX_AGE_DAYS:
-      - Detect supply-tightness language in each filing's combined text
-      - If both tight (no easing) → emit area=supply direction=tight shift
-      - If new tightness in latest only → emit "tight" (less confident)
-      - If easing replaced tightness → emit area=supply direction=easing
-  - Preserve any manually-written entry (no auto_generated flag) as-is —
-    manual narrative wins because it has verdict/headline context the
-    generator can't fabricate.
-
-Output entries carry `auto_generated: true` so the UI / user can
-distinguish them from manual entries.
-"""
 from __future__ import annotations
 
 from collections import defaultdict
 from datetime import datetime, timezone
 
-# Stricter than bottleneck.py's lexicon — these are compound phrases that
-# unambiguously denote demand-exceeds-supply, not isolated tokens that fire
-# on SaaS RPO ("backlog") or financial metric language ("tight", "constrained").
 TIGHTNESS_TERMS: list[str] = [
     "demand exceeds supply", "demand outpaces supply", "demand far exceeds",
     "outstripping supply", "cannot meet demand",
@@ -72,12 +46,6 @@ def _has_term(text: str, terms: list[str]) -> bool:
 
 
 def generate(filing_summaries: dict, manual_entries: dict | None = None) -> dict:
-    """Build cross_quarter dict from filing_summaries.
-
-    `manual_entries` (typically the subset of an existing cross_quarter.json
-    that lacks `auto_generated: true`) is preserved as-is; auto entries fill
-    in tickers not covered manually.
-    """
     manual_entries = manual_entries or {}
     by_ticker: dict[str, list[dict]] = defaultdict(list)
     for summ in filing_summaries.values():

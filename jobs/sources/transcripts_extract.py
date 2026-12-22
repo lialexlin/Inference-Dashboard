@@ -1,20 +1,3 @@
-"""Mine management Q&A quotes from on-disk transcripts into signal entries.
-
-Reads data/transcripts/*.json (written by jobs/sources/transcripts.py).
-For each transcript:
-  - Filter to executive-speaker segments (skips operator and analyst questions)
-  - Score each segment by supply-tightness + capex/scale language
-  - If no segment scores > 0: skip (transcript carries no useful signal)
-  - Otherwise emit one signal entry with the top quote and a few takeaways
-
-Output signal shape matches what transform.tag() and bottleneck.compute()
-already consume. Source_type="earnings". IDs are stable across runs:
-`transcript-{ticker}-{call_id}` — call_id is earningscalls.dev's integer key.
-
-This runs independently of the network fetch — it operates on on-disk
-transcripts only, so it works even when --skip-transcripts is set or the
-upstream service is down.
-"""
 from __future__ import annotations
 
 import json
@@ -24,8 +7,6 @@ from pathlib import Path
 
 log = logging.getLogger(__name__)
 
-# Supply-tightness lexicon — same definition of "binding constraint" used by
-# bottleneck.py, kept local so this module is dependency-free.
 TIGHTNESS_TERMS: list[str] = [
     "allocated", "allocation", "sold out", "sold-out",
     "lead time", "lead-time",
@@ -38,8 +19,6 @@ TIGHTNESS_TERMS: list[str] = [
     "tight supply", "tight conditions", "tight",
 ]
 
-# Demand / capex / scale language — the other half of management commentary
-# that signals which layer is binding.
 DEMAND_TERMS: list[str] = [
     "raised guidance", "raise our guidance", "raising our guidance",
     "guide higher", "guide up", "above plan", "record",
@@ -51,7 +30,7 @@ DEMAND_TERMS: list[str] = [
 
 SCORE_TERMS: list[str] = TIGHTNESS_TERMS + DEMAND_TERMS
 
-MIN_SEGMENT_WORDS = 25      # drops "Maybe..." / "Yes." / one-line redirects
+MIN_SEGMENT_WORDS = 25
 QUOTE_MAX_CHARS = 380
 TAKEAWAY_MAX_CHARS = 220
 TOP_TAKEAWAYS = 3
@@ -71,7 +50,6 @@ def _truncate(text: str, max_chars: int) -> str:
     if len(text) <= max_chars:
         return text
     cut = text[:max_chars]
-    # Prefer sentence boundary if it's at least 60% of the way through
     last_period = cut.rfind(". ")
     if last_period >= max_chars * 0.6:
         return cut[: last_period + 1].rstrip()
@@ -86,11 +64,6 @@ def _is_executive(role: str | None) -> bool:
 
 
 def extract_from_transcript(entry: dict) -> dict | None:
-    """Produce one signal dict from a parsed transcript, or None if no useful signal.
-
-    A transcript is dropped (returns None) when no executive segment contains
-    any supply/demand language — better to be silent than emit noise.
-    """
     ticker = entry.get("ticker")
     call_id = entry.get("call_id")
     if not ticker or call_id is None:
@@ -154,7 +127,6 @@ def extract_from_transcript(entry: dict) -> dict | None:
 
 
 def build_signals(transcripts_dir: Path) -> list[dict]:
-    """Scan transcripts_dir/*.json; emit one signal per transcript with score>0."""
     out: list[dict] = []
     if not transcripts_dir.exists():
         return out

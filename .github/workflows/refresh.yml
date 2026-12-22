@@ -1,33 +1,8 @@
-# Twice-daily refresh + commit for cloud deploy.
-#
-# Regenerates data/*.json and commits the diff back to main.
-# GitHub Pages then serves the static site at:
-#   https://lialexlin.github.io/Inference-Dashboard
-#
-# CIQ stage needs SF_ACCOUNT/SF_USER/SF_PASS as repo secrets. Doppler
-# inference-dashboard/prd is their source of truth: when CI's login fails,
-# re-sync each of the three, e.g.
-#   doppler secrets get SF_PASS --plain | gh secret set SF_PASS
-# Without them, or with stale ones, the stage keeps the prior ciq.* blocks, the
-# other stages still run, and the final step turns the run red.
-#
-# Runs twice every day (incl. weekends), both times the full chain:
-#   • 09:00 UTC (17:00 Taipei) — after TWSE+TPEx close & post, so the
-#     tw_movers radar + .TW/.TWO player closes are the day's prints.
-#     ~3.5h buffer because TPEx daily quotes lag TWSE by hours.
-#   • 22:00 UTC (~6pm ET) — after US market close, so yfinance has the
-#     US day's closing prints.
-# Off-session stages (CIQ/RSS/EDGAR/transcripts) simply re-store prior
-# values on the run where their market is shut. Every stage preserves its
-# prior output on failure; a real failure still ends the run red.
-#
-# Manual run: Actions → refresh-data → Run workflow.
-
 name: refresh-data
 on:
   schedule:
-    - cron: "0 9 * * *"   # 09:00 UTC = 17:00 Taipei — after TWSE+TPEx close & post
-    - cron: "0 22 * * *"  # 22:00 UTC ≈ 6pm ET (EDT) / 5pm ET (EST) — after US market close
+    - cron: "0 9 * * *"
+    - cron: "0 22 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -63,12 +38,5 @@ jobs:
             git commit -m "Data refresh ($(date -u '+%Y-%m-%d %H:%MZ'))"
             git push
           fi
-      # Every stage swallows its own failure so the others still publish, which
-      # once hid a broken Capital IQ login and a crashing scoring stage behind
-      # four months of green runs. jobs.refresh records the stages that failed
-      # this run in meta.json (see broken_stages); data is committed above
-      # either way, and this turns the run red so GitHub's failure email
-      # reaches Alex. On a red run read this step's annotations; do not just
-      # re-run it.
       - name: Fail on a broken stage
         run: uv run python -m jobs.refresh --check

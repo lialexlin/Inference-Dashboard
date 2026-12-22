@@ -1,52 +1,3 @@
-"""Per-transcript narrative theme extraction.
-
-Scans earnings-call transcripts (stored under data/transcripts/) for
-management commentary on five strategic themes —
-
-    supply       tight        ↔  easing
-    demand       strong       ↔  weak
-    capex        raised       ↔  cut
-    lead_times   extending    ↔  shortening
-    pricing      rising       ↔  pressure
-
-Each theme mention is one sentence containing a theme noun ("supply",
-"demand", "capex", "lead time", "ASP", ...). Tone is determined by the
-presence of polarity modifiers in the same sentence. If neither
-polarity appears we record the mention as "neutral" (the management
-brought up the topic without a directional signal).
-
-The convention is: POSITIVE = the management narrative supports the
-bottleneck thesis (tight supply, strong demand, rising capex, extending
-lead times, rising prices). NEGATIVE = the thesis is weakening. This
-makes a single +/- score per theme directly comparable across quarters.
-
-Output: data/narrative_tracking.json
-  {
-    "generated_at": iso,
-    "by_ticker": {
-      "<TICKER>": [        # list of calls, newest-first
-        {
-          "call_id": int,
-          "date": "YYYY-MM-DD",
-          "call_type": "...",
-          "url": "...",
-          "themes": {
-            "<theme>": {
-              "mentions": int,
-              "tone_score": float,        # (pos - neg) / max(1, pos + neg)
-              "counts": {"positive": n, "negative": n, "neutral": n},
-              "quotes": [ {tone, speaker, role, text} ]   # cap 5
-            }
-          }
-        }
-      ]
-    },
-    "summary": { ... }
-  }
-
-Subsequent quarters' transcripts append to each ticker's list. The frontend reads
-this file to render narrative-drift sparklines on stock.html (task #5).
-"""
 from __future__ import annotations
 
 import json
@@ -58,10 +9,6 @@ from typing import Iterable
 
 log = logging.getLogger(__name__)
 
-# Themes carry (theme_terms, positive_terms, negative_terms). All terms
-# are matched case-insensitively as substrings on a normalized sentence.
-# Positive direction = the bottleneck thesis is reinforced; negative =
-# weakening. See module docstring.
 THEMES: dict[str, dict[str, list[str]]] = {
     "supply": {
         "terms": [
@@ -172,12 +119,9 @@ THEMES: dict[str, dict[str, list[str]]] = {
     },
 }
 
-# Sentence splitter. Collapse \r\n, then split on . ! ? ; followed by space/EOL.
 _SENT_SPLIT_RE = re.compile(r"(?<=[.!?;])\s+")
 _WS_RE = re.compile(r"\s+")
-# Max quotes to keep per (call, theme) in the output JSON.
 QUOTES_PER_THEME = 5
-# Skip extremely short sentences — they almost always lack context.
 MIN_SENTENCE_CHARS = 25
 
 
@@ -195,7 +139,6 @@ def _contains_any(haystack_lower: str, terms: Iterable[str]) -> bool:
 
 
 def _classify_sentence(sentence_lower: str) -> dict[str, str]:
-    """Return {theme: tone} for every theme triggered by this sentence."""
     out: dict[str, str] = {}
     for theme, lex in THEMES.items():
         if not _contains_any(sentence_lower, lex["terms"]):
@@ -207,8 +150,6 @@ def _classify_sentence(sentence_lower: str) -> dict[str, str]:
         elif neg and not pos:
             out[theme] = "negative"
         elif pos and neg:
-            # Ambiguous — prefer negative (a "but" or "however" usually
-            # flips the headline tone toward the qualifier).
             out[theme] = "negative"
         else:
             out[theme] = "neutral"
@@ -225,7 +166,6 @@ def _empty_theme_bucket() -> dict:
 
 
 def _analyze_call(entry: dict) -> dict:
-    """Compute per-theme counts and pick top quotes for one transcript."""
     themes: dict[str, dict] = {t: _empty_theme_bucket() for t in THEMES}
     for seg in entry.get("segments") or []:
         text = seg.get("text") or ""
@@ -241,7 +181,6 @@ def _analyze_call(entry: dict) -> dict:
                 bucket = themes[theme]
                 bucket["mentions"] += 1
                 bucket["counts"][tone] += 1
-                # Keep up to QUOTES_PER_THEME; prefer pos/neg over neutral.
                 if len(bucket["quotes"]) < QUOTES_PER_THEME:
                     bucket["quotes"].append({
                         "tone": tone,
@@ -250,8 +189,6 @@ def _analyze_call(entry: dict) -> dict:
                         "text": sentence[:400],
                     })
                 else:
-                    # Replace the oldest neutral with a directional sentence
-                    # so directional evidence wins ties.
                     if tone != "neutral":
                         for i, q in enumerate(bucket["quotes"]):
                             if q["tone"] == "neutral":
@@ -273,8 +210,6 @@ def _analyze_call(entry: dict) -> dict:
 
 
 def compute(transcripts_dir: Path) -> dict:
-    """Scan every transcript JSON under `transcripts_dir` and return the
-    aggregated narrative-tracking dict."""
     by_ticker: dict[str, list[dict]] = {}
     total_mentions = 0
     calls_analyzed = 0
@@ -309,7 +244,6 @@ def compute(transcripts_dir: Path) -> dict:
             "mentions_total": mentions,
         })
 
-    # Newest-first within each ticker.
     for t, calls in by_ticker.items():
         calls.sort(key=lambda c: c.get("date") or "", reverse=True)
 

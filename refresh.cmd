@@ -1,6 +1,4 @@
 @echo off
-rem Double-click this file to refresh the data (Windows twin of refresh.command).
-rem Takes about five minutes.
 cd /d "%~dp0"
 echo.
 echo   Refreshing data, this takes about five minutes...

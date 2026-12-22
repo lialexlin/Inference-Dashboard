@@ -1,7 +1,3 @@
-"""Contracts the twice-daily refresh must keep.
-
-Run: uv run python -m unittest discover tests
-"""
 from __future__ import annotations
 
 import json
@@ -24,9 +20,6 @@ SKIP_ALL_BUT_CIQ_AND_PRICES = [
 
 
 class RefreshKeepsPriorData(unittest.TestCase):
-    """A failed source must not wipe what the last good run stored. A bad
-    Capital IQ login did exactly that on 2026-07-14, and every run after kept
-    the financials empty."""
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(prefix="refresh-test-")
@@ -112,8 +105,6 @@ class BrokenStages(unittest.TestCase):
 
 
 class ScoringWithoutCiq(unittest.TestCase):
-    """With no Capital IQ data at all, scoring must still run on prices and
-    signals, not crash (it raised KeyError 'revenue_yoy' from July to November)."""
 
     def test_compute_on_prices_only(self):
         load = lambda n: json.loads((REPO_DATA / n).read_text(encoding="utf-8"))
@@ -128,8 +119,6 @@ class ScoringWithoutCiq(unittest.TestCase):
 
 
 class BottleneckSkipsUndatedSignals(unittest.TestCase):
-    """A signal with no parseable date (an undated transcript) is skipped, not
-    allowed to fail the whole bottleneck stage."""
 
     def test_undated_signals_are_skipped(self):
         layers = [{"id": "gpu"}]
@@ -145,8 +134,6 @@ class CuratedSignalsSurvive(unittest.TestCase):
 
 
 class AlexFilesSurvive(unittest.TestCase):
-    """The two files in data/ that Alex writes by hand: no reseed or recompute
-    may rewrite them."""
 
     def test_seed_and_refresh_leave_them_byte_identical(self):
         with tempfile.TemporaryDirectory(prefix="refresh-test-") as d:

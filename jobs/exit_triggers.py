@@ -1,31 +1,3 @@
-"""Codified exit-trigger states for the bottleneck-rotation thesis.
-
-The user's framework hinges on knowing *when to sell*. These four triggers
-are the thesis-killers; this stage evaluates each into green / amber / red
-and surfaces the supporting evidence so the decision can be made on data
-under stress (not rationalized away).
-
-The four triggers (from the framework):
-  1. token_growth      — frontier inference token-throughput WoW growth
-  2. hyperscaler_capex — major hyperscaler cutting capex guide
-  3. arch_risk         — algorithmic shift collapsing FLOPs/token
-  4. taiwan            — geopolitical Taiwan break (manual override)
-
-Output: data/exit_triggers.json
-{
-  "as_of": "2026-05-13T...",
-  "triggers": {
-    "token_growth": {"state": "green|amber|red", "evidence": [...], "rule": "..."},
-    "hyperscaler_capex": {...},
-    "arch_risk": {...},
-    "taiwan": {"state": ..., "manual": true, "evidence": [...]}
-  },
-  "overall": "green|amber|red"   # worst of all four
-}
-
-The Taiwan trigger is curated manually in data/exit_triggers_manual.json
-(single key: {"taiwan_state": "green|amber|red", "taiwan_note": "..."}).
-"""
 from __future__ import annotations
 
 import re
@@ -35,10 +7,6 @@ WORST_ORDER = {"green": 0, "amber": 1, "red": 2}
 
 
 def _eval_token_growth(demand_signals: dict | None) -> dict:
-    """GREEN: WoW token growth median >= +5%
-       AMBER: 0 <= WoW < 5%
-       RED:   WoW < 0% for the latest snapshot OR awaiting >7 days of history
-              and DoD has been negative consecutively."""
     rule = "Frontier inference WoW token growth: GREEN ≥+5% / AMBER 0–5% / RED negative or history insufficient."
     if not demand_signals or not isinstance(demand_signals, dict):
         return {"state": "amber", "evidence": ["No demand telemetry yet — awaiting OpenRouter history."], "rule": rule}
@@ -55,7 +23,6 @@ def _eval_token_growth(demand_signals: dict | None) -> dict:
     else:
         state = "red"
     evidence = [f"WoW token-throughput change: {wow * 100:+.1f}% (snapshot {summary.get('latest_date', '?')})"]
-    # Movers context
     movers = (summary.get("top_movers_wow") or [])[:2]
     if movers:
         evidence.append("Top WoW share gainers: " + ", ".join(
@@ -64,7 +31,6 @@ def _eval_token_growth(demand_signals: dict | None) -> dict:
     return {"state": state, "evidence": evidence, "rule": rule}
 
 
-# Capex-cut language to scan recent hyperscaler earnings filings for.
 CAPEX_CUT_RE = re.compile(
     r"\b(?:lower(?:ed)? capex|reduce capex|reducing capex|capex moderation|capex (?:cut|pull[\s\-]?back|pause|trimmed?)|capital expenditure (?:cut|reduction)|moderating (?:spending|capex)|spend(?:ing)? (?:cut|reduction)|cut(?:ting)? (?:our )?capex)\b",
     re.IGNORECASE,
@@ -73,14 +39,10 @@ HYPERSCALER_TICKERS = {"MSFT", "GOOGL", "META", "AMZN"}
 
 
 def _eval_hyperscaler_capex(signals: list[dict], filing_summaries: dict | None) -> dict:
-    """GREEN: 0 hyperscalers showed capex-cut language in last 90d filings
-       AMBER: 1 did
-       RED:   2+ did"""
     rule = "Hyperscaler capex guide cuts (MSFT/GOOGL/META/AMZN) in last 90d: GREEN 0 / AMBER 1 / RED 2+."
     cutoff = datetime.now(timezone.utc) - timedelta(days=90)
     hits: dict[str, list[str]] = {t: [] for t in HYPERSCALER_TICKERS}
 
-    # First pass: scan signals for filing entries with capex-cut language
     for sig in signals or []:
         if sig.get("source_type") not in ("filing", "earnings"):
             continue
@@ -109,7 +71,6 @@ def _eval_hyperscaler_capex(signals: list[dict], filing_summaries: dict | None) 
             if ticker in HYPERSCALER_TICKERS:
                 hits[ticker].append(sig.get("headline", "")[:140] or "(no headline)")
 
-    # Second pass: also scan filing_summaries directly (in case some weren't merged into signals)
     for accession, summ in (filing_summaries or {}).items():
         if not isinstance(summ, dict):
             continue
@@ -143,7 +104,6 @@ def _eval_hyperscaler_capex(signals: list[dict], filing_summaries: dict | None) 
     return {"state": state, "evidence": evidence, "rule": rule}
 
 
-# Phrases that suggest a frontier-scale efficiency breakthrough has shipped.
 EFFICIENCY_CLAIM_RE = re.compile(
     r"\b(?:10x|10×|10 ?x|order of magnitude|magnitude reduction|five times|5x|5×)\b.*\b(?:faster|cheaper|less compute|compute reduction|fewer flops|fewer tokens|inference)\b",
     re.IGNORECASE,
@@ -155,9 +115,6 @@ EFFICIENCY_MILD_RE = re.compile(
 
 
 def _eval_arch_risk(signals: list[dict]) -> dict:
-    """GREEN: 0 arch-risk signals in last 30d claim ≥3× efficiency at frontier
-       AMBER: at least 1 mild (2–5×) claim
-       RED:   at least 1 ≥10× claim"""
     rule = "Arch-risk signals (last 30d): GREEN none / AMBER mild 2–5× efficiency claim / RED ≥10× claim."
     cutoff = datetime.now(timezone.utc) - timedelta(days=30)
     arch_in_window = [s for s in (signals or [])
@@ -192,7 +149,6 @@ def _signal_in_window(s: dict, cutoff: datetime) -> bool:
 
 
 def _eval_taiwan(manual: dict | None) -> dict:
-    """Always-manual. Reads exit_triggers_manual.json for the current state."""
     rule = "Taiwan geopolitical break — manually toggled. Set in data/exit_triggers_manual.json."
     manual = manual or {}
     state = manual.get("taiwan_state") or "green"
@@ -223,7 +179,6 @@ def compute(
         "arch_risk": _eval_arch_risk(signals),
         "taiwan": _eval_taiwan(manual),
     }
-    # Overall = worst of all four
     overall = max((t["state"] for t in triggers.values()), key=lambda s: WORST_ORDER.get(s, 0))
     return {
         "as_of": datetime.now(timezone.utc).isoformat(),
